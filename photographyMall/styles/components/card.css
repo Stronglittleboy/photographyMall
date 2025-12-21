@@ -1,0 +1,552 @@
+/**
+ * 摄影主题卡片组件样式
+ * Photography Theme Card Component Styles
+ * 
+ * 提供完整的卡片样式系统，突出摄影作品展示效果
+ */
+
+/* ==================== 基础卡片样式 ==================== */
+.photography-card {
+  background: var(--surface-color);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1rpx solid var(--border-light);
+  overflow: hidden;
+  transition: var(--transition-base);
+  position: relative;
+  
+  /* 降级方案 */
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid #F0F0F0;
+}
+
+.photography-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4rpx);
+  
+  /* 降级方案 */
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+}
+
+/* ==================== 卡片尺寸变体 ==================== */
+
+/* 小卡片 */
+.photography-card--small {
+  padding: var(--spacing-base);
+  
+  /* 降级方案 */
+  padding: 16rpx;
+}
+
+/* 中等卡片 (默认) */
+.photography-card--medium {
+  padding: var(--spacing-lg);
+  
+  /* 降级方案 */
+  padding: 24rpx;
+}
+
+/* 大卡片 */
+.photography-card--large {
+  padding: var(--spacing-xl);
+  
+  /* 降级方案 */
+  padding: 32rpx;
+}
+
+/* 无内边距卡片 */
+.photography-card--no-padding {
+  padding: 0;
+}
+
+/* ==================== 卡片样式变体 ==================== */
+
+/* 扁平卡片 - 无阴影 */
+.photography-card--flat {
+  box-shadow: none;
+  border: 1rpx solid var(--border-color);
+  
+  /* 降级方案 */
+  border: 1rpx solid #E8E8E8;
+}
+
+/* 悬浮卡片 - 强阴影 */
+.photography-card--elevated {
+  box-shadow: var(--shadow-lg);
+  
+  /* 降级方案 */
+  box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.08);
+}
+
+.photography-card--elevated:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-6rpx);
+  
+  /* 降级方案 */
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 摄影作品卡片 - 特殊样式 */
+.photography-card--artwork {
+  background: linear-gradient(
+    135deg,
+    var(--surface-color) 0%,
+    var(--primary-lighter) 100%
+  );
+  border: 2rpx solid var(--primary-light);
+  
+  /* 降级方案 */
+  background: linear-gradient(135deg, #ffffff 0%, #FAF0D7 100%);
+  border: 2rpx solid #F4E4BC;
+}
+
+/* 服务项目卡片 */
+.photography-card--service {
+  border-left: 4rpx solid var(--primary-color);
+  
+  /* 降级方案 */
+  border-left: 4rpx solid #D4AF37;
+}
+
+/* 优惠活动卡片 */
+.photography-card--promotion {
+  background: linear-gradient(
+    135deg,
+    var(--warning-light) 0%,
+    var(--primary-lighter) 100%
+  );
+  border: 2rpx solid var(--warning-color);
+  
+  /* 降级方案 */
+  background: linear-gradient(135deg, #FFC53D 0%, #FAF0D7 100%);
+  border: 2rpx solid #FAAD14;
+}
+
+/* ==================== 卡片图片区域 ==================== */
+.photography-card__image {
+  width: 100%;
+  height: 400rpx;
+  object-fit: cover;
+  transition: var(--transition-slow);
+  
+  /* 降级方案 */
+  transition: transform 0.5s ease-out;
+}
+
+.photography-card:hover .photography-card__image {
+  transform: scale(1.05);
+}
+
+/* 图片容器 */
+.photography-card__image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-base);
+  
+  /* 降级方案 */
+  border-radius: 12rpx;
+}
+
+/* 图片遮罩 */
+.photography-card__image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  opacity: 0;
+  transition: var(--transition-base);
+}
+
+.photography-card:hover .photography-card__image-overlay {
+  opacity: 1;
+}
+
+/* 图片标签 */
+.photography-card__image-badge {
+  position: absolute;
+  top: var(--spacing-base);
+  right: var(--spacing-base);
+  background: var(--primary-color);
+  color: var(--text-inverse);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  
+  /* 降级方案 */
+  top: 16rpx;
+  right: 16rpx;
+  background: #D4AF37;
+  color: #ffffff;
+  padding: 2rpx 4rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+/* ==================== 卡片内容区域 ==================== */
+.photography-card__content {
+  padding: var(--spacing-lg);
+  
+  /* 降级方案 */
+  padding: 24rpx;
+}
+
+.photography-card--no-padding .photography-card__content {
+  padding: var(--spacing-lg);
+  
+  /* 降级方案 */
+  padding: 24rpx;
+}
+
+/* 卡片标题 */
+.photography-card__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--line-height-snug);
+  margin-bottom: var(--spacing-2);
+  
+  /* 文本溢出处理 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  
+  /* 降级方案 */
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+  margin-bottom: 4rpx;
+}
+
+/* 卡片副标题 */
+.photography-card__subtitle {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  line-height: var(--line-height-snug);
+  margin-bottom: var(--spacing-2);
+  
+  /* 降级方案 */
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #4A4A4A;
+  margin-bottom: 4rpx;
+}
+
+/* 卡片描述 */
+.photography-card__description {
+  font-size: var(--font-size-base);
+  color: var(--text-tertiary);
+  line-height: var(--line-height-base);
+  margin-bottom: var(--spacing-4);
+  
+  /* 文本溢出处理 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  
+  /* 降级方案 */
+  font-size: 28rpx;
+  color: #6B6B6B;
+  margin-bottom: 8rpx;
+}
+
+/* ==================== 卡片价格区域 ==================== */
+.photography-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-4);
+  
+  /* 降级方案 */
+  gap: 4rpx;
+  margin-bottom: 8rpx;
+}
+
+.photography-card__price-current {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-color);
+  
+  /* 降级方案 */
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #D4AF37;
+}
+
+.photography-card__price-original {
+  font-size: var(--font-size-base);
+  color: var(--text-quaternary);
+  text-decoration: line-through;
+  
+  /* 降级方案 */
+  font-size: 28rpx;
+  color: #8E8E8E;
+}
+
+.photography-card__price-discount {
+  background: var(--success-color);
+  color: var(--text-inverse);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  
+  /* 降级方案 */
+  background: #52C41A;
+  color: #ffffff;
+  padding: 2rpx 4rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+/* ==================== 卡片标签区域 ==================== */
+.photography-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-4);
+  
+  /* 降级方案 */
+  gap: 4rpx;
+  margin-bottom: 8rpx;
+}
+
+.photography-card__tag {
+  background: var(--primary-lighter);
+  color: var(--primary-dark);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--border-radius-tag);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  
+  /* 降级方案 */
+  background: #FAF0D7;
+  color: #B8941F;
+  padding: 2rpx 4rpx;
+  border-radius: 32rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+}
+
+/* ==================== 卡片操作区域 ==================== */
+.photography-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  
+  /* 降级方案 */
+  gap: 4rpx;
+}
+
+.photography-card__actions--center {
+  justify-content: center;
+}
+
+.photography-card__actions--end {
+  justify-content: flex-end;
+}
+
+/* ==================== 卡片头部区域 ==================== */
+.photography-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+  border-bottom: 1rpx solid var(--border-light);
+  
+  /* 降级方案 */
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.photography-card__header-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  
+  /* 降级方案 */
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+}
+
+.photography-card__header-extra {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-base);
+  
+  /* 降级方案 */
+  color: #6B6B6B;
+  font-size: 28rpx;
+}
+
+/* ==================== 卡片底部区域 ==================== */
+.photography-card__footer {
+  padding: var(--spacing-lg);
+  border-top: 1rpx solid var(--border-light);
+  background: var(--background-secondary);
+  
+  /* 降级方案 */
+  padding: 24rpx;
+  border-top: 1rpx solid #F0F0F0;
+  background: #F5F5F5;
+}
+
+/* ==================== 卡片网格布局 ==================== */
+.photography-card-grid {
+  display: grid;
+  gap: var(--spacing-lg);
+  
+  /* 降级方案 */
+  gap: 24rpx;
+}
+
+.photography-card-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.photography-card-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* 响应式网格 */
+@media screen and (max-width: 480px) {
+  .photography-card-grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .photography-card-grid--2,
+  .photography-card-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== 特殊卡片类型 ==================== */
+
+/* 摄影作品展示卡片 */
+.photography-card--gallery {
+  background: var(--surface-color);
+  border: 2rpx solid var(--primary-light);
+  position: relative;
+  
+  /* 降级方案 */
+  background: #ffffff;
+  border: 2rpx solid #F4E4BC;
+}
+
+.photography-card--gallery::before {
+  content: '';
+  position: absolute;
+  top: -2rpx;
+  left: -2rpx;
+  right: -2rpx;
+  bottom: -2rpx;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--primary-light) 50%,
+    var(--primary-color) 100%
+  );
+  border-radius: var(--border-radius-card);
+  z-index: -1;
+  opacity: 0;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 50%, #D4AF37 100%);
+  border-radius: 20rpx;
+}
+
+.photography-card--gallery:hover::before {
+  opacity: 1;
+}
+
+/* 服务预约卡片 */
+.photography-card--booking {
+  border-left: 6rpx solid var(--primary-color);
+  
+  /* 降级方案 */
+  border-left: 6rpx solid #D4AF37;
+}
+
+/* 客户评价卡片 */
+.photography-card--review {
+  background: linear-gradient(
+    135deg,
+    var(--surface-color) 0%,
+    var(--primary-lighter) 100%
+  );
+  
+  /* 降级方案 */
+  background: linear-gradient(135deg, #ffffff 0%, #FAF0D7 100%);
+}
+
+/* ==================== 深色模式适配 ==================== */
+@media (prefers-color-scheme: dark) {
+  .photography-card--artwork {
+    background: linear-gradient(
+      135deg,
+      var(--surface-color) 0%,
+      var(--primary-darker) 100%
+    );
+  }
+  
+  .photography-card--promotion {
+    background: linear-gradient(
+      135deg,
+      var(--warning-color) 0%,
+      var(--primary-darker) 100%
+    );
+  }
+}
+
+.theme-dark .photography-card--artwork {
+  background: linear-gradient(
+    135deg,
+    var(--surface-color) 0%,
+    var(--primary-darker) 100%
+  );
+}
+
+.theme-dark .photography-card--promotion {
+  background: linear-gradient(
+    135deg,
+    var(--warning-color) 0%,
+    var(--primary-darker) 100%
+  );
+}
+
+/* ==================== 减少动画模式 ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .photography-card,
+  .photography-card__image,
+  .photography-card__image-overlay {
+    transition: none;
+  }
+  
+  .photography-card:hover {
+    transform: none;
+  }
+  
+  .photography-card:hover .photography-card__image {
+    transform: none;
+  }
+}

@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  
+  sql:
+    init:
+      mode: never
+  
+  # 禁用 Flyway 数据库迁移
+  flyway:
+    enabled: false
+    
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    
+  cache:
+    type: simple
+
+# MyBatis 测试配置
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  type-aliases-package: com.mansha.photography.entity
+
+logging:
+  level:
+    com.mansha.photography: DEBUG
+    org.springframework.security: DEBUG
+    org.mybatis: DEBUG
+
+# 测试环境JWT配置
+app:
+  jwt:
+    secret: testSecretKey123456789012345678901234567890
+    expiration: 86400000

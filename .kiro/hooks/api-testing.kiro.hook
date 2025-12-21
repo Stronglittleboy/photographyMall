@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "name": "Photography API Testing",
+  "description": "Monitors API source code changes and automatically runs API tests to validate functionality",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "backend/src/main/java/**/*.java",
+      "backend/src/main/resources/**/*.yml",
+      "backend/src/main/resources/**/*.yaml",
+      "backend/pom.xml",
+      "photographyMall/utils/api.js",
+      "photographyMall/pages/**/*.js",
+      "admin/src/api/**/*.js",
+      "admin/src/views/**/*.vue"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "API source code or configuration has been modified. Please test the photography miniprogram APIs using the postman-collection.json file. Run tests for shop info, services, and file management endpoints. Show me the results and propose fixes for any errors found."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "project": "蔓莎公主摄影小程序",
+  "description": "Photography miniprogram API testing configuration",
+  "baseUrl": "http://localhost:8080",
+  "apiVersion": "v1",
+  "endpoints": {
+    "shop": {
+      "info": "/api/v1/shop/info",
+      "updateInfo": "/api/v1/shop/info",
+      "uploadImage": "/api/v1/shop/images",
+      "deleteImage": "/api/v1/shop/images",
+      "updateNotice": "/api/v1/shop/notice"
+    },
+    "services": {
+      "discounts": "/api/v1/services/discounts",
+      "categories": "/api/v1/services/categories", 
+      "booking": "/api/v1/services/booking",
+      "detail": "/api/v1/services/booking/{id}"
+    },
+    "files": {
+      "upload": "/api/v1/files/upload",
+      "list": "/api/v1/files/list",
+      "view": "/api/v1/files/{id}/view",
+      "delete": "/api/v1/files/{id}"
+    }
+  },
+  "testScenarios": [
+    "Shop info retrieval",
+    "Service listings", 
+    "File upload and management",
+    "Error handling"
+  ]
+}

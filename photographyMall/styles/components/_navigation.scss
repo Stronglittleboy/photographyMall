@@ -1,0 +1,630 @@
+/**
+ * 导航组件样式 - SCSS版本
+ * Navigation Components - SCSS Version
+ * 
+ * 使用SCSS增强的摄影主题导航样式
+ */
+
+@import '../base/index';
+
+// ==================== 顶部导航栏 ====================
+
+.navbar {
+  background: $surface-color;
+  border-bottom: 1rpx solid $border-light;
+  padding: 0 spacing(lg);
+  height: 120rpx;
+  @include flex-between;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  backdrop-filter: blur(20rpx);
+  
+  .navbar-brand {
+    @include flex-center-vertical;
+    text-decoration: none;
+    
+    .brand-logo {
+      width: 64rpx;
+      height: 64rpx;
+      margin-right: spacing(md);
+      border-radius: $border-radius-base;
+    }
+    
+    .brand-text {
+      @include font-style(font-size(xl), $font-weight-bold);
+      @include text-gradient();
+    }
+  }
+  
+  .navbar-nav {
+    @include flex-center-vertical;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: spacing(xl);
+    
+    .nav-item {
+      .nav-link {
+        @include font-style(font-size(base), $font-weight-medium);
+        color: $text-secondary;
+        text-decoration: none;
+        padding: spacing(sm) spacing(md);
+        border-radius: $border-radius-base;
+        transition: all $duration-base $ease-out;
+        position: relative;
+        
+        &:hover {
+          color: $primary-color;
+          background: $primary-lighter;
+        }
+        
+        &.active {
+          color: $primary-color;
+          
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: -spacing(lg);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4rpx;
+            background: photography-gradient();
+            border-radius: 2rpx;
+          }
+        }
+      }
+    }
+  }
+  
+  .navbar-actions {
+    @include flex-center-vertical;
+    gap: spacing(md);
+    
+    .action-btn {
+      @include button-base($bg-color: transparent, $text-color: $text-secondary, $padding-v: spacing(sm), $padding-h: spacing(md));
+      
+      &:hover {
+        background: $primary-lighter;
+        color: $primary-color;
+      }
+    }
+  }
+  
+  // 深色模式适配
+  @include dark-mode {
+    background: dark-color(surface);
+    border-bottom-color: dark-color(border);
+    
+    .navbar-nav .nav-item .nav-link {
+      color: dark-color(text-secondary);
+      
+      &:hover {
+        color: dark-color(primary);
+        background: alpha-color(dark-color(primary), 0.1);
+      }
+      
+      &.active {
+        color: dark-color(primary);
+      }
+    }
+    
+    .navbar-actions .action-btn {
+      color: dark-color(text-secondary);
+      
+      &:hover {
+        color: dark-color(primary);
+        background: alpha-color(dark-color(primary), 0.1);
+      }
+    }
+  }
+}
+
+// ==================== 移动端导航 ====================
+
+.navbar-mobile {
+  display: none;
+  background: $surface-color;
+  border-bottom: 1rpx solid $border-light;
+  padding: spacing(md) spacing(lg);
+  height: 100rpx;
+  @include flex-between;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  
+  .mobile-brand {
+    @include flex-center-vertical;
+    
+    .brand-logo {
+      width: 48rpx;
+      height: 48rpx;
+      margin-right: spacing(sm);
+      border-radius: $border-radius-xs;
+    }
+    
+    .brand-text {
+      @include font-style(font-size(lg), $font-weight-bold);
+      @include text-gradient();
+    }
+  }
+  
+  .mobile-toggle {
+    @include button-base($bg-color: transparent, $text-color: $text-secondary, $padding-v: spacing(sm), $padding-h: spacing(sm));
+    
+    .toggle-icon {
+      width: 48rpx;
+      height: 48rpx;
+      position: relative;
+      
+      span {
+        display: block;
+        width: 100%;
+        height: 4rpx;
+        background: currentColor;
+        border-radius: 2rpx;
+        transition: all $duration-base $ease-out;
+        
+        &:nth-child(1) {
+          transform-origin: top left;
+        }
+        
+        &:nth-child(2) {
+          margin: 8rpx 0;
+        }
+        
+        &:nth-child(3) {
+          transform-origin: bottom left;
+        }
+      }
+    }
+    
+    &.active .toggle-icon {
+      span {
+        &:nth-child(1) {
+          transform: rotate(45deg) translate(6rpx, 6rpx);
+        }
+        
+        &:nth-child(2) {
+          opacity: 0;
+          transform: scaleX(0);
+        }
+        
+        &:nth-child(3) {
+          transform: rotate(-45deg) translate(6rpx, -6rpx);
+        }
+      }
+    }
+  }
+}
+
+// ==================== 移动端菜单 ====================
+
+.mobile-menu {
+  position: fixed;
+  top: 100rpx;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $surface-color;
+  z-index: $z-index-modal;
+  transform: translateX(-100%);
+  transition: transform $duration-base $ease-out;
+  
+  &.active {
+    transform: translateX(0);
+  }
+  
+  .menu-nav {
+    padding: spacing(lg);
+    
+    .nav-item {
+      margin-bottom: spacing(md);
+      
+      .nav-link {
+        @include font-style(font-size(lg), $font-weight-medium);
+        color: $text-primary;
+        text-decoration: none;
+        display: block;
+        padding: spacing(lg);
+        border-radius: $border-radius-base;
+        transition: all $duration-base $ease-out;
+        
+        &:hover {
+          background: $primary-lighter;
+          color: $primary-color;
+        }
+        
+        &.active {
+          background: photography-gradient();
+          color: $text-inverse;
+        }
+      }
+    }
+  }
+  
+  .menu-actions {
+    padding: spacing(lg);
+    border-top: 1rpx solid $border-light;
+    
+    .action-btn {
+      width: 100%;
+      margin-bottom: spacing(md);
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// ==================== 底部导航栏 ====================
+
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: $surface-color;
+  border-top: 1rpx solid $border-light;
+  padding: spacing(sm) 0;
+  z-index: $z-index-fixed;
+  backdrop-filter: blur(20rpx);
+  
+  .tabbar-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    
+    .tab-item {
+      @include flex-center;
+      flex-direction: column;
+      text-decoration: none;
+      color: $text-tertiary;
+      transition: color $duration-base $ease-out;
+      padding: spacing(sm);
+      min-width: 120rpx;
+      
+      .tab-icon {
+        font-size: font-size(xl);
+        margin-bottom: spacing(xs);
+        transition: all $duration-base $ease-out;
+      }
+      
+      .tab-text {
+        @include font-style(font-size(xs), $font-weight-medium);
+      }
+      
+      .tab-badge {
+        position: absolute;
+        top: spacing(xs);
+        right: spacing(lg);
+        background: $error-color;
+        color: $text-inverse;
+        font-size: font-size(xs);
+        padding: 2rpx 8rpx;
+        border-radius: $border-radius-full;
+        min-width: 32rpx;
+        text-align: center;
+      }
+      
+      &.active {
+        color: $primary-color;
+        
+        .tab-icon {
+          transform: scale(1.1);
+        }
+      }
+      
+      &:hover {
+        color: $primary-color;
+      }
+    }
+  }
+  
+  // 深色模式适配
+  @include dark-mode {
+    background: dark-color(surface);
+    border-top-color: dark-color(border);
+    
+    .tabbar-nav .tab-item {
+      color: dark-color(text-tertiary);
+      
+      &.active,
+      &:hover {
+        color: dark-color(primary);
+      }
+    }
+  }
+}
+
+// ==================== 面包屑导航 ====================
+
+.breadcrumb {
+  @include flex-center-vertical;
+  padding: spacing(md) 0;
+  
+  .breadcrumb-item {
+    @include flex-center-vertical;
+    
+    .breadcrumb-link {
+      @include font-style(font-size(sm), $font-weight-normal);
+      color: $text-secondary;
+      text-decoration: none;
+      transition: color $duration-base $ease-out;
+      
+      &:hover {
+        color: $primary-color;
+      }
+    }
+    
+    .breadcrumb-separator {
+      margin: 0 spacing(sm);
+      color: $text-quaternary;
+      font-size: font-size(xs);
+    }
+    
+    &:last-child {
+      .breadcrumb-link {
+        color: $text-primary;
+        font-weight: $font-weight-medium;
+        cursor: default;
+        
+        &:hover {
+          color: $text-primary;
+        }
+      }
+      
+      .breadcrumb-separator {
+        display: none;
+      }
+    }
+  }
+}
+
+// ==================== 侧边栏导航 ====================
+
+.sidebar {
+  width: 480rpx;
+  background: $surface-color;
+  border-right: 1rpx solid $border-light;
+  height: 100vh;
+  overflow-y: auto;
+  @include custom-scrollbar();
+  
+  .sidebar-header {
+    padding: spacing(xl) spacing(lg);
+    border-bottom: 1rpx solid $border-light;
+    
+    .sidebar-title {
+      @include font-style(font-size(lg), $font-weight-bold);
+      color: $text-primary;
+      margin: 0;
+    }
+  }
+  
+  .sidebar-nav {
+    padding: spacing(lg) 0;
+    
+    .nav-group {
+      margin-bottom: spacing(xl);
+      
+      .group-title {
+        @include font-style(font-size(xs), $font-weight-semibold);
+        color: $text-quaternary;
+        text-transform: uppercase;
+        letter-spacing: 1rpx;
+        padding: 0 spacing(lg);
+        margin-bottom: spacing(md);
+      }
+      
+      .nav-item {
+        .nav-link {
+          @include font-style(font-size(base), $font-weight-medium);
+          color: $text-secondary;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          padding: spacing(md) spacing(lg);
+          transition: all $duration-base $ease-out;
+          position: relative;
+          
+          .nav-icon {
+            font-size: font-size(lg);
+            margin-right: spacing(md);
+            width: 40rpx;
+            text-align: center;
+          }
+          
+          .nav-text {
+            flex: 1;
+          }
+          
+          .nav-arrow {
+            font-size: font-size(sm);
+            transition: transform $duration-base $ease-out;
+          }
+          
+          &:hover {
+            background: $primary-lighter;
+            color: $primary-color;
+          }
+          
+          &.active {
+            background: photography-gradient();
+            color: $text-inverse;
+            
+            &::before {
+              content: '';
+              position: absolute;
+              left: 0;
+              top: 0;
+              bottom: 0;
+              width: 6rpx;
+              background: $text-inverse;
+            }
+          }
+          
+          &.expandable.expanded .nav-arrow {
+            transform: rotate(90deg);
+          }
+        }
+        
+        .sub-nav {
+          background: $background-secondary;
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height $duration-base $ease-out;
+          
+          &.expanded {
+            max-height: 1000rpx;
+          }
+          
+          .sub-item {
+            .sub-link {
+              @include font-style(font-size(sm), $font-weight-normal);
+              color: $text-tertiary;
+              text-decoration: none;
+              display: block;
+              padding: spacing(sm) spacing(lg) spacing(sm) spacing(3xl);
+              transition: all $duration-base $ease-out;
+              
+              &:hover {
+                background: $primary-lighter;
+                color: $primary-color;
+              }
+              
+              &.active {
+                color: $primary-color;
+                font-weight: $font-weight-medium;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  // 深色模式适配
+  @include dark-mode {
+    background: dark-color(surface);
+    border-right-color: dark-color(border);
+    
+    .sidebar-header {
+      border-bottom-color: dark-color(border);
+      
+      .sidebar-title {
+        color: dark-color(text-primary);
+      }
+    }
+    
+    .sidebar-nav {
+      .nav-group .group-title {
+        color: dark-color(text-quaternary);
+      }
+      
+      .nav-item {
+        .nav-link {
+          color: dark-color(text-secondary);
+          
+          &:hover {
+            background: alpha-color(dark-color(primary), 0.1);
+            color: dark-color(primary);
+          }
+        }
+        
+        .sub-nav {
+          background: dark-color(background-secondary);
+          
+          .sub-item .sub-link {
+            color: dark-color(text-tertiary);
+            
+            &:hover {
+              background: alpha-color(dark-color(primary), 0.1);
+              color: dark-color(primary);
+            }
+            
+            &.active {
+              color: dark-color(primary);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// ==================== 响应式适配 ====================
+
+@include respond-to(md) {
+  .navbar {
+    display: none;
+  }
+  
+  .navbar-mobile {
+    display: flex;
+  }
+  
+  .sidebar {
+    width: 100%;
+    position: fixed;
+    top: 100rpx;
+    left: 0;
+    z-index: $z-index-modal;
+    transform: translateX(-100%);
+    transition: transform $duration-base $ease-out;
+    
+    &.active {
+      transform: translateX(0);
+    }
+  }
+}
+
+@include respond-to(xs) {
+  .tabbar {
+    .tabbar-nav .tab-item {
+      min-width: 100rpx;
+      padding: spacing(xs);
+      
+      .tab-icon {
+        font-size: font-size(lg);
+      }
+      
+      .tab-text {
+        font-size: font-size(xs);
+      }
+    }
+  }
+  
+  .breadcrumb {
+    .breadcrumb-item .breadcrumb-link {
+      font-size: font-size(xs);
+    }
+  }
+}
+
+// ==================== 可访问性增强 ====================
+
+@include high-contrast {
+  .navbar,
+  .navbar-mobile,
+  .tabbar,
+  .sidebar {
+    border-width: 2rpx;
+  }
+}
+
+@include reduced-motion {
+  .navbar-nav .nav-item .nav-link,
+  .mobile-toggle .toggle-icon span,
+  .mobile-menu,
+  .tabbar-nav .tab-item,
+  .sidebar-nav .nav-item .nav-link {
+    transition: none;
+  }
+  
+  .sidebar-nav .nav-item .sub-nav {
+    transition: none;
+  }
+}

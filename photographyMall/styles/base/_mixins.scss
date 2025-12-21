@@ -1,0 +1,431 @@
+/**
+ * SCSS Mixins 库
+ * SCSS Mixins Library
+ * 
+ * 提供常用的样式混合器，提高开发效率和代码复用性
+ */
+
+// ==================== 响应式断点 Mixins ====================
+
+/// 响应式断点 mixin
+/// @param {String} $breakpoint - 断点名称 (xs, sm, md, lg, xl)
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == xs {
+    @media screen and (max-width: #{$breakpoint-xs - 1}) {
+      @content;
+    }
+  }
+  @else if $breakpoint == sm {
+    @media screen and (min-width: #{$breakpoint-sm}) {
+      @content;
+    }
+  }
+  @else if $breakpoint == md {
+    @media screen and (min-width: #{$breakpoint-md}) {
+      @content;
+    }
+  }
+  @else if $breakpoint == lg {
+    @media screen and (min-width: #{$breakpoint-lg}) {
+      @content;
+    }
+  }
+  @else if $breakpoint == xl {
+    @media screen and (min-width: #{$breakpoint-xl}) {
+      @content;
+    }
+  }
+}
+
+/// 自定义断点 mixin
+/// @param {Number} $min-width - 最小宽度
+/// @param {Number} $max-width - 最大宽度 (可选)
+@mixin respond-between($min-width, $max-width: null) {
+  @if $max-width {
+    @media screen and (min-width: #{$min-width}) and (max-width: #{$max-width}) {
+      @content;
+    }
+  } @else {
+    @media screen and (min-width: #{$min-width}) {
+      @content;
+    }
+  }
+}
+
+// ==================== 布局 Mixins ====================
+
+/// Flexbox 居中对齐
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/// Flexbox 水平居中
+@mixin flex-center-horizontal {
+  display: flex;
+  justify-content: center;
+}
+
+/// Flexbox 垂直居中
+@mixin flex-center-vertical {
+  display: flex;
+  align-items: center;
+}
+
+/// Flexbox 两端对齐
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/// 绝对定位居中
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/// 容器样式
+/// @param {Number} $max-width - 最大宽度
+/// @param {Number} $padding - 左右内边距
+@mixin container($max-width: 1200rpx, $padding: $spacing-lg) {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding-left: $padding;
+  padding-right: $padding;
+}
+
+// ==================== 文字 Mixins ====================
+
+/// 文字省略号
+/// @param {Number} $lines - 行数，默认1行
+@mixin text-ellipsis($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/// 文字渐变效果
+/// @param {Color} $start-color - 起始颜色
+/// @param {Color} $end-color - 结束颜色
+/// @param {Number} $angle - 渐变角度
+@mixin text-gradient($start-color: $primary-color, $end-color: $primary-dark, $angle: 135deg) {
+  background: linear-gradient($angle, $start-color 0%, $end-color 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  // 降级方案
+  color: $start-color;
+}
+
+/// 字体样式快速设置
+/// @param {Number} $size - 字体大小
+/// @param {Number} $weight - 字体粗细
+/// @param {Number} $line-height - 行高
+/// @param {Color} $color - 文字颜色
+@mixin font-style($size: $font-size-base, $weight: $font-weight-normal, $line-height: $line-height-base, $color: $text-primary) {
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+  color: $color;
+}
+
+// ==================== 按钮 Mixins ====================
+
+/// 基础按钮样式
+/// @param {Color} $bg-color - 背景颜色
+/// @param {Color} $text-color - 文字颜色
+/// @param {Number} $padding-v - 垂直内边距
+/// @param {Number} $padding-h - 水平内边距
+/// @param {Number} $border-radius - 圆角
+@mixin button-base($bg-color: $primary-color, $text-color: $text-inverse, $padding-v: $spacing-md, $padding-h: $spacing-2xl, $border-radius: $border-radius-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $padding-v $padding-h;
+  background-color: $bg-color;
+  color: $text-color;
+  border: none;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all $duration-base $ease-out;
+  user-select: none;
+  
+  &:active {
+    transform: translateY(2rpx) scale(0.98);
+  }
+}
+
+/// 渐变按钮样式
+/// @param {Color} $start-color - 起始颜色
+/// @param {Color} $end-color - 结束颜色
+/// @param {Number} $angle - 渐变角度
+@mixin button-gradient($start-color: $primary-color, $end-color: $primary-light, $angle: 135deg) {
+  background: linear-gradient($angle, $start-color 0%, $end-color 100%);
+  box-shadow: 0 8rpx 24rpx rgba(red($start-color), green($start-color), blue($start-color), 0.15);
+  
+  &:hover {
+    box-shadow: 0 12rpx 32rpx rgba(red($start-color), green($start-color), blue($start-color), 0.3);
+    transform: translateY(-2rpx);
+  }
+  
+  &:active {
+    transform: translateY(2rpx) scale(0.98);
+    box-shadow: 0 4rpx 12rpx rgba(red($start-color), green($start-color), blue($start-color), 0.3);
+  }
+}
+
+/// 描边按钮样式
+/// @param {Color} $border-color - 边框颜色
+/// @param {Color} $text-color - 文字颜色
+/// @param {Color} $hover-bg - 悬浮背景色
+@mixin button-outline($border-color: $primary-color, $text-color: $primary-color, $hover-bg: $primary-lighter) {
+  background: transparent;
+  color: $text-color;
+  border: 2rpx solid $border-color;
+  
+  &:hover {
+    background-color: $hover-bg;
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// ==================== 卡片 Mixins ====================
+
+/// 基础卡片样式
+/// @param {Color} $bg-color - 背景颜色
+/// @param {Number} $padding - 内边距
+/// @param {Number} $border-radius - 圆角
+/// @param {String} $shadow - 阴影
+@mixin card-base($bg-color: $surface-color, $padding: $spacing-lg, $border-radius: $border-radius-card, $shadow: $shadow-color) {
+  background: $bg-color;
+  border-radius: $border-radius;
+  padding: $padding;
+  box-shadow: 0 4rpx 20rpx $shadow;
+  border: 1rpx solid $border-light;
+  transition: all $duration-base $ease-out;
+}
+
+/// 卡片悬浮效果
+/// @param {String} $shadow - 悬浮阴影
+/// @param {Number} $translate-y - Y轴位移
+@mixin card-hover($shadow: $shadow-dark, $translate-y: -2rpx) {
+  &:hover {
+    box-shadow: 0 8rpx 24rpx $shadow;
+    transform: translateY($translate-y);
+  }
+}
+
+/// 摄影主题卡片
+@mixin card-photography {
+  @include card-base();
+  @include card-hover();
+  
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4rpx;
+    background: linear-gradient(90deg, $primary-color 0%, $primary-light 100%);
+  }
+}
+
+// ==================== 动画 Mixins ====================
+
+/// 淡入动画
+/// @param {Number} $duration - 动画时长
+/// @param {String} $easing - 缓动函数
+@mixin fade-in($duration: $duration-base, $easing: $ease-out) {
+  animation: fadeIn $duration $easing;
+}
+
+/// 滑入动画
+/// @param {String} $direction - 滑入方向 (up, down, left, right)
+/// @param {Number} $duration - 动画时长
+/// @param {String} $easing - 缓动函数
+@mixin slide-in($direction: up, $duration: $duration-base, $easing: $ease-out) {
+  @if $direction == up {
+    animation: slideInUp $duration $easing;
+  } @else if $direction == down {
+    animation: slideInDown $duration $easing;
+  } @else if $direction == left {
+    animation: slideInLeft $duration $easing;
+  } @else if $direction == right {
+    animation: slideInRight $duration $easing;
+  }
+}
+
+/// 缩放动画
+/// @param {Number} $duration - 动画时长
+/// @param {String} $easing - 缓动函数
+@mixin scale-in($duration: $duration-base, $easing: $ease-out-back) {
+  animation: scaleIn $duration $easing;
+}
+
+/// 过渡效果
+/// @param {String} $property - 过渡属性
+/// @param {Number} $duration - 过渡时长
+/// @param {String} $easing - 缓动函数
+@mixin transition($property: all, $duration: $duration-base, $easing: $ease-out) {
+  transition: $property $duration $easing;
+}
+
+// ==================== 工具 Mixins ====================
+
+/// 清除浮动
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+/// 隐藏滚动条
+@mixin hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/// 自定义滚动条
+/// @param {Number} $width - 滚动条宽度
+/// @param {Color} $track-color - 轨道颜色
+/// @param {Color} $thumb-color - 滑块颜色
+@mixin custom-scrollbar($width: 8rpx, $track-color: $border-light, $thumb-color: $border-color) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+    border-radius: $width / 2;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-color;
+    border-radius: $width / 2;
+    
+    &:hover {
+      background: darken($thumb-color, 10%);
+    }
+  }
+}
+
+/// 占位符样式
+/// @param {Color} $color - 占位符颜色
+@mixin placeholder($color: $text-quaternary) {
+  &::placeholder {
+    color: $color;
+    opacity: 1;
+  }
+  
+  &::-webkit-input-placeholder {
+    color: $color;
+  }
+  
+  &::-moz-placeholder {
+    color: $color;
+    opacity: 1;
+  }
+  
+  &:-ms-input-placeholder {
+    color: $color;
+  }
+}
+
+/// 硬件加速
+@mixin hardware-acceleration {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000rpx;
+}
+
+/// 用户选择控制
+/// @param {String} $value - 选择类型 (none, text, all, auto)
+@mixin user-select($value: none) {
+  -webkit-user-select: $value;
+  -moz-user-select: $value;
+  -ms-user-select: $value;
+  user-select: $value;
+}
+
+// ==================== 摄影主题专用 Mixins ====================
+
+/// 摄影主题渐变背景
+/// @param {Number} $angle - 渐变角度
+@mixin photography-gradient($angle: 135deg) {
+  background: linear-gradient($angle, $primary-color 0%, $primary-light 100%);
+}
+
+/// 摄影主题阴影
+/// @param {String} $size - 阴影大小 (sm, base, lg)
+@mixin photography-shadow($size: base) {
+  @if $size == sm {
+    box-shadow: 0 4rpx 12rpx $shadow-primary-light;
+  } @else if $size == base {
+    box-shadow: 0 8rpx 24rpx $shadow-primary-light;
+  } @else if $size == lg {
+    box-shadow: 0 12rpx 32rpx $shadow-primary;
+  }
+}
+
+/// 摄影主题边框
+/// @param {Number} $width - 边框宽度
+/// @param {String} $style - 边框样式
+@mixin photography-border($width: 1rpx, $style: solid) {
+  border: $width $style $primary-color;
+}
+
+/// 深色模式适配
+@mixin dark-mode {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+  
+  .theme-dark & {
+    @content;
+  }
+}
+
+/// 高对比度模式适配
+@mixin high-contrast {
+  @media (prefers-contrast: high) {
+    @content;
+  }
+}
+
+/// 减少动画模式适配
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

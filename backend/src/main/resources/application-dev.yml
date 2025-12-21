@@ -1,0 +1,181 @@
+# 开发环境配置
+# 使用本地Maven启动，不依赖WSL Docker
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/photography_shop?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&useUnicode=true&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: HikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+
+  # Flyway数据库迁移配置
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: false
+    clean-disabled: false
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+      enabled: true
+
+  # 缓存配置
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=30m
+
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: NON_NULL
+    serialization:
+      write-dates-as-timestamps: false
+      fail-on-empty-beans: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    # 开启驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 开启二级缓存
+    cache-enabled: true
+    # 打印SQL语句（开发环境）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 逻辑删除配置 - 使用TIMESTAMP类型
+      logic-delete-field: deletedAt
+      logic-delete-value: now()
+      logic-not-delete-value: NULL
+      # ID生成策略
+      id-type: auto
+    banner: false
+  type-aliases-package: com.mansha.photography.entity
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.mansha.photography: DEBUG
+    com.baomidou.mybatisplus: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{requestId}] %logger{36} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{requestId}] %logger{36} - %msg%n'
+  file:
+    name: logs/photography-shop-dev.log
+    max-size: 100MB
+    max-history: 30
+
+# 应用配置
+app:
+  # JWT配置
+  jwt:
+    secret: mansha-photography-shop-jwt-secret-key-2024
+    expiration: 86400 # 24小时
+    refresh-expiration: 604800 # 7天
+  
+  # 文件存储配置
+  file:
+    upload-path: uploads/
+    max-size: 10MB
+    allowed-types: jpg,jpeg,png,gif,webp,pdf,doc,docx
+  
+  # 图片处理配置
+  image:
+    max-width: 1920
+    max-height: 1080
+    quality: 85
+    thumbnail-size: 200
+  
+  # 缓存配置
+  cache:
+    shop-info-ttl: 1800 # 店铺信息缓存30分钟
+    service-list-ttl: 3600 # 服务列表缓存1小时
+    user-info-ttl: 1800 # 用户信息缓存30分钟
+
+# 管理端配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env,loggers
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+    java:
+      enabled: true
+    os:
+      enabled: true
+
+# 开发工具配置
+debug: false
+trace: false
+
+# 自定义配置
+photography:
+  shop:
+    name: 蔓莎公主摄影工作室
+    version: 1.0.0
+    description: 小红书店铺小程序后台服务
+    contact:
+      name: Kiro
+      email: kiro@example.com
+  
+  # 小红书API配置（开发环境使用模拟数据）
+  xiaohongshu:
+    app-id: dev_app_id
+    app-secret: dev_app_secret
+    api-base-url: https://api.xiaohongshu.com
+    mock-enabled: true # 开发环境启用模拟数据
+  
+  # 支付配置（开发环境使用沙箱）
+  payment:
+    provider: pingpp
+    sandbox: true
+    webhook-secret: dev_webhook_secret
+    
+  # 短信配置（开发环境禁用）
+  sms:
+    enabled: false
+    provider: aliyun
+    
+  # 邮件配置（开发环境可选）
+  mail:
+    enabled: false
+    host: smtp.example.com
+    port: 587
+    username: noreply@example.com
+    password: password

@@ -1,0 +1,166 @@
+<!--booking.xhsml-->
+<scroll-view class="booking-page" scroll-y>
+  <!-- 加载状态 -->
+  <view xhs:if="{{loading}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 服务选择区域 -->
+  <view class="service-section card">
+    <text class="section-title">选择服务项目</text>
+    <view xhs:if="{{serviceInfo.id}}" class="selected-service" bindtap="onShowServiceSelector">
+      <view class="service-info">
+        <text class="service-name">📸 {{serviceInfo.title}}</text>
+        <text class="service-price">💰 价格: ¥{{serviceInfo.price}}</text>
+        <text class="service-duration">⏱️ 时长: {{serviceInfo.duration}}分钟</text>
+      </view>
+      <text class="change-service">点击更换</text>
+    </view>
+    <view xhs:else class="no-service" bindtap="onShowServiceSelector">
+      <text class="no-service-text">请选择服务项目</text>
+      <text class="select-hint">点击选择</text>
+    </view>
+    <text xhs:if="{{formErrors.service}}" class="error-text">{{formErrors.service}}</text>
+  </view>
+
+  <!-- 到店时间选择 -->
+  <view class="datetime-section card">
+    <text class="section-title">到店时间选择</text>
+    
+    <view class="date-selection">
+      <text class="sub-title">📅 选择日期</text>
+      <scroll-view class="date-scroll" scroll-x>
+        <view class="date-grid">
+          <view xhs:for="{{availableDates}}" 
+                xhs:key="value" 
+                class="date-item {{selectedDate === item.value ? 'selected' : ''}}"
+                data-date="{{item.value}}"
+                bindtap="onDateSelect">
+            <text class="date-text">{{item.display}}</text>
+            <text class="weekday-text">{{item.weekday}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <text xhs:if="{{formErrors.date}}" class="error-text">{{formErrors.date}}</text>
+    </view>
+
+    <view class="time-selection">
+      <text class="sub-title">🕐 选择时段</text>
+      <view class="time-grid">
+        <view xhs:for="{{availableTimeSlots}}" 
+              xhs:key="value" 
+              class="time-item {{selectedTime === item.value ? 'selected' : ''}} {{!item.available ? 'disabled' : ''}}"
+              data-time="{{item.value}}"
+              data-available="{{item.available}}"
+              bindtap="onTimeSelect">
+          <text class="time-text">{{item.display}}</text>
+          <text xhs:if="{{!item.available}}" class="unavailable-text">不可约</text>
+        </view>
+      </view>
+      <text xhs:if="{{formErrors.time}}" class="error-text">{{formErrors.time}}</text>
+    </view>
+  </view>
+
+  <!-- 预约人数选择 -->
+  <view class="people-section card">
+    <text class="section-title">预约人数选择</text>
+    <view class="people-selection">
+      <text class="people-label">👥 拍摄人数:</text>
+      <view class="people-options">
+        <view xhs:for="{{peopleOptions}}" 
+              xhs:key="index" 
+              class="people-item {{selectedPeople === item ? 'selected' : ''}}"
+              data-people="{{item}}"
+              bindtap="onPeopleSelect">
+          <text class="people-text">{{item}}人</text>
+        </view>
+      </view>
+    </view>
+    <text class="people-note">(每增加1人加收¥50)</text>
+  </view>
+
+  <!-- 联系信息填写 -->
+  <view class="contact-section card">
+    <text class="section-title">联系信息填写</text>
+    <view class="input-group">
+      <text class="input-label">👤 联系人姓名 <text class="required">*</text></text>
+      <input class="input-field {{formErrors.name ? 'error' : ''}}" 
+             placeholder="请输入真实姓名" 
+             value="{{customerName}}"
+             bindinput="onNameInput" />
+      <text xhs:if="{{formErrors.name}}" class="error-text">{{formErrors.name}}</text>
+    </view>
+    <view class="input-group">
+      <text class="input-label">📱 联系电话 <text class="required">*</text></text>
+      <input class="input-field {{formErrors.phone ? 'error' : ''}}" 
+             placeholder="请输入11位手机号" 
+             type="number"
+             maxlength="11"
+             value="{{customerPhone}}"
+             bindinput="onPhoneInput" />
+      <text xhs:if="{{formErrors.phone}}" class="error-text">{{formErrors.phone}}</text>
+    </view>
+    <view class="input-group">
+      <text class="input-label">💬 特殊要求</text>
+      <textarea class="textarea-field" 
+                placeholder="请描述您的特殊要求或注意事项（可选）" 
+                maxlength="200"
+                value="{{notes}}"
+                bindinput="onNotesInput"></textarea>
+    </view>
+  </view>
+
+  <!-- 费用明细 -->
+  <view class="cost-section card">
+    <text class="section-title">费用明细</text>
+    <view class="cost-item">
+      <text class="cost-label">服务费用:</text>
+      <text class="cost-value">¥{{serviceInfo.price || 0}}</text>
+    </view>
+    <view xhs:if="{{extraFee > 0}}" class="cost-item">
+      <text class="cost-label">人数加收:</text>
+      <text class="cost-value">¥{{extraFee}}</text>
+    </view>
+    <view class="cost-divider"></view>
+    <view class="cost-item total">
+      <text class="cost-label">总计:</text>
+      <text class="cost-value total-price">¥{{totalAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="action-btn secondary" bindtap="onGoBack">返回</button>
+    <button class="action-btn primary {{submitting ? 'loading' : ''}}" 
+            bindtap="onConfirmBooking"
+            disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '确认预约'}}
+    </button>
+  </view>
+</scroll-view>
+
+<!-- 服务选择弹窗 -->
+<view xhs:if="{{showServiceSelector}}" class="service-selector-overlay" bindtap="onHideServiceSelector">
+  <view class="service-selector" catchtap="">
+    <view class="selector-header">
+      <text class="selector-title">选择服务项目</text>
+      <text class="selector-close" bindtap="onHideServiceSelector">✕</text>
+    </view>
+    <scroll-view class="service-list" scroll-y>
+      <view xhs:for="{{allServices}}" 
+            xhs:key="id" 
+            class="service-item"
+            data-service-id="{{item.id}}"
+            bindtap="onServiceSelect">
+        <view class="service-content">
+          <text class="service-title">{{item.title}}</text>
+          <text class="service-desc">{{item.description}}</text>
+          <view class="service-meta">
+            <text class="service-price">¥{{item.price}}</text>
+            <text class="service-duration">{{item.duration}}分钟</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

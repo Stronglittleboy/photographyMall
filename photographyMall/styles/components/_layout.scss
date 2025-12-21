@@ -1,0 +1,547 @@
+/**
+ * 布局组件样式 - SCSS版本
+ * Layout Components - SCSS Version
+ * 
+ * 使用SCSS增强的摄影主题布局样式
+ */
+
+@import '../base/index';
+
+// ==================== 基础布局容器 ====================
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  
+  &-header {
+    flex-shrink: 0;
+  }
+  
+  &-main {
+    flex: 1;
+    display: flex;
+    
+    .layout-sidebar {
+      flex-shrink: 0;
+    }
+    
+    .layout-content {
+      flex: 1;
+      padding: spacing(lg);
+      background: $background-color;
+      min-height: 0; // 防止flex子项溢出
+    }
+  }
+  
+  &-footer {
+    flex-shrink: 0;
+  }
+}
+
+// ==================== 容器系统 ====================
+
+.container {
+  @include container();
+  
+  &-fluid {
+    width: 100%;
+    padding-left: spacing(lg);
+    padding-right: spacing(lg);
+  }
+  
+  &-sm {
+    @include container(640rpx);
+  }
+  
+  &-md {
+    @include container(768rpx);
+  }
+  
+  &-lg {
+    @include container(1024rpx);
+  }
+  
+  &-xl {
+    @include container(1280rpx);
+  }
+  
+  &-2xl {
+    @include container(1536rpx);
+  }
+}
+
+// ==================== 网格系统 ====================
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -#{spacing(md)};
+  margin-right: -#{spacing(md)};
+  
+  .col {
+    flex: 1;
+    padding-left: spacing(md);
+    padding-right: spacing(md);
+    
+    // 响应式列
+    &-1 { flex: 0 0 calc(100% / 12 * 1); max-width: calc(100% / 12 * 1); }
+    &-2 { flex: 0 0 calc(100% / 12 * 2); max-width: calc(100% / 12 * 2); }
+    &-3 { flex: 0 0 calc(100% / 12 * 3); max-width: calc(100% / 12 * 3); }
+    &-4 { flex: 0 0 calc(100% / 12 * 4); max-width: calc(100% / 12 * 4); }
+    &-5 { flex: 0 0 calc(100% / 12 * 5); max-width: calc(100% / 12 * 5); }
+    &-6 { flex: 0 0 calc(100% / 12 * 6); max-width: calc(100% / 12 * 6); }
+    &-7 { flex: 0 0 calc(100% / 12 * 7); max-width: calc(100% / 12 * 7); }
+    &-8 { flex: 0 0 calc(100% / 12 * 8); max-width: calc(100% / 12 * 8); }
+    &-9 { flex: 0 0 calc(100% / 12 * 9); max-width: calc(100% / 12 * 9); }
+    &-10 { flex: 0 0 calc(100% / 12 * 10); max-width: calc(100% / 12 * 10); }
+    &-11 { flex: 0 0 calc(100% / 12 * 11); max-width: calc(100% / 12 * 11); }
+    &-12 { flex: 0 0 100%; max-width: 100%; }
+    
+    &-auto {
+      flex: 0 0 auto;
+      width: auto;
+    }
+  }
+  
+  // 无间距网格
+  &.no-gutters {
+    margin-left: 0;
+    margin-right: 0;
+    
+    .col {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+  
+  // 小间距网格
+  &.gutters-sm {
+    margin-left: -#{spacing(sm)};
+    margin-right: -#{spacing(sm)};
+    
+    .col {
+      padding-left: spacing(sm);
+      padding-right: spacing(sm);
+    }
+  }
+  
+  // 大间距网格
+  &.gutters-lg {
+    margin-left: -#{spacing(lg)};
+    margin-right: -#{spacing(lg)};
+    
+    .col {
+      padding-left: spacing(lg);
+      padding-right: spacing(lg);
+    }
+  }
+}
+
+// ==================== Flexbox 工具类 ====================
+
+.d-flex { display: flex; }
+.d-inline-flex { display: inline-flex; }
+.d-block { display: block; }
+.d-inline-block { display: inline-block; }
+.d-none { display: none; }
+
+.flex-row { flex-direction: row; }
+.flex-column { flex-direction: column; }
+.flex-row-reverse { flex-direction: row-reverse; }
+.flex-column-reverse { flex-direction: column-reverse; }
+
+.flex-wrap { flex-wrap: wrap; }
+.flex-nowrap { flex-wrap: nowrap; }
+.flex-wrap-reverse { flex-wrap: wrap-reverse; }
+
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.justify-evenly { justify-content: space-evenly; }
+
+.align-start { align-items: flex-start; }
+.align-end { align-items: flex-end; }
+.align-center { align-items: center; }
+.align-baseline { align-items: baseline; }
+.align-stretch { align-items: stretch; }
+
+.align-content-start { align-content: flex-start; }
+.align-content-end { align-content: flex-end; }
+.align-content-center { align-content: center; }
+.align-content-between { align-content: space-between; }
+.align-content-around { align-content: space-around; }
+.align-content-stretch { align-content: stretch; }
+
+.flex-1 { flex: 1; }
+.flex-auto { flex: auto; }
+.flex-none { flex: none; }
+.flex-grow-0 { flex-grow: 0; }
+.flex-grow-1 { flex-grow: 1; }
+.flex-shrink-0 { flex-shrink: 0; }
+.flex-shrink-1 { flex-shrink: 1; }
+
+// ==================== 定位工具类 ====================
+
+.position-static { position: static; }
+.position-relative { position: relative; }
+.position-absolute { position: absolute; }
+.position-fixed { position: fixed; }
+.position-sticky { position: sticky; }
+
+.top-0 { top: 0; }
+.right-0 { right: 0; }
+.bottom-0 { bottom: 0; }
+.left-0 { left: 0; }
+
+.top-auto { top: auto; }
+.right-auto { right: auto; }
+.bottom-auto { bottom: auto; }
+.left-auto { left: auto; }
+
+// ==================== 浮动工具类 ====================
+
+.float-left { float: left; }
+.float-right { float: right; }
+.float-none { float: none; }
+
+.clearfix {
+  @include clearfix;
+}
+
+// ==================== 溢出工具类 ====================
+
+.overflow-auto { overflow: auto; }
+.overflow-hidden { overflow: hidden; }
+.overflow-visible { overflow: visible; }
+.overflow-scroll { overflow: scroll; }
+
+.overflow-x-auto { overflow-x: auto; }
+.overflow-x-hidden { overflow-x: hidden; }
+.overflow-x-visible { overflow-x: visible; }
+.overflow-x-scroll { overflow-x: scroll; }
+
+.overflow-y-auto { overflow-y: auto; }
+.overflow-y-hidden { overflow-y: hidden; }
+.overflow-y-visible { overflow-y: visible; }
+.overflow-y-scroll { overflow-y: scroll; }
+
+// ==================== 摄影主题布局 ====================
+
+.photography-layout {
+  background: linear-gradient(
+    135deg,
+    $background-color 0%,
+    $primary-lighter 100%
+  );
+  
+  .layout-content {
+    background: transparent;
+  }
+}
+
+.photography-section {
+  padding: spacing(3xl) 0;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2rpx;
+    background: photography-gradient();
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: spacing(3xl);
+    
+    .section-title {
+      @include font-style(font-size(3xl), $font-weight-bold, $line-height-tight);
+      @include text-gradient();
+      margin-bottom: spacing(md);
+    }
+    
+    .section-subtitle {
+      @include font-style(font-size(lg), $font-weight-normal, $line-height-relaxed);
+      color: $text-secondary;
+      max-width: 1200rpx;
+      margin: 0 auto;
+    }
+  }
+  
+  .section-content {
+    position: relative;
+  }
+  
+  // 交替背景色
+  &:nth-child(even) {
+    background: $surface-color;
+  }
+  
+  // 深色模式适配
+  @include dark-mode {
+    &:nth-child(even) {
+      background: dark-color(surface);
+    }
+    
+    .section-header {
+      .section-subtitle {
+        color: dark-color(text-secondary);
+      }
+    }
+  }
+}
+
+// ==================== 特殊布局组件 ====================
+
+.hero-section {
+  min-height: 100vh;
+  @include flex-center;
+  background: photography-gradient();
+  color: $text-inverse;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/images/hero-bg.jpg') center/cover;
+    opacity: 0.3;
+    z-index: -1;
+  }
+  
+  .hero-content {
+    max-width: 1200rpx;
+    padding: 0 spacing(lg);
+    
+    .hero-title {
+      @include font-style(font-size(5xl), $font-weight-bold, $line-height-tight);
+      margin-bottom: spacing(lg);
+      
+      @include respond-to(xs) {
+        font-size: font-size(3xl);
+      }
+    }
+    
+    .hero-subtitle {
+      @include font-style(font-size(xl), $font-weight-normal, $line-height-relaxed);
+      margin-bottom: spacing(2xl);
+      opacity: 0.9;
+      
+      @include respond-to(xs) {
+        font-size: font-size(lg);
+      }
+    }
+    
+    .hero-actions {
+      @include flex-center;
+      gap: spacing(lg);
+      
+      @include respond-to(xs) {
+        flex-direction: column;
+        gap: spacing(md);
+      }
+    }
+  }
+}
+
+.gallery-grid {
+  display: grid;
+  gap: spacing(lg);
+  
+  &.grid-masonry {
+    grid-template-columns: repeat(auto-fill, minmax(400rpx, 1fr));
+    grid-auto-rows: 20rpx;
+    
+    .gallery-item {
+      border-radius: $border-radius-base;
+      overflow: hidden;
+      box-shadow: photography-shadow(base);
+      transition: all $duration-base $ease-out;
+      
+      &:hover {
+        transform: translateY(-8rpx);
+        box-shadow: photography-shadow(lg);
+      }
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      // 动态高度
+      &.span-2 { grid-row-end: span 10; }
+      &.span-3 { grid-row-end: span 15; }
+      &.span-4 { grid-row-end: span 20; }
+      &.span-5 { grid-row-end: span 25; }
+    }
+  }
+  
+  &.grid-uniform {
+    grid-template-columns: repeat(auto-fill, minmax(300rpx, 1fr));
+    
+    .gallery-item {
+      aspect-ratio: 1;
+      border-radius: $border-radius-base;
+      overflow: hidden;
+      box-shadow: photography-shadow(base);
+      transition: all $duration-base $ease-out;
+      
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: photography-shadow(lg);
+      }
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+  
+  @include respond-to(md) {
+    &.grid-masonry,
+    &.grid-uniform {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @include respond-to(xs) {
+    &.grid-masonry,
+    &.grid-uniform {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.testimonial-carousel {
+  position: relative;
+  overflow: hidden;
+  
+  .carousel-track {
+    display: flex;
+    transition: transform $duration-slow $ease-out;
+  }
+  
+  .carousel-slide {
+    flex: 0 0 100%;
+    padding: 0 spacing(lg);
+  }
+  
+  .carousel-controls {
+    @include flex-center;
+    gap: spacing(md);
+    margin-top: spacing(xl);
+    
+    .control-btn {
+      @include button-base($bg-color: alpha-color($primary-color, 0.1), $text-color: $primary-color, $padding-v: spacing(sm), $padding-h: spacing(md));
+      border-radius: 50%;
+      
+      &:hover {
+        background: $primary-color;
+        color: $text-inverse;
+      }
+      
+      &:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+    }
+  }
+  
+  .carousel-indicators {
+    @include flex-center;
+    gap: spacing(sm);
+    margin-top: spacing(lg);
+    
+    .indicator {
+      width: 16rpx;
+      height: 16rpx;
+      border-radius: 50%;
+      background: alpha-color($primary-color, 0.3);
+      cursor: pointer;
+      transition: all $duration-base $ease-out;
+      
+      &.active {
+        background: $primary-color;
+        transform: scale(1.2);
+      }
+    }
+  }
+}
+
+// ==================== 响应式断点工具类 ====================
+
+@include respond-to(xs) {
+  .d-xs-none { display: none; }
+  .d-xs-block { display: block; }
+  .d-xs-flex { display: flex; }
+  
+  .flex-xs-column { flex-direction: column; }
+  .flex-xs-row { flex-direction: row; }
+  
+  .justify-xs-center { justify-content: center; }
+  .align-xs-center { align-items: center; }
+}
+
+@include respond-to(sm) {
+  .d-sm-none { display: none; }
+  .d-sm-block { display: block; }
+  .d-sm-flex { display: flex; }
+  
+  .flex-sm-column { flex-direction: column; }
+  .flex-sm-row { flex-direction: row; }
+  
+  .justify-sm-center { justify-content: center; }
+  .align-sm-center { align-items: center; }
+}
+
+@include respond-to(md) {
+  .d-md-none { display: none; }
+  .d-md-block { display: block; }
+  .d-md-flex { display: flex; }
+  
+  .flex-md-column { flex-direction: column; }
+  .flex-md-row { flex-direction: row; }
+  
+  .justify-md-center { justify-content: center; }
+  .align-md-center { align-items: center; }
+}
+
+@include respond-to(lg) {
+  .d-lg-none { display: none; }
+  .d-lg-block { display: block; }
+  .d-lg-flex { display: flex; }
+  
+  .flex-lg-column { flex-direction: column; }
+  .flex-lg-row { flex-direction: row; }
+  
+  .justify-lg-center { justify-content: center; }
+  .align-lg-center { align-items: center; }
+}
+
+// ==================== 可访问性增强 ====================
+
+@include reduced-motion {
+  .gallery-grid .gallery-item,
+  .testimonial-carousel .carousel-track,
+  .testimonial-carousel .carousel-indicators .indicator {
+    transition: none;
+  }
+  
+  .gallery-grid .gallery-item:hover {
+    transform: none;
+  }
+}

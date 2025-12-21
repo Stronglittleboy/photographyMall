@@ -1,0 +1,379 @@
+<template>
+  <div :class="gridClasses" :style="gridStyle">
+    <div
+      v-for="(item, index) in items"
+      :key="getItemKey(item, index)"
+      :class="getItemClasses(item, index)"
+      :style="getItemStyle(item, index)"
+      @click="handleItemClick(item, index)"
+    >
+      <!-- 图片内容 -->
+      <div v-if="item.image" class="photography-grid__item-image">
+        <img
+          :src="item.image"
+          :alt="item.title || `Grid item ${index + 1}`"
+          :loading="index < 6 ? 'eager' : 'lazy'"
+        />
+        
+        <!-- 图片遮罩 -->
+        <div class="photography-grid__item-overlay">
+          <!-- 悬浮操作 -->
+          <div class="photography-grid__item-actions">
+            <PhotographyButton
+              v-for="action in item.actions"
+              :key="action.key || action.text"
+              :type="action.type || 'primary'"
+              :size="action.size || 'small'"
+              :icon-left="action.icon"
+              @click.stop="handleActionClick(action, item, index)"
+            >
+              {{ action.text }}
+            </PhotographyButton>
+          </div>
+          
+          <!-- 快速预览图标 -->
+          <div v-if="showPreview" class="photography-grid__item-preview" @click.stop="handlePreview(item, index)">
+            <i class="el-icon-zoom-in"></i>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 文字内容 -->
+      <div v-if="showContent" class="photography-grid__item-content">
+        <h3 v-if="item.title" class="photography-grid__item-title">
+          {{ item.title }}
+        </h3>
+        
+        <p v-if="item.description" class="photography-grid__item-description">
+          {{ item.description }}
+        </p>
+        
+        <div v-if="item.meta" class="photography-grid__item-meta">
+          <span v-for="meta in item.meta" :key="meta.key || meta.text" class="meta-item">
+            <i v-if="meta.icon" :class="meta.icon"></i>
+            {{ meta.text }}
+          </span>
+        </div>
+        
+        <div v-if="item.tags" class="photography-grid__item-tags">
+          <span v-for="tag in item.tags" :key="tag" class="tag">
+            {{ tag }}
+          </span>
+        </div>
+        
+        <div v-if="item.price" class="photography-grid__item-price">
+          ¥{{ item.price }}
+        </div>
+      </div>
+      
+      <!-- 自定义内容插槽 -->
+      <slot :item="item" :index="index" name="item"></slot>
+    </div>
+    
+    <!-- 加载更多 -->
+    <div v-if="showLoadMore" class="photography-grid__load-more" @click="handleLoadMore">
+      <PhotographyButton type="text" size="large" icon-left="el-icon-plus">
+        加载更多
+      </PhotographyButton>
+    </div>
+    
+    <!-- 空状态 -->
+    <div v-if="items.length === 0" class="photography-grid__empty">
+      <div class="empty-icon">📷</div>
+      <div class="empty-text">{{ emptyText }}</div>
+      <div class="empty-description">{{ emptyDescription }}</div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { computed, ref, onMounted, onUnmounted } from 'vue'
+import PhotographyButton from './PhotographyButton.vue'
+
+// Props定义
+const props = defineProps({
+  // 网格数据
+  items: {
+    type: Array,
+    default: () => []
+  },
+  // 网格类型
+  type: {
+    type: String,
+    default: 'masonry',
+    validator: (value) => ['grid', 'masonry', 'flex', 'isotope'].includes(value)
+  },
+  // 列数配置
+  columns: {
+    type: [Number, Object],
+    default: () => ({
+      xs: 1,
+      sm: 2,
+      md: 3,
+      lg: 4,
+      xl: 5
+    })
+  },
+  // 间距
+  gap: {
+    type: [String, Number],
+    default: 'var(--spacing-lg)'
+  },
+  // 宽高比
+  aspectRatio: {
+    type: String,
+    default: 'auto'
+  },
+  // 是否显示内容
+  showContent: {
+    type: Boolean,
+    default: true
+  },
+  // 是否显示预览
+  showPreview: {
+    type: Boolean,
+    default: true
+  },
+  // 是否显示加载更多
+  showLoadMore: {
+    type: Boolean,
+    default: false
+  },
+  // 空状态文字
+  emptyText: {
+    type: String,
+    default: '暂无内容'
+  },
+  emptyDescription: {
+    type: String,
+    default: '还没有上传任何作品'
+  },
+  // 动画效果
+  animation: {
+    type: String,
+    default: 'fade-up',
+    validator: (value) => ['none', 'fade', 'fade-up', 'scale', 'slide'].includes(value)
+  },
+  // 悬浮效果
+  hoverEffect: {
+    type: String,
+    default: 'lift',
+    validator: (value) => ['none', 'lift', 'zoom', 'tilt', 'glow'].includes(value)
+  }
+})
+
+// Emits定义
+const emit = defineEmits(['item-click', 'action-click', 'preview', 'load-more'])
+
+// 响应式数据
+const gridRef = ref(null)
+const isLoading = ref(false)
+
+// 计算网格样式类
+const gridClasses = computed(() => {
+  const classes = ['photography-grid']
+  
+  // 网格类型
+  classes.push(`photography-grid--${props.type}`)
+  
+  // 动画效果
+  if (props.animation !== 'none') {
+    classes.push(`photography-grid--${props.animation}`)
+  }
+  
+  // 悬浮效果
+  if (props.hoverEffect !== 'none') {
+    classes.push(`photography-grid--hover-${props.hoverEffect}`)
+  }
+  
+  return classes
+})
+
+// 计算网格样式
+const gridStyle = computed(() => {
+  const styles = {}
+  
+  // 间距
+  if (props.gap) {
+    styles.gap = typeof props.gap === 'number' ? `${props.gap}px` : props.gap
+  }
+  
+  // 网格列数（仅对grid类型有效）
+  if (props.type === 'grid' && typeof props.columns === 'number') {
+    styles.gridTemplateColumns = `repeat(${props.columns}, 1fr)`
+  }
+  
+  return styles
+})
+
+// 获取项目key
+const getItemKey = (item, index) => {
+  return item.id || item.key || index
+}
+
+// 获取项目样式类
+const getItemClasses = (item, index) => {
+  const classes = ['photography-grid__item']
+  
+  // 项目大小
+  if (item.size) {
+    classes.push(`photography-grid__item--${item.size}`)
+  }
+  
+  // 项目类型
+  if (item.type) {
+    classes.push(`photography-grid__item--${item.type}`)
+  }
+  
+  // 特殊状态
+  if (item.featured) {
+    classes.push('photography-grid__item--featured')
+  }
+  
+  if (item.new) {
+    classes.push('photography-grid__item--new')
+  }
+  
+  return classes
+})
+
+// 获取项目样式
+const getItemStyle = (item, index) => {
+  const styles = {}
+  
+  // 宽高比
+  if (props.aspectRatio !== 'auto') {
+    styles.aspectRatio = props.aspectRatio
+  } else if (item.aspectRatio) {
+    styles.aspectRatio = item.aspectRatio
+  }
+  
+  // 自定义尺寸
+  if (item.width) {
+    styles.width = item.width
+  }
+  
+  if (item.height) {
+    styles.height = item.height
+  }
+  
+  // 动画延迟
+  if (props.animation !== 'none') {
+    styles.animationDelay = `${index * 0.1}s`
+  }
+  
+  return styles
+}
+
+// 处理项目点击
+const handleItemClick = (item, index) => {
+  emit('item-click', { item, index })
+}
+
+// 处理操作点击
+const handleActionClick = (action, item, index) => {
+  emit('action-click', { action, item, index })
+  
+  if (action.handler && typeof action.handler === 'function') {
+    action.handler(item, index)
+  }
+}
+
+// 处理预览
+const handlePreview = (item, index) => {
+  emit('preview', { item, index })
+}
+
+// 处理加载更多
+const handleLoadMore = () => {
+  if (!isLoading.value) {
+    isLoading.value = true
+    emit('load-more')
+    
+    // 模拟加载完成
+    setTimeout(() => {
+      isLoading.value = false
+    }, 1000)
+  }
+}
+
+// 瀑布流布局
+const initMasonryLayout = () => {
+  if (props.type !== 'masonry' || !gridRef.value) return
+  
+  const items = gridRef.value.querySelectorAll('.photography-grid__item')
+  const gap = 20 // 间距
+  
+  // 计算列数
+  const containerWidth = gridRef.value.offsetWidth
+  const itemWidth = 300 // 基础宽度
+  const columns = Math.floor(containerWidth / (itemWidth + gap)) || 1
+  
+  // 初始化列高度数组
+  const columnHeights = new Array(columns).fill(0)
+  
+  items.forEach((item, index) => {
+    // 找到最短的列
+    const shortestColumnIndex = columnHeights.indexOf(Math.min(...columnHeights))
+    
+    // 设置项目位置
+    const x = shortestColumnIndex * (itemWidth + gap)
+    const y = columnHeights[shortestColumnIndex]
+    
+    item.style.position = 'absolute'
+    item.style.left = `${x}px`
+    item.style.top = `${y}px`
+    item.style.width = `${itemWidth}px`
+    
+    // 更新列高度
+    columnHeights[shortestColumnIndex] += item.offsetHeight + gap
+  })
+  
+  // 设置容器高度
+  const maxHeight = Math.max(...columnHeights)
+  gridRef.value.style.height = `${maxHeight}px`
+}
+
+// 响应式处理
+const handleResize = () => {
+  if (props.type === 'masonry') {
+    setTimeout(initMasonryLayout, 100)
+  }
+}
+
+// 生命周期
+onMounted(() => {
+  if (props.type === 'masonry') {
+    setTimeout(initMasonryLayout, 100)
+  }
+  
+  window.addEventListener('resize', handleResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize)
+})
+
+// 暴露方法
+defineExpose({
+  refresh: initMasonryLayout,
+  gridRef
+})
+</script>
+
+<style lang="scss" scoped>
+// 组件特定样式
+.photography-grid {
+  // 确保网格正确显示
+  &__item {
+    will-change: transform;
+  }
+  
+  // 触摸设备优化
+  @media (hover: none) and (pointer: coarse) {
+    &__item-overlay {
+      opacity: 0.8;
+    }
+  }
+}
+</style>

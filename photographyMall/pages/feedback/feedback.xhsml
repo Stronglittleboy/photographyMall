@@ -1,0 +1,33 @@
+<!--feedback.xhsml-->
+<view class="feedback-page">
+  <view class="feedback-form card">
+    <view class="form-group">
+      <text class="form-label">反馈类型</text>
+      <picker range="{{typeOptions}}" range-key="label" value="{{feedbackType}}" bindchange="onTypeChange">
+        <view class="picker-view">
+          <text class="picker-text">{{typeOptions[feedbackType].label || '请选择'}}</text>
+          <text class="picker-arrow">></text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">反馈内容 *</text>
+      <textarea class="feedback-textarea" 
+                placeholder="请详细描述您的意见或建议..."
+                value="{{feedbackContent}}"
+                bindinput="onContentInput"
+                maxlength="500"></textarea>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">联系方式</text>
+      <input class="contact-input" 
+             placeholder="请输入手机号或邮箱（可选）"
+             value="{{contactInfo}}"
+             bindinput="onContactInput" />
+    </view>
+
+    <button class="submit-btn" bindtap="onSubmit">提交反馈</button>
+  </view>
+</view>

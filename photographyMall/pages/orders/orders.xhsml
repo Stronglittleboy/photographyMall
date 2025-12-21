@@ -1,0 +1,24 @@
+<!--orders.xhsml-->
+<view class="orders-page">
+  <view xhs:for="{{orders}}" xhs:key="id" class="order-item card">
+    <view class="order-header">
+      <text class="order-id">订单号: {{item.id}}</text>
+      <text class="order-status status-{{item.status}}">{{item.status}}</text>
+    </view>
+    <view class="order-content">
+      <image class="order-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="order-info">
+        <text class="service-name">{{item.serviceName}}</text>
+        <text class="order-time">下单时间: {{item.createTime}}</text>
+        <text class="order-amount">¥{{item.amount}}</text>
+      </view>
+    </view>
+    <view class="order-actions">
+      <button class="detail-btn" data-id="{{item.id}}" bindtap="onOrderDetail">查看详情</button>
+    </view>
+  </view>
+  
+  <view xhs:if="{{orders.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无订单记录</text>
+  </view>
+</view>
