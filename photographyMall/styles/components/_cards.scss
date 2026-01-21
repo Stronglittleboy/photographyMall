@@ -1,0 +1,737 @@
+/**
+ * 卡片组件样式 - SCSS版本 (高端极简摄影风格)
+ * Card Components - SCSS Version (High-End Minimalist Photography Style)
+ * 
+ * 统一卡片的圆角、阴影和间距，应用新的背景色系统
+ * 符合需求 3.2: 统一卡片的圆角、阴影和间距，应用新的背景色系统
+ */
+
+@import '../base/index';
+
+// ==================== 基础卡片类 - 统一设计 ====================
+
+.card {
+  // 使用设计令牌系统的统一样式
+  background: var(--surface-white);
+  border-radius: var(--border-radius-base);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-base) var(--spacing-lg);
+  box-shadow: var(--shadow-xs);
+  border: 1rpx solid var(--border-light);
+  transition: var(--transition-base);
+  
+  // 降级方案
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin: 16rpx 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid #E8E8E8;
+  
+  // 卡片内容区域
+  &-body {
+    padding: var(--spacing-lg);
+    padding: 24rpx; /* 降级方案 */
+  }
+  
+  &-header {
+    padding: var(--spacing-lg) var(--spacing-lg) 0;
+    border-bottom: 1rpx solid var(--border-light);
+    margin-bottom: var(--spacing-lg);
+    
+    /* 降级方案 */
+    padding: 24rpx 24rpx 0;
+    border-bottom: 1rpx solid #E8E8E8;
+    margin-bottom: 24rpx;
+    
+    .card-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.2;
+      margin: 0 0 var(--spacing-sm);
+      color: var(--text-primary);
+      
+      /* 降级方案 */
+      font-size: 32rpx;
+      font-weight: 600;
+      margin: 0 0 12rpx;
+      color: #111111;
+    }
+    
+    .card-subtitle {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.4;
+      margin: 0;
+      color: var(--text-secondary);
+      
+      /* 降级方案 */
+      font-size: 24rpx;
+      font-weight: 400;
+      color: #666666;
+    }
+  }
+  
+  &-footer {
+    padding: 0 var(--spacing-lg) var(--spacing-lg);
+    border-top: 1rpx solid var(--border-light);
+    margin-top: var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    /* 降级方案 */
+    padding: 0 24rpx 24rpx;
+    border-top: 1rpx solid #E8E8E8;
+    margin-top: 24rpx;
+  }
+  
+  // 悬停效果
+  &:hover {
+    box-shadow: var(--shadow-base);
+    transform: translateY(-2rpx);
+    
+    /* 降级方案 */
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  }
+}
+
+// ==================== 摄影主题卡片 - 黑灰色系 ====================
+
+.card-photography {
+  // 应用新的背景色系统
+  background: var(--surface-white);
+  border-radius: var(--border-radius-base);
+  box-shadow: var(--shadow-base);
+  border: 1rpx solid var(--border-light);
+  position: relative;
+  overflow: hidden;
+  
+  /* 降级方案 */
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid #E8E8E8;
+  
+  // 摄影主题特有的顶部装饰条 - 使用黑灰色系
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4rpx;
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+    
+    /* 降级方案 */
+    background: linear-gradient(135deg, #2C2C2C 0%, #8B8B8B 100%);
+  }
+  
+  // 摄影作品展示卡片
+  &.card-artwork {
+    padding: 0;
+    overflow: hidden;
+    
+    .card-image {
+      width: 100%;
+      height: 400rpx;
+      object-fit: cover;
+      transition: var(--transition-slow);
+      
+      /* 降级方案 */
+      transition: transform 0.5s ease-out;
+    }
+    
+    .card-content {
+      padding: var(--spacing-lg);
+      
+      /* 降级方案 */
+      padding: 24rpx;
+      
+      .artwork-title {
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-semibold);
+        color: var(--text-primary);
+        margin-bottom: var(--spacing-sm);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        
+        /* 降级方案 */
+        font-size: 32rpx;
+        font-weight: 600;
+        color: #111111;
+        margin-bottom: 12rpx;
+      }
+      
+      .artwork-description {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-normal);
+        color: var(--text-secondary);
+        margin-bottom: var(--spacing-base);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        
+        /* 降级方案 */
+        font-size: 24rpx;
+        font-weight: 400;
+        color: #666666;
+        margin-bottom: 16rpx;
+      }
+      
+      .artwork-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        .artwork-date {
+          font-size: var(--font-size-xs);
+          font-weight: var(--font-weight-normal);
+          color: var(--text-tertiary);
+          
+          /* 降级方案 */
+          font-size: 20rpx;
+          font-weight: 400;
+          color: #999999;
+        }
+        
+        .artwork-category {
+          font-size: var(--font-size-xs);
+          font-weight: var(--font-weight-medium);
+          color: var(--brand-primary);
+          background: var(--surface-light);
+          padding: var(--spacing-xs) var(--spacing-sm);
+          border-radius: var(--border-radius-xs);
+          
+          /* 降级方案 */
+          font-size: 20rpx;
+          font-weight: 500;
+          color: #2C2C2C;
+          background: #FAFBFC;
+          padding: 8rpx 12rpx;
+          border-radius: 4rpx;
+        }
+      }
+    }
+    
+    &:hover {
+      .card-image {
+        transform: scale(1.05);
+      }
+    }
+  }
+  
+  // 服务项目卡片 - 统一设计风格
+  &.card-service {
+    text-align: center;
+    
+    .service-icon {
+      width: 120rpx;
+      height: 120rpx;
+      margin: 0 auto var(--spacing-lg);
+      background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      /* 降级方案 */
+      margin: 0 auto 24rpx;
+      background: linear-gradient(135deg, #2C2C2C 0%, #8B8B8B 100%);
+      
+      .icon {
+        font-size: var(--font-size-xl);
+        color: var(--surface-white);
+        
+        /* 降级方案 */
+        font-size: 36rpx;
+        color: #FFFFFF;
+      }
+    }
+    
+    .service-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-base);
+      
+      /* 降级方案 */
+      font-size: 36rpx;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 16rpx;
+    }
+    
+    .service-description {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-normal);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-lg);
+      line-height: 1.6;
+      
+      /* 降级方案 */
+      font-size: 28rpx;
+      font-weight: 400;
+      color: #666666;
+      margin-bottom: 24rpx;
+    }
+    
+    .service-price {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      color: var(--accent-gold);
+      margin-bottom: var(--spacing-lg);
+      
+      /* 降级方案 */
+      font-size: 36rpx;
+      font-weight: 600;
+      color: #D4AF37;
+      margin-bottom: 24rpx;
+      
+      .currency {
+        font-size: var(--font-size-lg);
+        
+        /* 降级方案 */
+        font-size: 32rpx;
+      }
+      
+      .period {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-normal);
+        color: var(--text-tertiary);
+        
+        /* 降级方案 */
+        font-size: 24rpx;
+        font-weight: 400;
+        color: #999999;
+      }
+    }
+    
+    .service-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--spacing-xl);
+      
+      /* 降级方案 */
+      margin: 0 0 32rpx;
+      
+      li {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-normal);
+        color: var(--text-secondary);
+        margin-bottom: var(--spacing-sm);
+        position: relative;
+        padding-left: var(--spacing-lg);
+        
+        /* 降级方案 */
+        font-size: 24rpx;
+        font-weight: 400;
+        color: #666666;
+        margin-bottom: 12rpx;
+        padding-left: 24rpx;
+        
+        &::before {
+          content: '✓';
+          position: absolute;
+          left: 0;
+          color: var(--accent-gold);
+          font-weight: var(--font-weight-semibold);
+          
+          /* 降级方案 */
+          color: #D4AF37;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+// ==================== 卡片变体 - 统一圆角和间距 ====================
+
+.card-compact {
+  padding: var(--spacing-base);
+  
+  /* 降级方案 */
+  padding: 16rpx;
+  
+  .card-body {
+    padding: var(--spacing-base);
+    
+    /* 降级方案 */
+    padding: 16rpx;
+  }
+  
+  .card-header {
+    padding: var(--spacing-base) var(--spacing-base) 0;
+    margin-bottom: var(--spacing-base);
+    
+    /* 降级方案 */
+    padding: 16rpx 16rpx 0;
+    margin-bottom: 16rpx;
+  }
+  
+  .card-footer {
+    padding: 0 var(--spacing-base) var(--spacing-base);
+    margin-top: var(--spacing-base);
+    
+    /* 降级方案 */
+    padding: 0 16rpx 16rpx;
+    margin-top: 16rpx;
+  }
+}
+
+.card-spacious {
+  padding: var(--spacing-2xl);
+  
+  /* 降级方案 */
+  padding: 48rpx;
+  
+  .card-body {
+    padding: var(--spacing-2xl);
+    
+    /* 降级方案 */
+    padding: 48rpx;
+  }
+  
+  .card-header {
+    padding: var(--spacing-2xl) var(--spacing-2xl) 0;
+    margin-bottom: var(--spacing-2xl);
+    
+    /* 降级方案 */
+    padding: 48rpx 48rpx 0;
+    margin-bottom: 48rpx;
+  }
+  
+  .card-footer {
+    padding: 0 var(--spacing-2xl) var(--spacing-2xl);
+    margin-top: var(--spacing-2xl);
+    
+    /* 降级方案 */
+    padding: 0 48rpx 48rpx;
+    margin-top: 48rpx;
+  }
+}
+
+// 扁平卡片 - 无阴影
+.card-flat {
+  box-shadow: none;
+  border: 1rpx solid var(--border-light);
+  
+  /* 降级方案 */
+  border: 1rpx solid #E8E8E8;
+}
+
+// 悬浮卡片 - 强阴影
+.card-elevated {
+  box-shadow: var(--shadow-md);
+  
+  /* 降级方案 */
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+  
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4rpx);
+    
+    /* 降级方案 */
+    box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.08);
+  }
+}
+
+// 最小化卡片 - 极简风格
+.card-minimal {
+  box-shadow: none;
+  border: 1rpx solid var(--border-light);
+  background: var(--surface-light);
+  
+  /* 降级方案 */
+  border: 1rpx solid #E8E8E8;
+  background: #FAFBFC;
+}
+
+// ==================== 卡片状态 - 统一阴影效果 ====================
+
+.card-hover {
+  cursor: pointer;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: var(--shadow-base);
+    transform: translateY(-2rpx);
+    
+    /* 降级方案 */
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  }
+}
+
+.card-active {
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-base);
+  
+  /* 降级方案 */
+  border-color: #2C2C2C;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  
+  &::before {
+    height: 6rpx;
+  }
+}
+
+.card-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  
+  &:hover {
+    transform: none;
+    box-shadow: var(--shadow-xs);
+    
+    /* 降级方案 */
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  }
+}
+
+// ==================== 卡片布局 ====================
+
+.card-horizontal {
+  @include flex-center-vertical;
+  
+  .card-image {
+    width: 200rpx;
+    height: 150rpx;
+    object-fit: cover;
+    border-radius: $border-radius-base;
+    margin-right: spacing(lg);
+    flex-shrink: 0;
+  }
+  
+  .card-content {
+    flex: 1;
+  }
+  
+  @include respond-to(xs) {
+    flex-direction: column;
+    
+    .card-image {
+      width: 100%;
+      height: 200rpx;
+      margin-right: 0;
+      margin-bottom: spacing(md);
+    }
+  }
+}
+
+// ==================== 卡片网格 ====================
+
+.card-grid {
+  display: grid;
+  gap: spacing(lg);
+  
+  &.grid-1 {
+    grid-template-columns: 1fr;
+  }
+  
+  &.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  &.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  &.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  // 响应式网格
+  @include respond-to(md) {
+    &.grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @include respond-to(xs) {
+    &.grid-2,
+    &.grid-3,
+    &.grid-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// ==================== 特殊卡片类型 ====================
+
+.card-testimonial {
+  @include card-photography();
+  
+  position: relative;
+  text-align: center;
+  
+  .testimonial-quote {
+    @include font-style(font-size(lg), $font-weight-normal, $line-height-relaxed);
+    color: $text-secondary;
+    font-style: italic;
+    margin-bottom: spacing(xl);
+    position: relative;
+    
+    &::before,
+    &::after {
+      content: '"';
+      @include font-style(font-size(3xl), $font-weight-bold);
+      color: $primary-color;
+      position: absolute;
+    }
+    
+    &::before {
+      top: -spacing(md);
+      left: -spacing(lg);
+    }
+    
+    &::after {
+      bottom: -spacing(xl);
+      right: -spacing(lg);
+    }
+  }
+  
+  .testimonial-author {
+    @include flex-center;
+    
+    .author-avatar {
+      width: 80rpx;
+      height: 80rpx;
+      border-radius: 50%;
+      margin-right: spacing(md);
+      object-fit: cover;
+    }
+    
+    .author-info {
+      text-align: left;
+      
+      .author-name {
+        @include font-style(font-size(base), $font-weight-semibold);
+        margin-bottom: spacing(xs);
+      }
+      
+      .author-title {
+        @include font-style(font-size(sm), $font-weight-normal);
+        color: $text-tertiary;
+      }
+    }
+  }
+}
+
+.card-stats {
+  @include card-photography();
+  
+  text-align: center;
+  
+  .stats-number {
+    @include font-style(font-size(4xl), $font-weight-bold);
+    @include text-gradient();
+    margin-bottom: spacing(sm);
+  }
+  
+  .stats-label {
+    @include font-style(font-size(base), $font-weight-medium);
+    color: $text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 1rpx;
+  }
+  
+  .stats-change {
+    @include font-style(font-size(sm), $font-weight-medium);
+    margin-top: spacing(sm);
+    
+    &.positive {
+      color: $success-color;
+      
+      &::before {
+        content: '↗ ';
+      }
+    }
+    
+    &.negative {
+      color: $error-color;
+      
+      &::before {
+        content: '↘ ';
+      }
+    }
+  }
+}
+
+// ==================== 卡片动画 ====================
+
+.card-fade-in {
+  @include fade-in();
+}
+
+.card-slide-up {
+  @include slide-in(up);
+}
+
+.card-scale-in {
+  @include scale-in();
+}
+
+// ==================== 响应式适配 ====================
+
+@include respond-to(xs) {
+  .card {
+    margin: spacing(sm) 0;
+    
+    .card-body,
+    .card-header,
+    .card-footer {
+      padding-left: spacing(md);
+      padding-right: spacing(md);
+    }
+  }
+  
+  .card-photography.card-artwork {
+    .card-image {
+      height: 300rpx;
+    }
+  }
+  
+  .card-photography.card-service {
+    .service-icon {
+      width: 100rpx;
+      height: 100rpx;
+      
+      .icon {
+        font-size: font-size(2xl);
+      }
+    }
+  }
+}
+
+// ==================== 可访问性增强 ====================
+
+@include high-contrast {
+  .card {
+    border: 2rpx solid currentColor;
+  }
+  
+  .card-active {
+    border-width: 4rpx;
+  }
+}
+
+@include reduced-motion {
+  .card {
+    transition: none;
+    
+    &:hover {
+      transform: none;
+    }
+  }
+  
+  .card-photography.card-artwork:hover .card-image {
+    transform: none;
+  }
+}

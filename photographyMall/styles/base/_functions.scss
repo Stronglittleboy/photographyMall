@@ -1,0 +1,381 @@
+/**
+ * SCSS Functions 库
+ * SCSS Functions Library
+ * 
+ * 提供常用的样式函数，增强SCSS编程能力
+ */
+
+// ==================== 颜色函数 ====================
+
+/// 获取颜色的透明度版本
+/// @param {Color} $color - 基础颜色
+/// @param {Number} $alpha - 透明度 (0-1)
+/// @return {Color} - 带透明度的颜色
+@function alpha-color($color, $alpha) {
+  @return rgba($color, $alpha);
+}
+
+/// 获取颜色的亮度值
+/// @param {Color} $color - 颜色值
+/// @return {Number} - 亮度值 (0-1)
+@function luminance($color) {
+  $red: red($color) / 255;
+  $green: green($color) / 255;
+  $blue: blue($color) / 255;
+  
+  $red: if($red <= 0.03928, $red / 12.92, pow(($red + 0.055) / 1.055, 2.4));
+  $green: if($green <= 0.03928, $green / 12.92, pow(($green + 0.055) / 1.055, 2.4));
+  $blue: if($blue <= 0.03928, $blue / 12.92, pow(($blue + 0.055) / 1.055, 2.4));
+  
+  @return 0.2126 * $red + 0.7152 * $green + 0.0722 * $blue;
+}
+
+/// 计算两个颜色的对比度
+/// @param {Color} $color1 - 颜色1
+/// @param {Color} $color2 - 颜色2
+/// @return {Number} - 对比度值
+@function contrast-ratio($color1, $color2) {
+  $luminance1: luminance($color1);
+  $luminance2: luminance($color2);
+  
+  $lighter: max($luminance1, $luminance2);
+  $darker: min($luminance1, $luminance2);
+  
+  @return ($lighter + 0.05) / ($darker + 0.05);
+}
+
+/// 根据背景色自动选择文字颜色
+/// @param {Color} $bg-color - 背景颜色
+/// @param {Color} $light-color - 浅色文字
+/// @param {Color} $dark-color - 深色文字
+/// @return {Color} - 最佳文字颜色
+@function auto-text-color($bg-color, $light-color: #ffffff, $dark-color: #000000) {
+  $light-contrast: contrast-ratio($bg-color, $light-color);
+  $dark-contrast: contrast-ratio($bg-color, $dark-color);
+  
+  @return if($light-contrast > $dark-contrast, $light-color, $dark-color);
+}
+
+/// 生成颜色的色调变体
+/// @param {Color} $color - 基础颜色
+/// @param {Number} $amount - 调整量 (-100 到 100)
+/// @return {Color} - 调整后的颜色
+@function tint($color, $amount) {
+  @return mix(white, $color, $amount);
+}
+
+@function shade($color, $amount) {
+  @return mix(black, $color, $amount);
+}
+
+/// 生成摄影主题色彩变体
+/// @param {String} $variant - 变体类型 (lighter, light, base, dark, darker)
+/// @return {Color} - 对应的颜色值
+@function photography-color($variant: base) {
+  @if $variant == lighter {
+    @return $primary-lighter;
+  } @else if $variant == light {
+    @return $primary-light;
+  } @else if $variant == base {
+    @return $primary-color;
+  } @else if $variant == dark {
+    @return $primary-dark;
+  } @else if $variant == darker {
+    @return $primary-darker;
+  } @else {
+    @warn "Unknown variant: #{$variant}. Available variants: lighter, light, base, dark, darker";
+    @return $primary-color;
+  }
+}
+
+// ==================== 尺寸函数 ====================
+
+/// 将px转换为rpx (小程序单位)
+/// @param {Number} $px - px值
+/// @return {Number} - rpx值
+@function px-to-rpx($px) {
+  @return $px * 2rpx;
+}
+
+/// 将rpx转换为px
+/// @param {Number} $rpx - rpx值
+/// @return {Number} - px值
+@function rpx-to-px($rpx) {
+  @return $rpx / 2;
+}
+
+/// 计算相对尺寸
+/// @param {Number} $target - 目标尺寸
+/// @param {Number} $context - 上下文尺寸
+/// @return {Number} - 相对尺寸 (em)
+@function relative-size($target, $context: 16px) {
+  @return $target / $context * 1em;
+}
+
+/// 获取间距值
+/// @param {String|Number} $size - 间距大小名称或数值
+/// @return {Number} - 间距值
+@function spacing($size) {
+  @if type-of($size) == number {
+    @return $size;
+  }
+  
+  @if $size == xs {
+    @return $spacing-xs;
+  } @else if $size == sm {
+    @return $spacing-sm;
+  } @else if $size == base {
+    @return $spacing-base;
+  } @else if $size == md {
+    @return $spacing-md;
+  } @else if $size == lg {
+    @return $spacing-lg;
+  } @else if $size == xl {
+    @return $spacing-xl;
+  } @else if $size == 2xl {
+    @return $spacing-2xl;
+  } @else if $size == 3xl {
+    @return $spacing-3xl;
+  } @else {
+    @warn "Unknown spacing size: #{$size}";
+    @return $spacing-base;
+  }
+}
+
+/// 获取字体大小
+/// @param {String} $size - 字体大小名称
+/// @return {Number} - 字体大小值
+@function font-size($size) {
+  @if $size == xs {
+    @return $font-size-xs;
+  } @else if $size == sm {
+    @return $font-size-sm;
+  } @else if $size == base {
+    @return $font-size-base;
+  } @else if $size == md {
+    @return $font-size-md;
+  } @else if $size == lg {
+    @return $font-size-lg;
+  } @else if $size == xl {
+    @return $font-size-xl;
+  } @else if $size == 2xl {
+    @return $font-size-2xl;
+  } @else if $size == 3xl {
+    @return $font-size-3xl;
+  } @else if $size == 4xl {
+    @return $font-size-4xl;
+  } @else if $size == 5xl {
+    @return $font-size-5xl;
+  } @else {
+    @warn "Unknown font size: #{$size}";
+    @return $font-size-base;
+  }
+}
+
+// ==================== 数学函数 ====================
+
+/// 计算幂次方
+/// @param {Number} $base - 底数
+/// @param {Number} $exponent - 指数
+/// @return {Number} - 结果
+@function pow($base, $exponent) {
+  $result: 1;
+  
+  @if $exponent > 0 {
+    @for $i from 1 through $exponent {
+      $result: $result * $base;
+    }
+  } @else if $exponent < 0 {
+    @for $i from 1 through abs($exponent) {
+      $result: $result / $base;
+    }
+  }
+  
+  @return $result;
+}
+
+/// 获取最大值
+/// @param {Number...} $numbers - 数字列表
+/// @return {Number} - 最大值
+@function max($numbers...) {
+  $max: nth($numbers, 1);
+  
+  @each $number in $numbers {
+    @if $number > $max {
+      $max: $number;
+    }
+  }
+  
+  @return $max;
+}
+
+/// 获取最小值
+/// @param {Number...} $numbers - 数字列表
+/// @return {Number} - 最小值
+@function min($numbers...) {
+  $min: nth($numbers, 1);
+  
+  @each $number in $numbers {
+    @if $number < $min {
+      $min: $number;
+    }
+  }
+  
+  @return $min;
+}
+
+/// 限制数值范围
+/// @param {Number} $value - 输入值
+/// @param {Number} $min - 最小值
+/// @param {Number} $max - 最大值
+/// @return {Number} - 限制后的值
+@function clamp($value, $min, $max) {
+  @return max($min, min($value, $max));
+}
+
+// ==================== 字符串函数 ====================
+
+/// 替换字符串
+/// @param {String} $string - 原字符串
+/// @param {String} $search - 搜索字符串
+/// @param {String} $replace - 替换字符串
+/// @return {String} - 替换后的字符串
+@function str-replace($string, $search, $replace: '') {
+  $index: str-index($string, $search);
+  
+  @if $index {
+    @return str-slice($string, 1, $index - 1) + $replace + str-replace(str-slice($string, $index + str-length($search)), $search, $replace);
+  }
+  
+  @return $string;
+}
+
+/// 转换为小写
+/// @param {String} $string - 输入字符串
+/// @return {String} - 小写字符串
+@function to-lower-case($string) {
+  $lower-case: 'abcdefghijklmnopqrstuvwxyz';
+  $upper-case: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  $result: '';
+  
+  @for $i from 1 through str-length($string) {
+    $char: str-slice($string, $i, $i);
+    $index: str-index($upper-case, $char);
+    
+    @if $index {
+      $char: str-slice($lower-case, $index, $index);
+    }
+    
+    $result: $result + $char;
+  }
+  
+  @return $result;
+}
+
+// ==================== 列表函数 ====================
+
+/// 获取列表中的最后一个元素
+/// @param {List} $list - 输入列表
+/// @return {*} - 最后一个元素
+@function last($list) {
+  @return nth($list, length($list));
+}
+
+/// 反转列表
+/// @param {List} $list - 输入列表
+/// @return {List} - 反转后的列表
+@function reverse($list) {
+  $result: ();
+  
+  @for $i from length($list) through 1 {
+    $result: append($result, nth($list, $i));
+  }
+  
+  @return $result;
+}
+
+// ==================== 摄影主题专用函数 ====================
+
+/// 生成摄影主题阴影
+/// @param {String} $size - 阴影大小 (xs, sm, base, md, lg, xl, 2xl)
+/// @param {Color} $color - 阴影颜色
+/// @return {String} - 阴影值
+@function photography-shadow($size: base, $color: $shadow-primary-light) {
+  @if $size == xs {
+    @return 0 2rpx 8rpx $color;
+  } @else if $size == sm {
+    @return 0 4rpx 12rpx $color;
+  } @else if $size == base {
+    @return 0 8rpx 24rpx $color;
+  } @else if $size == md {
+    @return 0 12rpx 32rpx $color;
+  } @else if $size == lg {
+    @return 0 16rpx 48rpx $color;
+  } @else if $size == xl {
+    @return 0 20rpx 56rpx $color;
+  } @else if $size == 2xl {
+    @return 0 24rpx 64rpx $color;
+  } @else {
+    @warn "Unknown shadow size: #{$size}";
+    @return 0 8rpx 24rpx $color;
+  }
+}
+
+/// 生成摄影主题渐变
+/// @param {Number} $angle - 渐变角度
+/// @param {Color} $start - 起始颜色
+/// @param {Color} $end - 结束颜色
+/// @return {String} - 渐变值
+@function photography-gradient($angle: 135deg, $start: $primary-color, $end: $primary-light) {
+  @return linear-gradient($angle, $start 0%, $end 100%);
+}
+
+/// 获取深色模式颜色
+/// @param {String} $color-name - 颜色名称
+/// @return {Color} - 深色模式颜色
+@function dark-color($color-name) {
+  @if $color-name == primary {
+    @return $dark-primary-color;
+  } @else if $color-name == primary-light {
+    @return $dark-primary-light;
+  } @else if $color-name == primary-dark {
+    @return $dark-primary-dark;
+  } @else if $color-name == background {
+    @return $dark-background-color;
+  } @else if $color-name == background-secondary {
+    @return $dark-background-secondary;
+  } @else if $color-name == surface {
+    @return $dark-surface-color;
+  } @else if $color-name == surface-elevated {
+    @return $dark-surface-elevated;
+  } @else if $color-name == text-primary {
+    @return $dark-text-primary;
+  } @else if $color-name == text-secondary {
+    @return $dark-text-secondary;
+  } @else if $color-name == text-tertiary {
+    @return $dark-text-tertiary;
+  } @else if $color-name == border {
+    @return $dark-border-color;
+  } @else {
+    @warn "Unknown dark color: #{$color-name}";
+    @return $dark-text-primary;
+  }
+}
+
+/// 检查是否为有效的CSS单位
+/// @param {*} $value - 检查的值
+/// @return {Boolean} - 是否为有效单位
+@function is-valid-length($value) {
+  @return type-of($value) == number and not unitless($value);
+}
+
+/// 安全的单位转换
+/// @param {Number} $value - 输入值
+/// @param {String} $unit - 目标单位
+/// @return {Number} - 转换后的值
+@function safe-unit($value, $unit: rpx) {
+  @if unitless($value) {
+    @return $value * 1#{$unit};
+  }
+  @return $value;
+}

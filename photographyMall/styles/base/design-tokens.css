@@ -1,0 +1,251 @@
+/**
+ * 高端极简摄影风格设计令牌系统
+ * High-End Minimalist Photography Design Token System
+ * 
+ * 基于设计文档定义的设计令牌
+ * 严格按照需求 1.1-1.6 实施
+ */
+
+/* ==================== 设计令牌定义 ==================== */
+:root {
+  /* ========== 颜色系统 - Design Tokens ========== */
+  
+  /* 主要颜色 */
+  --bg-primary: #F7F8FA;        /* 主背景 - 浅灰 */
+  --text-primary: #111111;      /* 主标题 - 深黑 */
+  --text-secondary: #666666;    /* 正文 - 中灰 */
+  --text-tertiary: #999999;     /* 辅助 - 浅灰 */
+
+  /* 品牌色系 */
+  --brand-primary: #2C2C2C;     /* 黑灰 - 主色 */
+  --brand-secondary: #8B8B8B;   /* 暖灰 - 辅助 */
+  --accent-gold: #D4AF37;       /* 香槟金 - 点缀 */
+
+  /* 功能色系 */
+  --surface-white: #FFFFFF;     /* 卡片背景 */
+  --surface-light: #FAFBFC;     /* 浅色表面 */
+  --border-light: #E8E8E8;      /* 浅色边框 */
+  --shadow-soft: rgba(0,0,0,0.08); /* 柔和阴影 */
+  
+  /* ========== 字体系统 - Design Tokens ========== */
+  
+  /* 字体大小 */
+  --font-size-xs: 20rpx;        /* 极小文字 */
+  --font-size-sm: 24rpx;        /* 小文字 */
+  --font-size-base: 28rpx;      /* 基础文字 */
+  --font-size-lg: 32rpx;        /* 大文字 */
+  --font-size-xl: 36rpx;        /* 特大文字 */
+
+  /* 字体权重 */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  
+  /* ========== 间距系统 - Design Tokens ========== */
+  
+  /* 间距 */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 12rpx;
+  --spacing-base: 16rpx;
+  --spacing-lg: 24rpx;
+  --spacing-xl: 32rpx;
+  --spacing-2xl: 48rpx;
+  
+  /* ========== 阴影系统 - Design Tokens ========== */
+  
+  /* 基础阴影 */
+  --shadow-xs: 0 2rpx 8rpx var(--shadow-soft);
+  --shadow-sm: 0 4rpx 12rpx var(--shadow-soft);
+  --shadow-base: 0 4rpx 20rpx var(--shadow-soft);
+  --shadow-md: 0 8rpx 24rpx var(--shadow-soft);
+  --shadow-lg: 0 12rpx 32rpx var(--shadow-soft);
+  
+  /* ========== 圆角系统 - Design Tokens ========== */
+  
+  /* 基础圆角 */
+  --border-radius-xs: 4rpx;     /* 极小圆角 */
+  --border-radius-sm: 8rpx;     /* 小圆角 */
+  --border-radius-base: 12rpx;  /* 基础圆角 */
+  --border-radius-lg: 20rpx;    /* 大圆角 */
+  --border-radius-xl: 24rpx;    /* 特大圆角 */
+  
+  /* ========== 动画系统 - Design Tokens ========== */
+  
+  /* 动画持续时间 */
+  --duration-fast: 0.15s;       /* 快速动画 */
+  --duration-base: 0.3s;        /* 基础动画 */
+  --duration-slow: 0.5s;        /* 慢速动画 */
+  
+  /* 缓动函数 */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* 组合过渡效果 */
+  --transition-fast: all var(--duration-fast) var(--ease-out);
+  --transition-base: all var(--duration-base) var(--ease-out);
+  --transition-slow: all var(--duration-slow) var(--ease-out);
+}
+
+/* ==================== 组件样式规范 ==================== */
+
+/* 标签组件样式 - 按照设计文档定义 */
+.tag {
+  /* 基础样式 */
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  background: var(--surface-light);
+  border: 1rpx solid var(--border-light);
+  
+  /* 布局 */
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-xs);
+  margin: 4rpx;
+  
+  /* 交互 */
+  transition: var(--transition-base);
+  display: inline-block;
+}
+
+.tag--accent {
+  color: var(--brand-primary);
+  background: linear-gradient(135deg, #F5F5F5 0%, #EEEEEE 100%);
+  border-color: var(--brand-secondary);
+}
+
+.tag--gold {
+  color: var(--accent-gold);
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--accent-gold);
+}
+
+/* 摄影卡片标签样式 */
+.photography-card__tag {
+  /* 使用新的设计令牌系统 - 高端极简风格 */
+  background: var(--surface-light);
+  color: var(--text-secondary);
+  border: 1rpx solid var(--border-light);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  transition: var(--transition-base);
+  display: inline-block;
+  margin: 2rpx;
+}
+
+.photography-card__tag--accent {
+  color: var(--brand-primary);
+  background: linear-gradient(135deg, #F5F5F5 0%, #EEEEEE 100%);
+  border-color: var(--brand-secondary);
+}
+
+.photography-card__tag--gold {
+  color: var(--accent-gold);
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--accent-gold);
+}
+
+/* 按钮组件样式 - 按照设计文档定义 */
+.btn-primary {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, #404040 100%);
+  color: var(--surface-white);
+  border: none;
+  padding: var(--spacing-base) var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  box-shadow: var(--shadow-base);
+  transition: var(--transition-base);
+}
+
+.btn-secondary {
+  background: var(--surface-white);
+  color: var(--brand-primary);
+  border: 1rpx solid var(--border-light);
+  padding: var(--spacing-base) var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  transition: var(--transition-base);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #E6C547 100%);
+  color: var(--surface-white);
+  border: none;
+  padding: var(--spacing-base) var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  transition: var(--transition-base);
+}
+
+/* 卡片组件样式 - 按照设计文档定义 */
+.card {
+  background: var(--surface-white);
+  border-radius: var(--border-radius-base);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-base) var(--spacing-lg);
+  box-shadow: var(--shadow-base);
+  border: 1rpx solid var(--border-light);
+  transition: var(--transition-base);
+}
+
+.card--elevated {
+  box-shadow: var(--shadow-md);
+}
+
+.card--minimal {
+  box-shadow: none;
+  border: 1rpx solid var(--border-light);
+}
+
+/* ==================== 深色模式适配 ==================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 深色模式设计令牌覆盖 */
+    --bg-primary: #1A1A1A;
+    --text-primary: #FFFFFF;
+    --text-secondary: #E0E0E0;
+    --text-tertiary: #B0B0B0;
+    --brand-primary: #FFFFFF;
+    --brand-secondary: #B0B0B0;
+    --accent-gold: #E6C547;
+    --surface-white: #2F2F2F;
+    --surface-light: #2A2A2A;
+    --border-light: #404040;
+    --shadow-soft: rgba(0, 0, 0, 0.3);
+  }
+}
+
+.theme-dark {
+  /* 手动深色模式类 - 与媒体查询相同的设计令牌 */
+  --bg-primary: #1A1A1A;
+  --text-primary: #FFFFFF;
+  --text-secondary: #E0E0E0;
+  --text-tertiary: #B0B0B0;
+  --brand-primary: #FFFFFF;
+  --brand-secondary: #B0B0B0;
+  --accent-gold: #E6C547;
+  --surface-white: #2F2F2F;
+  --surface-light: #2A2A2A;
+  --border-light: #404040;
+  --shadow-soft: rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== 降级方案 ==================== */
+@supports not (color: var(--text-primary)) {
+  /* 不支持CSS变量的浏览器降级方案 */
+  .tag {
+    font-size: 20rpx;
+    color: #666666;
+    background: #FAFBFC;
+    border: 1rpx solid #E8E8E8;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, #2C2C2C 0%, #404040 100%);
+    color: #FFFFFF;
+  }
+  
+  .card {
+    background: #FFFFFF;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  }
+}

@@ -1,0 +1,684 @@
+// 摄影主题轮播组件样式 - 协调色系优化
+// Photography Theme Carousel Component Styles - Coordinated Color System
+// 符合需求 3.4: 调整指示器颜色为协调色系，优化轮播图的视觉效果
+
+// ===== 轮播基础样式 =====
+// Carousel Base Styles
+.photography-carousel {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary, #F7F8FA);
+  border-radius: var(--border-radius-base, 12rpx);
+  box-shadow: var(--shadow-base, 0 4rpx 20rpx rgba(0, 0, 0, 0.08));
+  
+  // 轮播容器
+  &__container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    transition: transform var(--transition-slow, 0.5s) var(--ease-out, ease-out);
+  }
+  
+  // 轮播项
+  &__item {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    // 背景图片
+    &-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow, 0.5s) var(--ease-out, ease-out);
+      z-index: 1;
+    }
+    
+    // 视差效果
+    &.is-active {
+      .photography-carousel__item-bg {
+        transform: scale(1.05);
+      }
+    }
+    
+    // 渐变遮罩 - 使用黑灰色系
+    &-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(44, 44, 44, 0.4) 0%,
+        rgba(139, 139, 139, 0.2) 50%,
+        rgba(44, 44, 44, 0.6) 100%
+      );
+      z-index: 2;
+    }
+    
+    // 内容区域
+    &-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      color: var(--surface-white, #FFFFFF);
+      max-width: 800px;
+      padding: var(--spacing-2xl, 48rpx);
+      
+      // 进入动画
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all var(--transition-slow, 0.5s) var(--ease-out, ease-out);
+      
+      .photography-carousel__item.is-active & {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0.3s;
+      }
+    }
+    
+    // 标题 - 使用黑灰色系渐变
+    &-title {
+      font-family: var(--font-family-primary, 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: var(--font-weight-semibold, 600);
+      line-height: 1.2;
+      margin-bottom: var(--spacing-lg, 24rpx);
+      
+      // 文字渐变效果 - 使用协调色系
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent-gold, #D4AF37) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      
+      // 文字阴影
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    // 副标题
+    &-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: var(--font-weight-medium, 500);
+      line-height: 1.4;
+      margin-bottom: var(--spacing-xl, 32rpx);
+      opacity: 0.9;
+      
+      // 延迟动画
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all var(--transition-base, 0.3s) var(--ease-out, ease-out);
+      
+      .photography-carousel__item.is-active & {
+        opacity: 0.9;
+        transform: translateY(0);
+        transition-delay: 0.5s;
+      }
+    }
+    
+    // 描述文字
+    &-description {
+      font-size: var(--font-size-lg, 32rpx);
+      line-height: 1.6;
+      margin-bottom: var(--spacing-2xl, 48rpx);
+      opacity: 0.8;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      
+      // 延迟动画
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all var(--transition-base, 0.3s) var(--ease-out, ease-out);
+      
+      .photography-carousel__item.is-active & {
+        opacity: 0.8;
+        transform: translateY(0);
+        transition-delay: 0.7s;
+      }
+    }
+    
+    // 操作按钮
+    &-actions {
+      display: flex;
+      gap: var(--spacing-lg, 24rpx);
+      justify-content: center;
+      flex-wrap: wrap;
+      
+      // 延迟动画
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all var(--transition-base, 0.3s) var(--ease-out, ease-out);
+      
+      .photography-carousel__item.is-active & {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0.9s;
+      }
+    }
+  }
+  
+  // 轮播指示器 - 使用协调色系
+  &__indicators {
+    position: absolute;
+    bottom: var(--spacing-2xl, 48rpx);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--spacing-base, 16rpx);
+    z-index: 10;
+    
+    &-item {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: var(--transition-base, 0.3s);
+      position: relative;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.6);
+        transform: scale(1.2);
+      }
+      
+      &.is-active {
+        background: var(--accent-gold, #D4AF37);
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+        transform: scale(1.3);
+        
+        &::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 20px;
+          height: 20px;
+          border: 2px solid var(--accent-gold, #D4AF37);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          animation: pulse-ring 2s ease-out infinite;
+        }
+      }
+    }
+  }
+  
+  // 轮播控制按钮 - 使用黑灰色系
+  &__controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    
+    &--prev {
+      left: var(--spacing-2xl, 48rpx);
+    }
+    
+    &--next {
+      right: var(--spacing-2xl, 48rpx);
+    }
+    
+    .control-button {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(44, 44, 44, 0.8);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(139, 139, 139, 0.3);
+      color: var(--surface-white, #FFFFFF);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      transition: var(--transition-base, 0.3s);
+      
+      &:hover {
+        background: rgba(44, 44, 44, 0.9);
+        border-color: var(--accent-gold, #D4AF37);
+        color: var(--accent-gold, #D4AF37);
+        transform: scale(1.1);
+        box-shadow: var(--shadow-base, 0 4rpx 20rpx rgba(0, 0, 0, 0.08));
+      }
+      
+      &:active {
+        transform: scale(0.95);
+      }
+    }
+  }
+  
+  // 进度条 - 使用香槟金色
+  &__progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 10;
+    
+    &-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-gold, #D4AF37) 0%, #E6C547 100%);
+      width: 0%;
+      transition: width linear;
+      box-shadow: 0 0 10px var(--accent-gold, #D4AF37);
+    }
+  }
+  
+  // 缩略图导航 - 使用协调色系
+  &__thumbnails {
+    position: absolute;
+    bottom: var(--spacing-xl, 32rpx);
+    right: var(--spacing-2xl, 48rpx);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm, 12rpx);
+    z-index: 10;
+    
+    &-item {
+      width: 80px;
+      height: 60px;
+      border-radius: var(--border-radius-base, 12rpx);
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition-base, 0.3s);
+      opacity: 0.6;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition-base, 0.3s);
+      }
+      
+      &:hover {
+        opacity: 0.8;
+        transform: scale(1.05);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+      
+      &.is-active {
+        opacity: 1;
+        border-color: var(--accent-gold, #D4AF37);
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+        
+        img {
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+}
+
+// ===== 轮播主题变体 =====
+// Carousel Theme Variants
+
+// 全屏沉浸式轮播
+.photography-carousel--fullscreen {
+  height: 100vh;
+  
+  .photography-carousel__item-content {
+    padding: var(--spacing-3xl);
+  }
+  
+  .photography-carousel__indicators {
+    bottom: var(--spacing-3xl);
+  }
+}
+
+// 紧凑型轮播
+.photography-carousel--compact {
+  height: 60vh;
+  min-height: 400px;
+  
+  .photography-carousel__item-title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  
+  .photography-carousel__item-content {
+    padding: var(--spacing-xl);
+  }
+}
+
+// 卡片式轮播
+.photography-carousel--card {
+  height: auto;
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+  box-shadow: 0 16px 48px var(--shadow-dark);
+  
+  .photography-carousel__item {
+    height: 500px;
+  }
+}
+
+// ===== 轮播动画效果 =====
+// Carousel Animation Effects
+
+// 淡入淡出效果
+.photography-carousel--fade {
+  .photography-carousel__container {
+    transition: none;
+  }
+  
+  .photography-carousel__item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity var(--transition-slow) var(--ease-in-out);
+    
+    &.is-active {
+      opacity: 1;
+    }
+  }
+}
+
+// 立方体翻转效果
+.photography-carousel--cube {
+  perspective: 1200px;
+  
+  .photography-carousel__container {
+    transform-style: preserve-3d;
+    transition: transform var(--transition-slow) var(--ease-in-out-cubic);
+  }
+  
+  .photography-carousel__item {
+    backface-visibility: hidden;
+  }
+}
+
+// 视差滚动效果
+.photography-carousel--parallax {
+  .photography-carousel__item-bg {
+    transform: scale(1.2);
+    transition: transform var(--transition-slower) var(--ease-out);
+  }
+  
+  .photography-carousel__item.is-active {
+    .photography-carousel__item-bg {
+      transform: scale(1.1) translateY(-20px);
+    }
+  }
+}
+
+// ===== 动画关键帧 =====
+// Animation Keyframes
+
+@keyframes pulse-ring {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ===== 响应式适配 =====
+// Responsive Adaptations
+
+@media (max-width: 1200px) {
+  .photography-carousel {
+    &__thumbnails {
+      display: none;
+    }
+    
+    &__controls {
+      .control-button {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .photography-carousel {
+    height: 70vh;
+    min-height: 500px;
+    
+    &__item {
+      &-content {
+        padding: var(--spacing-lg);
+      }
+      
+      &-title {
+        font-size: clamp(1.5rem, 6vw, 2.5rem);
+        margin-bottom: var(--spacing-base);
+      }
+      
+      &-subtitle {
+        font-size: clamp(0.9rem, 3vw, 1.2rem);
+        margin-bottom: var(--spacing-lg);
+      }
+      
+      &-description {
+        font-size: var(--font-size-base);
+        margin-bottom: var(--spacing-lg);
+      }
+      
+      &-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-base);
+      }
+    }
+    
+    &__controls {
+      &--prev {
+        left: var(--spacing-base);
+      }
+      
+      &--next {
+        right: var(--spacing-base);
+      }
+      
+      .control-button {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+    }
+    
+    &__indicators {
+      bottom: var(--spacing-lg);
+      
+      &-item {
+        width: 10px;
+        height: 10px;
+      }
+    }
+  }
+  
+  .photography-carousel--fullscreen {
+    height: 100vh;
+  }
+  
+  .photography-carousel--compact {
+    height: 50vh;
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .photography-carousel {
+    &__item {
+      &-content {
+        padding: var(--spacing-base);
+      }
+      
+      &-actions {
+        .photography-button {
+          width: 100%;
+          max-width: 200px;
+        }
+      }
+    }
+    
+    &__controls {
+      &--prev,
+      &--next {
+        display: none;
+      }
+    }
+  }
+}
+
+// ===== 可访问性支持 =====
+// Accessibility Support
+
+.photography-carousel {
+  // 减少动画（用户偏好）
+  @media (prefers-reduced-motion: reduce) {
+    .photography-carousel__container,
+    .photography-carousel__item-bg,
+    .photography-carousel__item-content,
+    .photography-carousel__item-title,
+    .photography-carousel__item-subtitle,
+    .photography-carousel__item-description,
+    .photography-carousel__item-actions {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+  
+  // 高对比度模式
+  @media (prefers-contrast: high) {
+    .photography-carousel__item-overlay {
+      background: rgba(0, 0, 0, 0.8);
+    }
+    
+    .photography-carousel__controls .control-button {
+      background: rgba(0, 0, 0, 0.8);
+      border-color: var(--text-inverse);
+    }
+  }
+}
+
+// ===== 深色模式适配 - 协调色系 =====
+// Dark Mode Adaptations - Coordinated Color System
+
+@media (prefers-color-scheme: dark) {
+  .photography-carousel {
+    &__item-overlay {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(176, 176, 176, 0.05) 50%,
+        rgba(255, 255, 255, 0.15) 100%
+      );
+    }
+    
+    &__indicators-item {
+      background: rgba(255, 255, 255, 0.3);
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.5);
+      }
+      
+      &.is-active {
+        background: var(--accent-gold, #D4AF37);
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+      }
+    }
+    
+    &__controls .control-button {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: rgba(139, 139, 139, 0.3);
+      color: var(--brand-primary, #2C2C2C);
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: var(--accent-gold, #D4AF37);
+        color: var(--accent-gold, #D4AF37);
+      }
+    }
+  }
+}
+
+[data-theme="dark"] {
+  .photography-carousel {
+    &__item-overlay {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(176, 176, 176, 0.05) 50%,
+        rgba(255, 255, 255, 0.15) 100%
+      );
+    }
+    
+    &__indicators-item {
+      background: rgba(255, 255, 255, 0.3);
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.5);
+      }
+      
+      &.is-active {
+        background: var(--accent-gold, #D4AF37);
+      }
+    }
+    
+    &__controls .control-button {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: rgba(139, 139, 139, 0.3);
+      color: var(--brand-primary, #2C2C2C);
+      
+      &:hover {
+        border-color: var(--accent-gold, #D4AF37);
+        color: var(--accent-gold, #D4AF37);
+      }
+    }
+  }
+}

@@ -1,0 +1,568 @@
+/**
+ * 触摸交互优化工具类
+ * Touch Interaction Optimization Utilities
+ * 
+ * 为小程序提供优化的触摸交互体验，确保触摸目标满足移动设备标准
+ * 符合需求 6.3: 确保触摸目标满足移动设备标准，优化交互反馈效果
+ */
+
+/* 导入设计令牌 */
+@import "../base/design-tokens.css";
+
+/* ==================== 触摸目标尺寸标准 ==================== */
+
+/* 最小触摸目标尺寸 (44rpx x 44rpx，符合移动设备标准) */
+:root {
+  --touch-target-min: 88rpx;      /* 44px * 2 (rpx) */
+  --touch-target-comfortable: 96rpx;  /* 48px * 2 (rpx) */
+  --touch-target-large: 112rpx;   /* 56px * 2 (rpx) */
+  
+  /* 触摸间距标准 */
+  --touch-spacing-min: 16rpx;     /* 8px * 2 (rpx) */
+  --touch-spacing-comfortable: 24rpx; /* 12px * 2 (rpx) */
+  --touch-spacing-large: 32rpx;   /* 16px * 2 (rpx) */
+}
+
+/* ==================== 基础触摸目标类 ==================== */
+
+/* 标准触摸目标 */
+.touch-target {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 舒适触摸目标 */
+.touch-target-comfortable {
+  min-width: var(--touch-target-comfortable);
+  min-height: var(--touch-target-comfortable);
+}
+
+/* 大触摸目标 */
+.touch-target-large {
+  min-width: var(--touch-target-large);
+  min-height: var(--touch-target-large);
+}
+
+/* ==================== 触摸反馈效果 ==================== */
+
+/* 基础触摸反馈 */
+.touch-feedback {
+  transition: all 0.15s ease-out;
+  transform-origin: center;
+}
+
+.touch-feedback:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 轻微触摸反馈 */
+.touch-feedback-subtle {
+  transition: all 0.1s ease-out;
+}
+
+.touch-feedback-subtle:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 强烈触摸反馈 */
+.touch-feedback-strong {
+  transition: all 0.2s ease-out;
+}
+
+.touch-feedback-strong:active {
+  transform: scale(0.9);
+  opacity: 0.7;
+}
+
+/* 弹性触摸反馈 */
+.touch-feedback-bounce {
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.touch-feedback-bounce:active {
+  transform: scale(0.95);
+}
+
+/* ==================== 触摸涟漪效果 ==================== */
+
+/* 涟漪效果容器 */
+.touch-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.touch-ripple::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease-out, height 0.3s ease-out;
+  pointer-events: none;
+}
+
+.touch-ripple:active::before {
+  width: 200%;
+  height: 200%;
+}
+
+/* 白色涟漪效果 */
+.touch-ripple-light::before {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 深色涟漪效果 */
+.touch-ripple-dark::before {
+  background: rgba(44, 44, 44, 0.2);
+}
+
+/* ==================== 按钮触摸优化 ==================== */
+
+/* 基础按钮触摸优化 */
+.btn-touch {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: var(--spacing-base) var(--spacing-lg);
+  border: none;
+  border-radius: var(--border-radius-button);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* 触摸反馈 */
+  transition: all 0.15s ease-out;
+  transform-origin: center;
+}
+
+.btn-touch:active {
+  transform: scale(0.95);
+}
+
+/* 主要按钮触摸优化 */
+.btn-primary-touch {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #E6C547 100%);
+  color: var(--surface-white);
+  box-shadow: 0 4rpx 12rpx rgba(212, 175, 55, 0.3);
+}
+
+.btn-primary-touch:active {
+  box-shadow: 0 2rpx 8rpx rgba(212, 175, 55, 0.4);
+  transform: scale(0.95) translateY(2rpx);
+}
+
+/* 次要按钮触摸优化 */
+.btn-secondary-touch {
+  background: var(--surface-white);
+  color: var(--text-primary);
+  border: 2rpx solid var(--border-light);
+}
+
+.btn-secondary-touch:active {
+  background: var(--surface-light);
+  border-color: var(--accent-gold);
+}
+
+/* ==================== 卡片触摸优化 ==================== */
+
+/* 可触摸卡片 */
+.card-touchable {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* 触摸反馈 */
+  transition: all 0.2s ease-out;
+  transform-origin: center;
+}
+
+.card-touchable:active {
+  transform: scale(0.98) translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 摄影作品卡片触摸优化 */
+.artwork-card-touch {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-base);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* 触摸反馈 */
+  transition: all 0.3s ease-out;
+}
+
+.artwork-card-touch:active {
+  transform: scale(0.97);
+}
+
+.artwork-card-touch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(212, 175, 55, 0.1);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  pointer-events: none;
+}
+
+.artwork-card-touch:active::after {
+  opacity: 1;
+}
+
+/* ==================== 标签触摸优化 ==================== */
+
+/* 可触摸标签 */
+.tag-touchable {
+  min-width: var(--touch-target-min);
+  min-height: 60rpx;
+  padding: var(--spacing-sm) var(--spacing-base);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-tag);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* 触摸反馈 */
+  transition: all 0.15s ease-out;
+}
+
+.tag-touchable:active {
+  transform: scale(0.95);
+  background: var(--accent-gold);
+  color: var(--surface-white);
+}
+
+/* ==================== 导航触摸优化 ==================== */
+
+/* Tab导航触摸优化 */
+.tab-item-touch {
+  min-width: var(--touch-target-comfortable);
+  min-height: var(--touch-target-comfortable);
+  padding: var(--spacing-base) var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* 触摸反馈 */
+  transition: all 0.2s ease-out;
+  position: relative;
+}
+
+.tab-item-touch:active {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.tab-item-touch::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(212, 175, 55, 0.1);
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+  pointer-events: none;
+}
+
+.tab-item-touch:active::before {
+  opacity: 1;
+}
+
+/* ==================== 输入框触摸优化 ==================== */
+
+/* 触摸友好的输入框 */
+.input-touch {
+  min-height: var(--touch-target-min);
+  padding: var(--spacing-base) var(--spacing-lg);
+  border: 2rpx solid var(--border-light);
+  border-radius: var(--border-radius-base);
+  font-size: var(--font-size-base);
+  background: var(--surface-white);
+  
+  /* 触摸反馈 */
+  transition: all 0.2s ease-out;
+}
+
+.input-touch:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 4rpx rgba(212, 175, 55, 0.2);
+  outline: none;
+}
+
+/* ==================== 滑动操作优化 ==================== */
+
+/* 可滑动容器 */
+.swipeable {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.swipeable::-webkit-scrollbar {
+  display: none;
+}
+
+/* 滑动指示器 */
+.swipe-indicator {
+  position: absolute;
+  bottom: var(--spacing-base);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-base);
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: var(--border-radius-lg);
+  backdrop-filter: blur(8rpx);
+}
+
+.swipe-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  
+  /* 触摸目标扩展 */
+  position: relative;
+}
+
+.swipe-dot::before {
+  content: '';
+  position: absolute;
+  top: -12rpx;
+  left: -12rpx;
+  right: -12rpx;
+  bottom: -12rpx;
+  border-radius: 50%;
+}
+
+.swipe-dot.active {
+  background: var(--surface-white);
+  width: 32rpx;
+  border-radius: 8rpx;
+}
+
+/* ==================== 长按操作优化 ==================== */
+
+/* 长按反馈 */
+.long-press {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* 长按动画 */
+  transition: all 0.15s ease-out;
+}
+
+.long-press:active {
+  animation: long-press-pulse 0.6s ease-in-out infinite;
+}
+
+@keyframes long-press-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 8rpx rgba(212, 175, 55, 0.1);
+  }
+}
+
+/* ==================== 手势操作优化 ==================== */
+
+/* 可拖拽元素 */
+.draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* 拖拽反馈 */
+  transition: all 0.2s ease-out;
+}
+
+.draggable:active {
+  cursor: grabbing;
+  transform: scale(1.05);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+/* 可缩放元素 */
+.pinchable {
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ==================== 触摸间距优化 ==================== */
+
+/* 触摸友好的间距 */
+.touch-spacing {
+  margin: var(--touch-spacing-comfortable);
+}
+
+.touch-spacing-min {
+  margin: var(--touch-spacing-min);
+}
+
+.touch-spacing-large {
+  margin: var(--touch-spacing-large);
+}
+
+/* 触摸友好的列表 */
+.touch-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.touch-list-item {
+  min-height: var(--touch-target-min);
+  padding: var(--spacing-base) var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  border-bottom: 1rpx solid var(--border-light);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* 触摸反馈 */
+  transition: background-color 0.15s ease-out;
+}
+
+.touch-list-item:active {
+  background: var(--surface-light);
+}
+
+.touch-list-item:last-child {
+  border-bottom: none;
+}
+
+/* ==================== 可访问性增强 ==================== */
+
+/* 高对比度模式适配 */
+@media (prefers-contrast: high) {
+  .touch-feedback:active,
+  .btn-touch:active,
+  .card-touchable:active {
+    outline: 3rpx solid var(--text-primary);
+    outline-offset: 2rpx;
+  }
+}
+
+/* 减少动画模式适配 */
+@media (prefers-reduced-motion: reduce) {
+  .touch-feedback,
+  .touch-feedback-subtle,
+  .touch-feedback-strong,
+  .touch-feedback-bounce,
+  .btn-touch,
+  .card-touchable,
+  .artwork-card-touch,
+  .tag-touchable,
+  .tab-item-touch,
+  .input-touch,
+  .swipe-dot,
+  .long-press,
+  .draggable,
+  .touch-list-item {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  .touch-ripple::before {
+    display: none;
+  }
+}
+
+/* ==================== 触摸设备特定优化 ==================== */
+
+/* 触摸设备检测 */
+@media (hover: none) and (pointer: coarse) {
+  /* 触摸设备上的优化 */
+  .touch-target,
+  .touch-target-comfortable,
+  .touch-target-large {
+    min-width: var(--touch-target-comfortable);
+    min-height: var(--touch-target-comfortable);
+  }
+  
+  .btn-touch {
+    min-width: var(--touch-target-comfortable);
+    min-height: var(--touch-target-comfortable);
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+  
+  .tag-touchable {
+    min-height: var(--touch-target-min);
+    padding: var(--spacing-base) var(--spacing-lg);
+  }
+}
+
+/* 鼠标设备上的优化 */
+@media (hover: hover) and (pointer: fine) {
+  .touch-target:hover,
+  .btn-touch:hover,
+  .card-touchable:hover,
+  .tag-touchable:hover,
+  .tab-item-touch:hover,
+  .touch-list-item:hover {
+    background: rgba(212, 175, 55, 0.1);
+  }
+  
+  .btn-primary-touch:hover {
+    box-shadow: 0 6rpx 16rpx rgba(212, 175, 55, 0.4);
+    transform: translateY(-2rpx);
+  }
+}

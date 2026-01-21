@@ -1,0 +1,472 @@
+/**booking.css**/
+.booking-page {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding: 30rpx;
+}
+
+.card {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+.sub-title {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 服务选择区域 */
+.service-section {
+  margin-bottom: 20rpx;
+}
+
+.selected-service {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  border: 2rpx solid #e0e0e0;
+}
+
+.service-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  flex: 1;
+}
+
+.service-name,
+.service-price,
+.service-duration {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.change-service {
+  font-size: 24rpx;
+  color: #FF6B6B;
+  padding: 10rpx 20rpx;
+  background: white;
+  border-radius: 20rpx;
+  border: 1rpx solid #FF6B6B;
+}
+
+.no-service {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40rpx 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  border: 2rpx dashed #ccc;
+}
+
+.no-service-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.select-hint {
+  font-size: 24rpx;
+  color: #FF6B6B;
+}
+
+/* 时间选择区域 */
+.datetime-section {
+  margin-bottom: 20rpx;
+}
+
+.date-selection,
+.time-selection {
+  margin-bottom: 30rpx;
+}
+
+.date-scroll {
+  white-space: nowrap;
+}
+
+.date-grid {
+  display: inline-flex;
+  gap: 15rpx;
+  padding-bottom: 10rpx;
+}
+
+.time-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.date-item {
+  flex-shrink: 0;
+  min-width: 120rpx;
+  padding: 20rpx 15rpx;
+  background: #f8f8f8;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  text-align: center;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.time-item {
+  flex: 1;
+  min-width: 140rpx;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.date-item.selected,
+.time-item.selected {
+  background: #FF6B6B;
+  border-color: #FF6B6B;
+}
+
+.time-item.disabled {
+  background: #f0f0f0;
+  border-color: #ddd;
+  opacity: 0.6;
+}
+
+.date-text,
+.time-text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.weekday-text {
+  font-size: 22rpx;
+  color: #666;
+  margin-top: 5rpx;
+}
+
+.date-item.selected .date-text,
+.date-item.selected .weekday-text,
+.time-item.selected .time-text {
+  color: white;
+}
+
+.unavailable-text {
+  font-size: 20rpx;
+  color: #999;
+  position: absolute;
+  bottom: 5rpx;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 人数选择区域 */
+.people-section {
+  margin-bottom: 20rpx;
+}
+
+.people-selection {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.people-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-right: 20rpx;
+}
+
+.people-options {
+  display: flex;
+  gap: 15rpx;
+}
+
+.people-item {
+  padding: 15rpx 25rpx;
+  background: #f8f8f8;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 25rpx;
+  transition: all 0.3s;
+}
+
+.people-item.selected {
+  background: #FF6B6B;
+  border-color: #FF6B6B;
+}
+
+.people-text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.people-item.selected .people-text {
+  color: white;
+}
+
+.people-note {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 联系信息区域 */
+.contact-section {
+  margin-bottom: 20rpx;
+}
+
+.input-group {
+  margin-bottom: 25rpx;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.required {
+  color: #FF6B6B;
+}
+
+.input-field {
+  width: 100%;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.input-field:focus {
+  border-color: #FF6B6B;
+}
+
+.input-field.error {
+  border-color: #ff4757;
+  background: #fff5f5;
+}
+
+.textarea-field {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.textarea-field:focus {
+  border-color: #FF6B6B;
+}
+
+.error-text {
+  font-size: 24rpx;
+  color: #ff4757;
+  margin-top: 10rpx;
+  display: block;
+}
+
+/* 费用明细区域 */
+.cost-section {
+  margin-bottom: 30rpx;
+}
+
+.cost-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.cost-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.cost-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.cost-divider {
+  height: 1rpx;
+  background: #e0e0e0;
+  margin: 20rpx 0;
+}
+
+.cost-item.total {
+  margin-bottom: 0;
+}
+
+.cost-item.total .cost-label,
+.cost-item.total .cost-value {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.total-price {
+  color: #FF6B6B;
+}
+
+/* 操作按钮区域 */
+.action-section {
+  display: flex;
+  gap: 20rpx;
+  padding-bottom: 30rpx;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 25rpx;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  border: none;
+  transition: all 0.3s;
+}
+
+.action-btn.primary {
+  background: #FF6B6B;
+  color: white;
+}
+
+.action-btn.primary.loading {
+  background: #ccc;
+  opacity: 0.7;
+}
+
+.action-btn.secondary {
+  background: white;
+  color: #FF6B6B;
+  border: 2rpx solid #FF6B6B;
+}
+
+/* 服务选择弹窗 */
+.service-selector-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 30rpx;
+}
+
+.service-selector {
+  background: white;
+  border-radius: 20rpx;
+  width: 100%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.selector-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.selector-close {
+  font-size: 36rpx;
+  color: #999;
+  padding: 10rpx;
+}
+
+.service-list {
+  flex: 1;
+  padding: 20rpx 0;
+}
+
+.service-item {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: background-color 0.3s;
+}
+
+.service-item:active {
+  background: #f8f8f8;
+}
+
+.service-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.service-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.service-desc {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+.service-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.service-price {
+  font-size: 28rpx;
+  color: #FF6B6B;
+  font-weight: bold;
+}
+
+.service-duration {
+  font-size: 24rpx;
+  color: #999;
+}

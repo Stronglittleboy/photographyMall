@@ -1,0 +1,306 @@
+// 摄影主题图片展示组件样式
+// Photography Theme Image Gallery Component Styles
+
+// ===== 图片画廊基础样式 =====
+.photography-gallery {
+  width: 100%;
+  
+  // 网格布局
+  &__grid {
+    display: grid;
+    gap: var(--spacing-base);
+    
+    &--2-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    &--3-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    &--4-col {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    
+    @media (max-width: 1200px) {
+      &--4-col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      &--3-col,
+      &--4-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 480px) {
+      &--2-col,
+      &--3-col,
+      &--4-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+  
+  // 瀑布流布局
+  &__masonry {
+    column-count: 3;
+    column-gap: var(--spacing-base);
+    
+    @media (max-width: 992px) {
+      column-count: 2;
+    }
+    
+    @media (max-width: 768px) {
+      column-count: 1;
+    }
+  }
+  
+  // 图片项
+  &__item {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius-lg);
+    background: var(--background-color);
+    cursor: pointer;
+    transition: var(--transition-all);
+    break-inside: avoid;
+    margin-bottom: var(--spacing-base);
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px var(--shadow-dark);
+      
+      .photography-gallery__image {
+        transform: scale(1.1);
+      }
+      
+      .photography-gallery__overlay {
+        opacity: 1;
+      }
+    }
+    
+    // 图片容器
+    &-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 75%; // 4:3 比例
+      overflow: hidden;
+      background: var(--background-color);
+    }
+  }
+  
+  // 图片
+  &__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-transform);
+  }
+  
+  // 遮罩层
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+    opacity: 0;
+    transition: var(--transition-opacity);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--spacing-lg);
+    color: var(--text-inverse);
+  }
+  
+  // 图片标题
+  &__title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  // 图片描述
+  &__description {
+    font-size: var(--font-size-sm);
+    opacity: 0.9;
+  }
+  
+  // 加载状态
+  &__loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--primary-color);
+    font-size: 24px;
+    animation: spin 1s linear infinite;
+  }
+  
+  // 错误状态
+  &__error {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-color);
+    color: var(--text-disabled);
+    
+    i {
+      font-size: 48px;
+      margin-bottom: var(--spacing-base);
+    }
+  }
+}
+
+// 图片查看器
+.photography-viewer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-base);
+  
+  &.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  // 关闭按钮
+  &__close {
+    position: absolute;
+    top: var(--spacing-xl);
+    right: var(--spacing-xl);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-inverse);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: var(--transition-base);
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+  }
+  
+  // 图片容器
+  &__container {
+    max-width: 90vw;
+    max-height: 90vh;
+    position: relative;
+  }
+  
+  // 主图片
+  &__image {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 16px 64px rgba(0, 0, 0, 0.5);
+  }
+  
+  // 导航按钮
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-inverse);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: var(--transition-base);
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    &--prev {
+      left: var(--spacing-xl);
+    }
+    
+    &--next {
+      right: var(--spacing-xl);
+    }
+  }
+  
+  // 图片信息
+  &__info {
+    position: absolute;
+    bottom: var(--spacing-xl);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: var(--spacing-base) var(--spacing-lg);
+    border-radius: var(--border-radius-full);
+    color: var(--text-inverse);
+    text-align: center;
+    
+    .title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: var(--spacing-xs);
+    }
+    
+    .counter {
+      font-size: var(--font-size-sm);
+      opacity: 0.8;
+    }
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+// 深色模式
+[data-theme="dark"] {
+  .photography-gallery {
+    &__item {
+      background: var(--surface-dark);
+    }
+    
+    &__error {
+      background: var(--surface-dark);
+    }
+  }
+}

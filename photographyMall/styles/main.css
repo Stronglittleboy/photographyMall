@@ -1,0 +1,299 @@
+/**
+ * 摄影主题主样式文件
+ * Photography Theme Main Styles
+ * 
+ * 统一导入和管理所有样式模块
+ * 按照加载优先级组织导入顺序
+ */
+
+/* ==================== 1. 基础层 - 变量和重置 ==================== */
+/* 设计令牌系统 - 必须最先加载 */
+@import './base/design-tokens.css';
+
+/* 主题变量系统 - 兼容性支持 */
+@import './theme/variables.css';
+
+/* 基础重置样式 */
+@import './base/reset.css';
+
+/* ==================== 2. 组件层 - 通用组件样式 ==================== */
+/* 按钮组件 */
+@import './components/button.css';
+
+/* 卡片组件 */
+@import './components/card.css';
+
+/* 表单组件 */
+@import './components/form.css';
+
+/* 导航组件 */
+@import './components/navigation.css';
+
+/* 布局组件 */
+@import './components/layout.css';
+
+/* ==================== 3. 工具层 - 工具类样式 ==================== */
+/* 布局工具类 */
+@import './utilities/layout.css';
+
+/* 间距工具类 */
+@import './utilities/spacing.css';
+
+/* 文字工具类 */
+@import './utilities/typography.css';
+
+/* 对比度工具类 */
+@import './utilities/contrast.css';
+
+/* 交互反馈工具类 */
+@import './utilities/interactions.css';
+
+/* 颜色工具类 */
+@import './utilities/colors.css';
+
+/* ==================== 4. 页面层 - 页面特定样式 ==================== */
+/* 首页样式 */
+@import './pages/index.css';
+
+/* 个人中心样式 */
+@import './pages/profile.css';
+
+/* 预约页面样式 */
+@import './pages/booking.css';
+
+/* 订单页面样式 */
+@import './pages/orders.css';
+
+/* ==================== 5. 主题层 - 主题特定样式 ==================== */
+/* 摄影主题特定样式 */
+@import './theme/photography.css';
+
+/* 深色模式样式 */
+@import './theme/dark-mode.css';
+
+/* ==================== 全局样式覆盖 ==================== */
+
+/**
+ * 全局容器样式
+ * 使用主题变量确保一致性
+ */
+.container {
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+  margin-left: auto;
+  margin-right: auto;
+  
+  /* 降级方案 */
+  padding-left: 24rpx;
+  padding-right: 24rpx;
+}
+
+.container-sm {
+  max-width: 640rpx;
+}
+
+.container-md {
+  max-width: 768rpx;
+}
+
+.container-lg {
+  max-width: 1024rpx;
+}
+
+.container-xl {
+  max-width: 1280rpx;
+}
+
+/**
+ * 全局动画类
+ * 提供常用的动画效果
+ */
+.fade-in {
+  animation: fadeIn var(--duration-base) var(--ease-out);
+}
+
+.fade-out {
+  animation: fadeOut var(--duration-base) var(--ease-out);
+}
+
+.slide-up {
+  animation: slideUp var(--duration-base) var(--ease-out);
+}
+
+.slide-down {
+  animation: slideDown var(--duration-base) var(--ease-out);
+}
+
+.scale-in {
+  animation: scaleIn var(--duration-base) var(--ease-out-back);
+}
+
+.scale-out {
+  animation: scaleOut var(--duration-base) var(--ease-in-back);
+}
+
+/* 动画关键帧定义 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+/**
+ * 摄影主题特定的全局样式
+ */
+.photography-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--primary-light) 100%
+  );
+  
+  /* 降级方案 */
+  background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%);
+}
+
+.photography-text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--primary-dark) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* 降级方案 */
+  color: var(--primary-color);
+  color: #D4AF37;
+}
+
+.photography-shadow {
+  box-shadow: var(--shadow-primary);
+  
+  /* 降级方案 */
+  box-shadow: 0 8rpx 24rpx rgba(212, 175, 55, 0.15);
+}
+
+/**
+ * 响应式断点
+ * 小程序主要针对移动端，但仍需考虑不同屏幕尺寸
+ */
+@media screen and (max-width: 320px) {
+  .container {
+    padding-left: var(--spacing-base);
+    padding-right: var(--spacing-base);
+    
+    /* 降级方案 */
+    padding-left: 16rpx;
+    padding-right: 16rpx;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .container {
+    padding-left: var(--spacing-2xl);
+    padding-right: var(--spacing-2xl);
+    
+    /* 降级方案 */
+    padding-left: 40rpx;
+    padding-right: 40rpx;
+  }
+}
+
+/**
+ * 高对比度模式支持
+ */
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: #000000;
+    --text-secondary: #000000;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/**
+ * 减少动画模式支持
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/**
+ * 调试模式样式
+ * 开发时可以添加 .debug 类来显示布局边界
+ */
+.debug * {
+  outline: 1px solid red;
+}
+
+.debug .container {
+  outline: 2px solid blue;
+}
+
+.debug .card {
+  outline: 1px solid green;
+}

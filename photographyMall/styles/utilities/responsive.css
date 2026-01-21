@@ -1,0 +1,549 @@
+/**
+ * 响应式设计工具类
+ * Responsive Design Utilities
+ * 
+ * 为小程序提供完整的响应式设计支持，确保在不同屏幕尺寸下的最佳显示效果
+ * 符合需求 6.1, 6.2: 确保组件在各种设备上的比例协调，调整字体大小的响应式规则
+ */
+
+/* 导入设计令牌 */
+@import "../base/design-tokens.css";
+
+/* ==================== 响应式断点定义 ==================== */
+
+/* 小程序常见屏幕尺寸断点 */
+:root {
+  --breakpoint-xs: 320px;    /* 小屏手机 */
+  --breakpoint-sm: 375px;    /* 标准手机 */
+  --breakpoint-md: 414px;    /* 大屏手机 */
+  --breakpoint-lg: 768px;    /* 平板竖屏 */
+  --breakpoint-xl: 1024px;   /* 平板横屏 */
+  
+  /* 小程序特定断点 (rpx单位) */
+  --breakpoint-mini-xs: 640rpx;   /* 320px * 2 */
+  --breakpoint-mini-sm: 750rpx;   /* 375px * 2 */
+  --breakpoint-mini-md: 828rpx;   /* 414px * 2 */
+  --breakpoint-mini-lg: 1536rpx;  /* 768px * 2 */
+  --breakpoint-mini-xl: 2048rpx;  /* 1024px * 2 */
+}
+
+/* ==================== 响应式字体大小系统 ==================== */
+
+/* 基础字体大小 - 根据屏幕尺寸自适应 */
+.text-responsive {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+/* 超小屏幕 (320px 以下) */
+@media screen and (max-width: 320px) {
+  .text-responsive {
+    font-size: calc(var(--font-size-base) * 0.9);
+  }
+  
+  .text-xs { font-size: calc(var(--font-size-xs) * 0.9); }
+  .text-sm { font-size: calc(var(--font-size-sm) * 0.9); }
+  .text-base { font-size: calc(var(--font-size-base) * 0.9); }
+  .text-lg { font-size: calc(var(--font-size-lg) * 0.9); }
+  .text-xl { font-size: calc(var(--font-size-xl) * 0.9); }
+  .text-2xl { font-size: calc(var(--font-size-2xl) * 0.9); }
+  .text-3xl { font-size: calc(var(--font-size-3xl) * 0.9); }
+  .text-4xl { font-size: calc(var(--font-size-4xl) * 0.9); }
+  .text-5xl { font-size: calc(var(--font-size-5xl) * 0.9); }
+}
+
+/* 标准屏幕 (375px - 414px) */
+@media screen and (min-width: 375px) and (max-width: 414px) {
+  .text-responsive {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* 大屏幕 (414px 以上) */
+@media screen and (min-width: 414px) {
+  .text-responsive {
+    font-size: calc(var(--font-size-base) * 1.1);
+  }
+  
+  .text-xs { font-size: calc(var(--font-size-xs) * 1.1); }
+  .text-sm { font-size: calc(var(--font-size-sm) * 1.1); }
+  .text-base { font-size: calc(var(--font-size-base) * 1.1); }
+  .text-lg { font-size: calc(var(--font-size-lg) * 1.1); }
+  .text-xl { font-size: calc(var(--font-size-xl) * 1.1); }
+  .text-2xl { font-size: calc(var(--font-size-2xl) * 1.1); }
+  .text-3xl { font-size: calc(var(--font-size-3xl) * 1.1); }
+  .text-4xl { font-size: calc(var(--font-size-4xl) * 1.1); }
+  .text-5xl { font-size: calc(var(--font-size-5xl) * 1.1); }
+}
+
+/* ==================== 响应式间距系统 ==================== */
+
+/* 基础间距 - 根据屏幕尺寸自适应 */
+.spacing-responsive {
+  padding: var(--spacing-base);
+  margin: var(--spacing-base);
+}
+
+/* 超小屏幕间距调整 */
+@media screen and (max-width: 320px) {
+  .spacing-responsive {
+    padding: calc(var(--spacing-base) * 0.8);
+    margin: calc(var(--spacing-base) * 0.8);
+  }
+  
+  .p-xs { padding: calc(var(--spacing-xs) * 0.8); }
+  .p-sm { padding: calc(var(--spacing-sm) * 0.8); }
+  .p-base { padding: calc(var(--spacing-base) * 0.8); }
+  .p-lg { padding: calc(var(--spacing-lg) * 0.8); }
+  .p-xl { padding: calc(var(--spacing-xl) * 0.8); }
+  .p-2xl { padding: calc(var(--spacing-2xl) * 0.8); }
+  .p-3xl { padding: calc(var(--spacing-3xl) * 0.8); }
+  
+  .m-xs { margin: calc(var(--spacing-xs) * 0.8); }
+  .m-sm { margin: calc(var(--spacing-sm) * 0.8); }
+  .m-base { margin: calc(var(--spacing-base) * 0.8); }
+  .m-lg { margin: calc(var(--spacing-lg) * 0.8); }
+  .m-xl { margin: calc(var(--spacing-xl) * 0.8); }
+  .m-2xl { margin: calc(var(--spacing-2xl) * 0.8); }
+  .m-3xl { margin: calc(var(--spacing-3xl) * 0.8); }
+}
+
+/* 大屏幕间距调整 */
+@media screen and (min-width: 414px) {
+  .spacing-responsive {
+    padding: calc(var(--spacing-base) * 1.2);
+    margin: calc(var(--spacing-base) * 1.2);
+  }
+  
+  .p-xs { padding: calc(var(--spacing-xs) * 1.2); }
+  .p-sm { padding: calc(var(--spacing-sm) * 1.2); }
+  .p-base { padding: calc(var(--spacing-base) * 1.2); }
+  .p-lg { padding: calc(var(--spacing-lg) * 1.2); }
+  .p-xl { padding: calc(var(--spacing-xl) * 1.2); }
+  .p-2xl { padding: calc(var(--spacing-2xl) * 1.2); }
+  .p-3xl { padding: calc(var(--spacing-3xl) * 1.2); }
+  
+  .m-xs { margin: calc(var(--spacing-xs) * 1.2); }
+  .m-sm { margin: calc(var(--spacing-sm) * 1.2); }
+  .m-base { margin: calc(var(--spacing-base) * 1.2); }
+  .m-lg { margin: calc(var(--spacing-lg) * 1.2); }
+  .m-xl { margin: calc(var(--spacing-xl) * 1.2); }
+  .m-2xl { margin: calc(var(--spacing-2xl) * 1.2); }
+  .m-3xl { margin: calc(var(--spacing-3xl) * 1.2); }
+}
+
+/* ==================== 响应式布局网格 ==================== */
+
+/* 基础网格容器 */
+.grid-responsive {
+  display: grid;
+  gap: var(--spacing-lg);
+  grid-template-columns: 1fr;
+}
+
+/* 超小屏幕 (320px 以下) - 单列布局 */
+@media screen and (max-width: 320px) {
+  .grid-responsive {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .grid-cols-1 { grid-template-columns: 1fr; }
+  .grid-cols-2 { grid-template-columns: 1fr; }
+  .grid-cols-3 { grid-template-columns: 1fr; }
+  .grid-cols-4 { grid-template-columns: 1fr; }
+}
+
+/* 小屏幕 (375px) - 双列布局 */
+@media screen and (min-width: 375px) and (max-width: 414px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+  
+  .grid-cols-1 { grid-template-columns: 1fr; }
+  .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 大屏幕 (414px 以上) - 多列布局 */
+@media screen and (min-width: 414px) {
+  .grid-responsive {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+  }
+  
+  .grid-cols-1 { grid-template-columns: 1fr; }
+  .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* 平板屏幕 (768px 以上) - 更多列 */
+@media screen and (min-width: 768px) {
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-2xl);
+  }
+  
+  .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .grid-cols-6 { grid-template-columns: repeat(6, 1fr); }
+}
+
+/* ==================== 响应式组件尺寸 ==================== */
+
+/* 轮播图响应式高度 */
+.banner-responsive {
+  height: 400rpx;
+}
+
+@media screen and (max-width: 320px) {
+  .banner-responsive {
+    height: 300rpx;
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .banner-responsive {
+    height: 500rpx;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .banner-responsive {
+    height: 600rpx;
+  }
+}
+
+/* 卡片响应式尺寸 */
+.card-responsive {
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-base);
+}
+
+@media screen and (max-width: 320px) {
+  .card-responsive {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .card-responsive {
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-lg);
+  }
+}
+
+/* 按钮响应式尺寸 */
+.btn-responsive {
+  padding: var(--spacing-base) var(--spacing-xl);
+  font-size: var(--font-size-base);
+  border-radius: var(--border-radius-button);
+}
+
+@media screen and (max-width: 320px) {
+  .btn-responsive {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .btn-responsive {
+    padding: var(--spacing-lg) var(--spacing-2xl);
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* ==================== 响应式图片 ==================== */
+
+/* 响应式图片容器 */
+.image-responsive {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--border-radius-base);
+}
+
+/* 摄影作品图片响应式 */
+.artwork-image-responsive {
+  width: 100%;
+  height: 300rpx;
+  object-fit: cover;
+  border-radius: var(--border-radius-base);
+}
+
+@media screen and (max-width: 320px) {
+  .artwork-image-responsive {
+    height: 200rpx;
+    border-radius: var(--border-radius-sm);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .artwork-image-responsive {
+    height: 400rpx;
+    border-radius: var(--border-radius-lg);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .artwork-image-responsive {
+    height: 500rpx;
+  }
+}
+
+/* ==================== 响应式导航 ==================== */
+
+/* 标签导航响应式 */
+.tab-navigation-responsive {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tab-navigation-responsive::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-item-responsive {
+  flex: 0 0 auto;
+  padding: var(--spacing-base) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 320px) {
+  .tab-item-responsive {
+    padding: var(--spacing-sm) var(--spacing-base);
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .tab-item-responsive {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* ==================== 响应式表单 ==================== */
+
+/* 表单输入框响应式 */
+.input-responsive {
+  width: 100%;
+  padding: var(--spacing-base);
+  font-size: var(--font-size-base);
+  border-radius: var(--border-radius-base);
+  border: 1rpx solid var(--border-light);
+}
+
+@media screen and (max-width: 320px) {
+  .input-responsive {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .input-responsive {
+    padding: var(--spacing-lg);
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* ==================== 响应式显示/隐藏 ==================== */
+
+/* 超小屏幕显示/隐藏 */
+@media screen and (max-width: 320px) {
+  .hide-xs { display: none !important; }
+  .show-xs { display: block !important; }
+}
+
+/* 小屏幕显示/隐藏 */
+@media screen and (min-width: 321px) and (max-width: 374px) {
+  .hide-sm { display: none !important; }
+  .show-sm { display: block !important; }
+}
+
+/* 中等屏幕显示/隐藏 */
+@media screen and (min-width: 375px) and (max-width: 413px) {
+  .hide-md { display: none !important; }
+  .show-md { display: block !important; }
+}
+
+/* 大屏幕显示/隐藏 */
+@media screen and (min-width: 414px) and (max-width: 767px) {
+  .hide-lg { display: none !important; }
+  .show-lg { display: block !important; }
+}
+
+/* 超大屏幕显示/隐藏 */
+@media screen and (min-width: 768px) {
+  .hide-xl { display: none !important; }
+  .show-xl { display: block !important; }
+}
+
+/* ==================== 响应式容器 ==================== */
+
+/* 响应式容器最大宽度 */
+.container-responsive {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+@media screen and (max-width: 320px) {
+  .container-responsive {
+    padding: 0 var(--spacing-base);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .container-responsive {
+    max-width: 1200rpx;
+    padding: 0 var(--spacing-xl);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .container-responsive {
+    max-width: 1400rpx;
+    padding: 0 var(--spacing-2xl);
+  }
+}
+
+/* ==================== 响应式摄影主题组件 ==================== */
+
+/* 摄影作品网格响应式 */
+.photography-grid-responsive {
+  display: grid;
+  gap: var(--spacing-lg);
+  grid-template-columns: 1fr;
+}
+
+@media screen and (max-width: 320px) {
+  .photography-grid-responsive {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+}
+
+@media screen and (min-width: 375px) and (max-width: 414px) {
+  .photography-grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .photography-grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .photography-grid-responsive {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-2xl);
+  }
+}
+
+/* 服务卡片响应式布局 */
+.service-cards-responsive {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+@media screen and (min-width: 375px) {
+  .service-cards-responsive {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .service-cards-responsive {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+  }
+}
+
+/* ==================== 响应式动画优化 ==================== */
+
+/* 减少动画模式适配 */
+@media (prefers-reduced-motion: reduce) {
+  .responsive-animation {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .responsive-transform:hover {
+    transform: none !important;
+  }
+}
+
+/* 低性能设备优化 */
+@media screen and (max-width: 320px) {
+  .responsive-animation {
+    animation-duration: 0.2s !important;
+    transition-duration: 0.2s !important;
+  }
+  
+  .responsive-transform:hover {
+    transform: scale(1.02) !important;
+  }
+}
+
+/* ==================== 响应式可访问性 ==================== */
+
+/* 高对比度模式适配 */
+@media (prefers-contrast: high) {
+  .responsive-contrast {
+    border: 2rpx solid var(--text-primary) !important;
+    background: var(--surface-white) !important;
+    color: var(--text-primary) !important;
+  }
+}
+
+/* 深色模式响应式适配 */
+@media (prefers-color-scheme: dark) {
+  .responsive-dark {
+    background: var(--dark-background-color) !important;
+    color: var(--dark-text-primary) !important;
+    border-color: var(--dark-border-color) !important;
+  }
+}
+
+/* ==================== 响应式性能优化 ==================== */
+
+/* 小屏幕性能优化 */
+@media screen and (max-width: 320px) {
+  .performance-optimized {
+    will-change: auto !important;
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+  
+  .performance-optimized:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* 大屏幕增强效果 */
+@media screen and (min-width: 768px) {
+  .performance-enhanced {
+    will-change: transform, filter, box-shadow;
+    backface-visibility: hidden;
+    perspective: 1000rpx;
+  }
+}

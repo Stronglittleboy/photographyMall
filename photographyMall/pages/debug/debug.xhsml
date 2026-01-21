@@ -1,0 +1,68 @@
+<!--debug.xhsml-->
+<view class="debug-page">
+  <view class="debug-header">
+    <text class="debug-title">登录功能调试页面</text>
+  </view>
+
+  <!-- 登录状态显示 -->
+  <view class="debug-section">
+    <text class="section-title">登录状态</text>
+    <view class="status-info">
+      <text class="status-label">当前状态:</text>
+      <text class="status-value {{isLoggedIn ? 'logged-in' : 'logged-out'}}">
+        {{isLoggedIn ? '已登录' : '未登录'}}
+      </text>
+    </view>
+    
+    <view class="user-info" xhs:if="{{userInfo}}">
+      <text class="info-title">用户信息:</text>
+      <text class="info-item">用户ID: {{userInfo.userId || '无'}}</text>
+      <text class="info-item">昵称: {{userInfo.nickName || '无'}}</text>
+      <text class="info-item">头像: {{userInfo.avatarUrl || '无'}}</text>
+      <text class="info-item">是否新用户: {{userInfo.isNewUser ? '是' : '否'}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="debug-section">
+    <text class="section-title">操作测试</text>
+    <view class="button-group">
+      <button class="debug-btn primary" bindtap="testLogin" disabled="{{loading}}">
+        {{loading ? '登录中...' : '测试登录'}}
+      </button>
+      <button class="debug-btn" bindtap="testLogout" disabled="{{!isLoggedIn}}">
+        退出登录
+      </button>
+      <button class="debug-btn" bindtap="refreshStatus">
+        刷新状态
+      </button>
+      <button class="debug-btn" bindtap="clearStorage">
+        清理存储
+      </button>
+    </view>
+  </view>
+
+  <!-- API测试 -->
+  <view class="debug-section">
+    <text class="section-title">API测试</text>
+    <view class="button-group">
+      <button class="debug-btn secondary" bindtap="testBackendConnection">
+        测试后端连接
+      </button>
+      <button class="debug-btn secondary" bindtap="testLoginAPI" disabled="{{!isLoggedIn}}">
+        测试登录API
+      </button>
+    </view>
+  </view>
+
+  <!-- 日志显示 -->
+  <view class="debug-section">
+    <text class="section-title">调试日志</text>
+    <view class="log-container">
+      <text class="log-item" xhs:for="{{logs}}" xhs:key="index">
+        [{{item.time}}] {{item.message}}
+      </text>
+    </view>
+    <button class="debug-btn small" bindtap="clearLogs">清理日志</button>
+  </view>
+</view>

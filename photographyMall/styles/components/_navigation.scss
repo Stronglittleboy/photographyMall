@@ -1,0 +1,759 @@
+/**
+ * 导航组件样式 - SCSS版本 (高端极简摄影风格)
+ * Navigation Components - SCSS Version (High-End Minimalist Photography Style)
+ * 
+ * 保持与整体风格的一致性，优化导航的视觉层次
+ * 符合需求 3.3: 保持与整体风格的一致性，优化导航的视觉层次
+ */
+
+@import '../base/index';
+
+// ==================== 顶部导航栏 - 黑灰色系 ====================
+
+.navbar {
+  background: var(--surface-white);
+  border-bottom: 1rpx solid var(--border-light);
+  padding: 0 var(--spacing-lg);
+  height: 120rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(20rpx);
+  
+  /* 降级方案 */
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #E8E8E8;
+  padding: 0 24rpx;
+  
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    
+    .brand-logo {
+      width: 64rpx;
+      height: 64rpx;
+      margin-right: var(--spacing-base);
+      border-radius: var(--border-radius-base);
+      
+      /* 降级方案 */
+      margin-right: 16rpx;
+      border-radius: 12rpx;
+    }
+    
+    .brand-text {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      
+      /* 降级方案 */
+      font-size: 36rpx;
+      font-weight: 600;
+      color: #2C2C2C;
+    }
+  }
+  
+  .navbar-nav {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: var(--spacing-xl);
+    
+    /* 降级方案 */
+    gap: 32rpx;
+    
+    .nav-item {
+      .nav-link {
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-medium);
+        color: var(--text-secondary);
+        text-decoration: none;
+        padding: var(--spacing-sm) var(--spacing-base);
+        border-radius: var(--border-radius-xs);
+        transition: var(--transition-base);
+        position: relative;
+        
+        /* 降级方案 */
+        font-size: 28rpx;
+        font-weight: 500;
+        color: #666666;
+        padding: 12rpx 16rpx;
+        border-radius: 4rpx;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          color: var(--brand-primary);
+          background: var(--surface-light);
+          
+          /* 降级方案 */
+          color: #2C2C2C;
+          background: #FAFBFC;
+        }
+        
+        &.active {
+          color: var(--brand-primary);
+          
+          /* 降级方案 */
+          color: #2C2C2C;
+          
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: -var(--spacing-lg);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4rpx;
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            border-radius: 2rpx;
+            
+            /* 降级方案 */
+            bottom: -24rpx;
+            background: linear-gradient(135deg, #2C2C2C 0%, #8B8B8B 100%);
+          }
+        }
+      }
+    }
+  }
+  
+  .navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-base);
+    
+    /* 降级方案 */
+    gap: 16rpx;
+    
+    .action-btn {
+      background: transparent;
+      color: var(--text-secondary);
+      border: none;
+      padding: var(--spacing-sm) var(--spacing-base);
+      border-radius: var(--border-radius-xs);
+      cursor: pointer;
+      transition: var(--transition-base);
+      
+      /* 降级方案 */
+      color: #666666;
+      padding: 12rpx 16rpx;
+      border-radius: 4rpx;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background: var(--surface-light);
+        color: var(--brand-primary);
+        
+        /* 降级方案 */
+        background: #FAFBFC;
+        color: #2C2C2C;
+      }
+    }
+  }
+}
+
+// ==================== 移动端导航 - 统一设计风格 ====================
+
+.navbar-mobile {
+  display: none;
+  background: var(--surface-white);
+  border-bottom: 1rpx solid var(--border-light);
+  padding: var(--spacing-base) var(--spacing-lg);
+  height: 100rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  
+  /* 降级方案 */
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #E8E8E8;
+  padding: 16rpx 24rpx;
+  
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    
+    .brand-logo {
+      width: 48rpx;
+      height: 48rpx;
+      margin-right: var(--spacing-sm);
+      border-radius: var(--border-radius-xs);
+      
+      /* 降级方案 */
+      margin-right: 12rpx;
+      border-radius: 4rpx;
+    }
+    
+    .brand-text {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      
+      /* 降级方案 */
+      font-size: 32rpx;
+      font-weight: 600;
+      color: #2C2C2C;
+    }
+  }
+  
+  .mobile-toggle {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    padding: var(--spacing-sm);
+    cursor: pointer;
+    
+    /* 降级方案 */
+    color: #666666;
+    padding: 12rpx;
+    
+    .toggle-icon {
+      width: 48rpx;
+      height: 48rpx;
+      position: relative;
+      
+      span {
+        display: block;
+        width: 100%;
+        height: 4rpx;
+        background: currentColor;
+        border-radius: 2rpx;
+        transition: var(--transition-base);
+        
+        /* 降级方案 */
+        transition: all 0.3s ease;
+        
+        &:nth-child(1) {
+          transform-origin: top left;
+        }
+        
+        &:nth-child(2) {
+          margin: 8rpx 0;
+        }
+        
+        &:nth-child(3) {
+          transform-origin: bottom left;
+        }
+      }
+    }
+    
+    &.active .toggle-icon {
+      span {
+        &:nth-child(1) {
+          transform: rotate(45deg) translate(6rpx, 6rpx);
+        }
+        
+        &:nth-child(2) {
+          opacity: 0;
+          transform: scaleX(0);
+        }
+        
+        &:nth-child(3) {
+          transform: rotate(-45deg) translate(6rpx, -6rpx);
+        }
+      }
+    }
+  }
+}
+
+// ==================== 移动端菜单 ====================
+
+.mobile-menu {
+  position: fixed;
+  top: 100rpx;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $surface-color;
+  z-index: $z-index-modal;
+  transform: translateX(-100%);
+  transition: transform $duration-base $ease-out;
+  
+  &.active {
+    transform: translateX(0);
+  }
+  
+  .menu-nav {
+    padding: spacing(lg);
+    
+    .nav-item {
+      margin-bottom: spacing(md);
+      
+      .nav-link {
+        @include font-style(font-size(lg), $font-weight-medium);
+        color: $text-primary;
+        text-decoration: none;
+        display: block;
+        padding: spacing(lg);
+        border-radius: $border-radius-base;
+        transition: all $duration-base $ease-out;
+        
+        &:hover {
+          background: $primary-lighter;
+          color: $primary-color;
+        }
+        
+        &.active {
+          background: photography-gradient();
+          color: $text-inverse;
+        }
+      }
+    }
+  }
+  
+  .menu-actions {
+    padding: spacing(lg);
+    border-top: 1rpx solid $border-light;
+    
+    .action-btn {
+      width: 100%;
+      margin-bottom: spacing(md);
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// ==================== 底部导航栏 - 黑灰色系 ====================
+
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface-white);
+  border-top: 1rpx solid var(--border-light);
+  padding: var(--spacing-sm) 0;
+  z-index: 1000;
+  backdrop-filter: blur(20rpx);
+  
+  /* 降级方案 */
+  background: #FFFFFF;
+  border-top: 1rpx solid #E8E8E8;
+  padding: 12rpx 0;
+  
+  .tabbar-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--text-tertiary);
+      transition: var(--transition-base);
+      padding: var(--spacing-sm);
+      min-width: 120rpx;
+      position: relative;
+      
+      /* 降级方案 */
+      color: #999999;
+      transition: color 0.3s ease;
+      padding: 12rpx;
+      
+      .tab-icon {
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--spacing-xs);
+        transition: var(--transition-base);
+        
+        /* 降级方案 */
+        font-size: 36rpx;
+        margin-bottom: 8rpx;
+        transition: all 0.3s ease;
+      }
+      
+      .tab-text {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+        
+        /* 降级方案 */
+        font-size: 20rpx;
+        font-weight: 500;
+      }
+      
+      .tab-badge {
+        position: absolute;
+        top: var(--spacing-xs);
+        right: var(--spacing-lg);
+        background: #F5222D;
+        color: var(--surface-white);
+        font-size: var(--font-size-xs);
+        padding: 2rpx 8rpx;
+        border-radius: 50%;
+        min-width: 32rpx;
+        text-align: center;
+        
+        /* 降级方案 */
+        top: 8rpx;
+        right: 24rpx;
+        color: #FFFFFF;
+        font-size: 20rpx;
+      }
+      
+      &.active {
+        color: var(--brand-primary);
+        
+        /* 降级方案 */
+        color: #2C2C2C;
+        
+        .tab-icon {
+          transform: scale(1.1);
+        }
+      }
+      
+      &:hover {
+        color: var(--brand-primary);
+        
+        /* 降级方案 */
+        color: #2C2C2C;
+      }
+    }
+  }
+}
+
+// ==================== 面包屑导航 - 优化视觉层次 ====================
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-base) 0;
+  
+  /* 降级方案 */
+  padding: 16rpx 0;
+  
+  .breadcrumb-item {
+    display: flex;
+    align-items: center;
+    
+    .breadcrumb-link {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-normal);
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition-base);
+      
+      /* 降级方案 */
+      font-size: 24rpx;
+      font-weight: 400;
+      color: #666666;
+      transition: color 0.3s ease;
+      
+      &:hover {
+        color: var(--brand-primary);
+        
+        /* 降级方案 */
+        color: #2C2C2C;
+      }
+    }
+    
+    .breadcrumb-separator {
+      margin: 0 var(--spacing-sm);
+      color: var(--text-tertiary);
+      font-size: var(--font-size-xs);
+      
+      /* 降级方案 */
+      margin: 0 12rpx;
+      color: #999999;
+      font-size: 20rpx;
+    }
+    
+    &:last-child {
+      .breadcrumb-link {
+        color: var(--text-primary);
+        font-weight: var(--font-weight-medium);
+        cursor: default;
+        
+        /* 降级方案 */
+        color: #111111;
+        font-weight: 500;
+        
+        &:hover {
+          color: var(--text-primary);
+          
+          /* 降级方案 */
+          color: #111111;
+        }
+      }
+      
+      .breadcrumb-separator {
+        display: none;
+      }
+    }
+  }
+}
+
+// ==================== 侧边栏导航 - 黑灰色系 ====================
+
+.sidebar {
+  width: 480rpx;
+  background: var(--surface-white);
+  border-right: 1rpx solid var(--border-light);
+  height: 100vh;
+  overflow-y: auto;
+  
+  /* 降级方案 */
+  background: #FFFFFF;
+  border-right: 1rpx solid #E8E8E8;
+  
+  .sidebar-header {
+    padding: var(--spacing-xl) var(--spacing-lg);
+    border-bottom: 1rpx solid var(--border-light);
+    
+    /* 降级方案 */
+    padding: 32rpx 24rpx;
+    border-bottom: 1rpx solid #E8E8E8;
+    
+    .sidebar-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      margin: 0;
+      
+      /* 降级方案 */
+      font-size: 32rpx;
+      font-weight: 600;
+      color: #111111;
+    }
+  }
+  
+  .sidebar-nav {
+    padding: var(--spacing-lg) 0;
+    
+    /* 降级方案 */
+    padding: 24rpx 0;
+    
+    .nav-group {
+      margin-bottom: var(--spacing-xl);
+      
+      /* 降级方案 */
+      margin-bottom: 32rpx;
+      
+      .group-title {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        color: var(--text-tertiary);
+        text-transform: uppercase;
+        letter-spacing: 1rpx;
+        padding: 0 var(--spacing-lg);
+        margin-bottom: var(--spacing-base);
+        
+        /* 降级方案 */
+        font-size: 20rpx;
+        font-weight: 600;
+        color: #999999;
+        padding: 0 24rpx;
+        margin-bottom: 16rpx;
+      }
+      
+      .nav-item {
+        .nav-link {
+          font-size: var(--font-size-base);
+          font-weight: var(--font-weight-medium);
+          color: var(--text-secondary);
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          padding: var(--spacing-base) var(--spacing-lg);
+          transition: var(--transition-base);
+          position: relative;
+          
+          /* 降级方案 */
+          font-size: 28rpx;
+          font-weight: 500;
+          color: #666666;
+          padding: 16rpx 24rpx;
+          transition: all 0.3s ease;
+          
+          .nav-icon {
+            font-size: var(--font-size-lg);
+            margin-right: var(--spacing-base);
+            width: 40rpx;
+            text-align: center;
+            
+            /* 降级方案 */
+            font-size: 32rpx;
+            margin-right: 16rpx;
+          }
+          
+          .nav-text {
+            flex: 1;
+          }
+          
+          .nav-arrow {
+            font-size: var(--font-size-sm);
+            transition: var(--transition-base);
+            
+            /* 降级方案 */
+            font-size: 24rpx;
+            transition: transform 0.3s ease;
+          }
+          
+          &:hover {
+            background: var(--surface-light);
+            color: var(--brand-primary);
+            
+            /* 降级方案 */
+            background: #FAFBFC;
+            color: #2C2C2C;
+          }
+          
+          &.active {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: var(--surface-white);
+            
+            /* 降级方案 */
+            background: linear-gradient(135deg, #2C2C2C 0%, #8B8B8B 100%);
+            color: #FFFFFF;
+            
+            &::before {
+              content: '';
+              position: absolute;
+              left: 0;
+              top: 0;
+              bottom: 0;
+              width: 6rpx;
+              background: var(--surface-white);
+              
+              /* 降级方案 */
+              background: #FFFFFF;
+            }
+          }
+          
+          &.expandable.expanded .nav-arrow {
+            transform: rotate(90deg);
+          }
+        }
+      }
+    }
+  }
+}
+
+// ==================== 响应式适配 ====================
+
+@media screen and (max-width: 768px) {
+  .navbar {
+    display: none;
+  }
+  
+  .navbar-mobile {
+    display: flex;
+  }
+  
+  .sidebar {
+    width: 100%;
+    position: fixed;
+    top: 100rpx;
+    left: 0;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: var(--transition-base);
+    
+    /* 降级方案 */
+    transition: transform 0.3s ease;
+    
+    &.active {
+      transform: translateX(0);
+    }
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .tabbar {
+    .tabbar-nav .tab-item {
+      min-width: 100rpx;
+      padding: var(--spacing-xs);
+      
+      /* 降级方案 */
+      padding: 8rpx;
+      
+      .tab-icon {
+        font-size: var(--font-size-lg);
+        
+        /* 降级方案 */
+        font-size: 32rpx;
+      }
+      
+      .tab-text {
+        font-size: var(--font-size-xs);
+        
+        /* 降级方案 */
+        font-size: 20rpx;
+      }
+    }
+  }
+  
+  .breadcrumb {
+    .breadcrumb-item .breadcrumb-link {
+      font-size: var(--font-size-xs);
+      
+      /* 降级方案 */
+      font-size: 20rpx;
+    }
+  }
+}
+
+// ==================== 深色模式适配 ====================
+
+@media (prefers-color-scheme: dark) {
+  .navbar,
+  .navbar-mobile,
+  .tabbar,
+  .sidebar {
+    background: var(--surface-color);
+    border-color: var(--border-color);
+  }
+  
+  .navbar-nav .nav-item .nav-link,
+  .navbar-actions .action-btn,
+  .tabbar-nav .tab-item {
+    color: var(--text-secondary);
+    
+    &:hover,
+    &.active {
+      color: var(--brand-primary);
+    }
+  }
+}
+
+// ==================== 可访问性增强 ====================
+
+@media (prefers-contrast: high) {
+  .navbar,
+  .navbar-mobile,
+  .tabbar,
+  .sidebar {
+    border-width: 2rpx;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-nav .nav-item .nav-link,
+  .mobile-toggle .toggle-icon span,
+  .mobile-menu,
+  .tabbar-nav .tab-item,
+  .sidebar-nav .nav-item .nav-link {
+    transition: none;
+  }
+  
+  .sidebar-nav .nav-item .sub-nav {
+    transition: none;
+  }
+}

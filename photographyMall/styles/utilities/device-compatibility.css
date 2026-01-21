@@ -1,0 +1,471 @@
+/**
+ * 多设备兼容性测试和优化
+ * Multi-Device Compatibility Testing and Optimization
+ * 
+ * 验证在不同分辨率下的一致性，测试不同屏幕方向的适配
+ * 符合需求 6.4, 6.5: 验证在不同分辨率下的一致性，测试不同屏幕方向的适配
+ */
+
+/* 导入设计令牌 */
+@import "../base/design-tokens.css";
+
+/* ==================== 设备类型检测和适配 ==================== */
+
+/* 常见小程序设备分辨率定义 */
+:root {
+  /* iPhone SE (375x667) */
+  --device-iphone-se-width: 750rpx;
+  --device-iphone-se-height: 1334rpx;
+  
+  /* iPhone 12/13/14 (390x844) */
+  --device-iphone-12-width: 780rpx;
+  --device-iphone-12-height: 1688rpx;
+  
+  /* iPhone 12/13/14 Pro Max (428x926) */
+  --device-iphone-pro-max-width: 856rpx;
+  --device-iphone-pro-max-height: 1852rpx;
+  
+  /* Android 标准 (360x640) */
+  --device-android-std-width: 720rpx;
+  --device-android-std-height: 1280rpx;
+  
+  /* Android 大屏 (412x892) */
+  --device-android-large-width: 824rpx;
+  --device-android-large-height: 1784rpx;
+  
+  /* 平板 iPad (768x1024) */
+  --device-ipad-width: 1536rpx;
+  --device-ipad-height: 2048rpx;
+}
+
+/* ==================== 屏幕方向适配 ==================== */
+
+/* 竖屏模式 (默认) */
+.portrait-mode {
+  /* 竖屏布局优化 */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 横屏模式适配 */
+@media screen and (orientation: landscape) {
+  .landscape-adaptive {
+    /* 横屏时调整布局 */
+    flex-direction: row;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  .landscape-adaptive .main-content {
+    flex: 1;
+    overflow-y: auto;
+  }
+  
+  .landscape-adaptive .sidebar {
+    width: 300rpx;
+    flex-shrink: 0;
+  }
+  
+  /* 横屏时隐藏某些元素 */
+  .hide-landscape {
+    display: none !important;
+  }
+  
+  /* 横屏时显示某些元素 */
+  .show-landscape {
+    display: block !important;
+  }
+  
+  /* 横屏时调整字体大小 */
+  .text-landscape-adjust {
+    font-size: calc(var(--font-size-base) * 0.9);
+  }
+  
+  /* 横屏时调整间距 */
+  .spacing-landscape-adjust {
+    padding: calc(var(--spacing-base) * 0.8);
+    margin: calc(var(--spacing-base) * 0.8);
+  }
+}
+
+/* ==================== 不同分辨率适配 ==================== */
+
+/* 超小屏设备 (320px 宽度) */
+@media screen and (max-width: 320px) {
+  .resolution-xs {
+    /* 超小屏优化 */
+    font-size: calc(var(--font-size-base) * 0.85);
+    padding: calc(var(--spacing-base) * 0.7);
+  }
+  
+  .grid-xs-single {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .hide-xs {
+    display: none !important;
+  }
+  
+  .text-xs-small {
+    font-size: var(--font-size-xs) !important;
+  }
+  
+  .spacing-xs-compact {
+    padding: var(--spacing-xs) !important;
+    margin: var(--spacing-xs) !important;
+  }
+}
+
+/* 小屏设备 (375px 宽度 - iPhone SE) */
+@media screen and (min-width: 321px) and (max-width: 375px) {
+  .resolution-sm {
+    font-size: calc(var(--font-size-base) * 0.9);
+    padding: calc(var(--spacing-base) * 0.8);
+  }
+  
+  .grid-sm-double {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* 中等屏设备 (390px 宽度 - iPhone 12) */
+@media screen and (min-width: 376px) and (max-width: 414px) {
+  .resolution-md {
+    font-size: var(--font-size-base);
+    padding: var(--spacing-base);
+  }
+  
+  .grid-md-triple {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* 大屏设备 (428px 宽度 - iPhone Pro Max) */
+@media screen and (min-width: 415px) and (max-width: 480px) {
+  .resolution-lg {
+    font-size: calc(var(--font-size-base) * 1.1);
+    padding: calc(var(--spacing-base) * 1.2);
+  }
+  
+  .grid-lg-quad {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+  
+  .show-lg {
+    display: block !important;
+  }
+}
+
+/* 平板设备 (768px+ 宽度) */
+@media screen and (min-width: 768px) {
+  .resolution-xl {
+    font-size: calc(var(--font-size-base) * 1.2);
+    padding: calc(var(--spacing-base) * 1.5);
+  }
+  
+  .grid-xl-multi {
+    grid-template-columns: repeat(5, 1fr) !important;
+  }
+  
+  .show-xl {
+    display: block !important;
+  }
+  
+  .container-xl-wide {
+    max-width: 1200rpx;
+    margin: 0 auto;
+  }
+}
+
+/* ==================== 设备像素比适配 ==================== */
+
+/* 标准屏幕 (1x) */
+@media screen and (-webkit-device-pixel-ratio: 1) {
+  .dpr-1x {
+    /* 标准屏幕优化 */
+    border-width: 1px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* 高清屏幕 (2x) */
+@media screen and (-webkit-device-pixel-ratio: 2) {
+  .dpr-2x {
+    /* 高清屏幕优化 */
+    border-width: 0.5px;
+    box-shadow: 0 0.5px 1.5px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* 超高清屏幕 (3x) */
+@media screen and (-webkit-device-pixel-ratio: 3) {
+  .dpr-3x {
+    /* 超高清屏幕优化 */
+    border-width: 0.33px;
+    box-shadow: 0 0.33px 1px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* ==================== 安全区域适配 ==================== */
+
+/* iPhone X 系列安全区域适配 */
+.safe-area-adaptive {
+  /* 顶部安全区域 */
+  padding-top: env(safe-area-inset-top);
+  padding-top: constant(safe-area-inset-top); /* iOS 11.0-11.2 兼容 */
+  
+  /* 底部安全区域 */
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: constant(safe-area-inset-bottom); /* iOS 11.0-11.2 兼容 */
+  
+  /* 左右安全区域 */
+  padding-left: env(safe-area-inset-left);
+  padding-left: constant(safe-area-inset-left); /* iOS 11.0-11.2 兼容 */
+  
+  padding-right: env(safe-area-inset-right);
+  padding-right: constant(safe-area-inset-right); /* iOS 11.0-11.2 兼容 */
+}
+
+/* 仅底部安全区域 */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: constant(safe-area-inset-bottom);
+}
+
+/* 仅顶部安全区域 */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+  padding-top: constant(safe-area-inset-top);
+}
+
+/* ==================== 性能优化适配 ==================== */
+
+/* 低性能设备优化 */
+@media screen and (max-width: 375px) {
+  .performance-optimized {
+    /* 减少动画和特效 */
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  
+  .performance-optimized:hover,
+  .performance-optimized:active {
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* 高性能设备增强 */
+@media screen and (min-width: 414px) {
+  .performance-enhanced {
+    /* 启用硬件加速 */
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    perspective: 1000rpx;
+    
+    /* 增强视觉效果 */
+    backdrop-filter: blur(10rpx);
+    -webkit-backdrop-filter: blur(10rpx);
+  }
+}
+
+/* ==================== 兼容性测试类 ==================== */
+
+/* 测试网格布局兼容性 */
+.test-grid-compatibility {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200rpx, 1fr));
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+}
+
+/* 测试弹性布局兼容性 */
+.test-flex-compatibility {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-base);
+  padding: var(--spacing-base);
+}
+
+/* 测试文字渲染兼容性 */
+.test-text-compatibility {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 测试触摸交互兼容性 */
+.test-touch-compatibility {
+  min-width: 88rpx;
+  min-height: 88rpx;
+  padding: var(--spacing-base);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* 测试动画兼容性 */
+.test-animation-compatibility {
+  transition: all 0.3s ease-out;
+  animation: test-fade-in 0.5s ease-out;
+}
+
+@keyframes test-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== 调试和测试工具 ==================== */
+
+/* 设备信息显示 (仅开发环境) */
+.device-info-debug {
+  position: fixed;
+  top: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  z-index: 9999;
+  border-radius: 0 0 0 var(--spacing-sm);
+  pointer-events: none;
+}
+
+.device-info-debug::before {
+  content: 'Screen: ' attr(data-width) 'x' attr(data-height) ' | DPR: ' attr(data-dpr) ' | Orientation: ' attr(data-orientation);
+}
+
+/* 网格调试 */
+.debug-grid {
+  background-image: 
+    linear-gradient(rgba(212, 175, 55, 0.1) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.1) 1rpx, transparent 1rpx);
+  background-size: var(--spacing-lg) var(--spacing-lg);
+}
+
+/* 触摸区域调试 */
+.debug-touch-areas .touch-target,
+.debug-touch-areas .touch-target-comfortable,
+.debug-touch-areas .touch-target-large {
+  outline: 2rpx dashed rgba(255, 0, 0, 0.5);
+  outline-offset: 2rpx;
+}
+
+/* ==================== 降级方案 ==================== */
+
+/* CSS Grid 不支持时的降级 */
+@supports not (display: grid) {
+  .test-grid-compatibility {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .test-grid-compatibility > * {
+    flex: 1 1 200rpx;
+    margin: calc(var(--spacing-lg) / 2);
+  }
+}
+
+/* Flexbox gap 不支持时的降级 */
+@supports not (gap: 1rpx) {
+  .test-flex-compatibility {
+    gap: 0;
+  }
+  
+  .test-flex-compatibility > * {
+    margin: calc(var(--spacing-base) / 2);
+  }
+}
+
+/* CSS 变量不支持时的降级 */
+@supports not (--css: variables) {
+  .test-text-compatibility {
+    font-size: 28rpx;
+    line-height: 1.5;
+    color: #111111;
+  }
+  
+  .test-touch-compatibility {
+    min-width: 88rpx;
+    min-height: 88rpx;
+    padding: 16rpx;
+  }
+}
+
+/* ==================== 特定设备优化 ==================== */
+
+/* iPhone SE 特殊优化 */
+@media screen and (device-width: 375px) and (device-height: 667px) {
+  .iphone-se-optimize {
+    /* iPhone SE 特殊优化 */
+    font-size: calc(var(--font-size-base) * 0.95);
+    padding: calc(var(--spacing-base) * 0.9);
+  }
+}
+
+/* iPhone 12 Pro Max 特殊优化 */
+@media screen and (device-width: 428px) and (device-height: 926px) {
+  .iphone-pro-max-optimize {
+    /* iPhone Pro Max 特殊优化 */
+    font-size: calc(var(--font-size-base) * 1.15);
+    padding: calc(var(--spacing-base) * 1.3);
+  }
+}
+
+/* Android 设备优化 */
+@media screen and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) {
+  .android-optimize {
+    /* Android 设备优化 */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+}
+
+/* ==================== 可访问性兼容 ==================== */
+
+/* 高对比度模式兼容 */
+@media (prefers-contrast: high) {
+  .compatibility-high-contrast {
+    border: 2rpx solid var(--text-primary) !important;
+    background: var(--surface-white) !important;
+    color: var(--text-primary) !important;
+  }
+}
+
+/* 减少动画模式兼容 */
+@media (prefers-reduced-motion: reduce) {
+  .compatibility-reduced-motion * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 深色模式兼容 */
+@media (prefers-color-scheme: dark) {
+  .compatibility-dark-mode {
+    background: var(--dark-background-color) !important;
+    color: var(--dark-text-primary) !important;
+    border-color: var(--dark-border-color) !important;
+  }
+}

@@ -1,0 +1,12 @@
+/**
+ * 基础样式模块入口
+ * Base Styles Module Entry
+ * 
+ * 统一导入所有基础样式模块
+ */
+
+// 导入顺序很重要：设计令牌 -> 函数 -> 变量 -> mixins -> 其他
+@import 'design-tokens.css';  // 设计令牌系统 - CSS变量
+@import 'functions';          // SCSS函数
+@import 'variables';          // SCSS变量
+@import 'mixins';             // SCSS混合器

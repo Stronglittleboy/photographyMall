@@ -1,0 +1,714 @@
+/**
+ * 交互元素视觉反馈系统
+ * Interactive Elements Visual Feedback System
+ * 
+ * 实施需求 4.4: 为按钮、链接等添加适当的hover和active状态，使用香槟金作为点缀色
+ * 基于设计令牌系统的交互反馈规范
+ */
+
+/* ==================== 基础交互状态 ==================== */
+
+/* 通用交互元素基础样式 */
+.interactive {
+  transition: var(--transition-base);
+  cursor: pointer;
+  user-select: none;
+  
+  /* 降级方案 */
+  transition: all 0.3s ease;
+}
+
+.interactive:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+  
+  /* 降级方案 */
+  outline: 2px solid #D4AF37;
+}
+
+/* ==================== 按钮交互反馈 ==================== */
+
+/* 主要按钮交互 */
+.btn-primary {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, #404040 100%);
+  color: var(--surface-white);
+  border: none;
+  padding: var(--spacing-base) var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  box-shadow: var(--shadow-base);
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  
+  /* 降级方案 */
+  background: linear-gradient(135deg, #2C2C2C 0%, #404040 100%);
+  color: #FFFFFF;
+  padding: 16rpx 32rpx;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #404040 0%, #555555 100%);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2rpx);
+  
+  /* 降级方案 */
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-xs);
+  
+  /* 降级方案 */
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 次要按钮交互 */
+.btn-secondary {
+  background: var(--surface-white);
+  color: var(--brand-primary);
+  border: 1rpx solid var(--border-light);
+  padding: var(--spacing-base) var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: #FFFFFF;
+  color: #2C2C2C;
+  border: 1rpx solid #E8E8E8;
+  padding: 16rpx 32rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-light);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-sm);
+  
+  /* 降级方案 */
+  background: #FAFBFC;
+  border-color: #2C2C2C;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.btn-secondary:active {
+  background: var(--bg-primary);
+  transform: translateY(1rpx);
+  
+  /* 降级方案 */
+  background: #F7F8FA;
+}
+
+/* 香槟金点缀按钮交互 */
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #E6C547 100%);
+  color: var(--surface-white);
+  border: none;
+  padding: var(--spacing-base) var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  
+  /* 降级方案 */
+  background: linear-gradient(135deg, #D4AF37 0%, #E6C547 100%);
+  color: #FFFFFF;
+  padding: 16rpx 32rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.btn-accent::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  transition: all 0.3s ease;
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, #E6C547 0%, #F0D76B 100%);
+  box-shadow: 0 8rpx 24rpx rgba(212, 175, 55, 0.4);
+  transform: translateY(-2rpx);
+}
+
+.btn-accent:hover::after {
+  width: 300rpx;
+  height: 300rpx;
+}
+
+.btn-accent:active {
+  transform: translateY(0);
+  box-shadow: 0 4rpx 12rpx rgba(212, 175, 55, 0.3);
+}
+
+/* ==================== 链接交互反馈 ==================== */
+
+/* 基础链接样式 */
+.link {
+  color: var(--accent-gold);
+  text-decoration: none;
+  transition: var(--transition-base);
+  position: relative;
+  
+  /* 降级方案 */
+  color: #D4AF37;
+  transition: all 0.3s ease;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -2rpx;
+  left: 0;
+  width: 0;
+  height: 2rpx;
+  background: var(--accent-gold);
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: #D4AF37;
+  transition: all 0.3s ease;
+}
+
+.link:hover {
+  color: var(--brand-primary);
+  
+  /* 降级方案 */
+  color: #2C2C2C;
+}
+
+.link:hover::after {
+  width: 100%;
+}
+
+.link:active {
+  color: var(--text-primary);
+  
+  /* 降级方案 */
+  color: #111111;
+}
+
+/* 导航链接样式 */
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: var(--spacing-sm) var(--spacing-base);
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition-base);
+  position: relative;
+  
+  /* 降级方案 */
+  color: #666666;
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--accent-gold);
+  opacity: 0;
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition-base);
+  z-index: -1;
+  
+  /* 降级方案 */
+  background: #D4AF37;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--surface-white);
+  
+  /* 降级方案 */
+  color: #FFFFFF;
+}
+
+.nav-link:hover::before {
+  opacity: 1;
+}
+
+.nav-link.active {
+  color: var(--surface-white);
+  
+  /* 降级方案 */
+  color: #FFFFFF;
+}
+
+.nav-link.active::before {
+  opacity: 1;
+}
+
+/* ==================== 卡片交互反馈 ==================== */
+
+/* 可点击卡片 */
+.card-interactive {
+  background: var(--surface-white);
+  border-radius: var(--border-radius-base);
+  padding: var(--spacing-lg);
+  border: 1rpx solid var(--border-light);
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition-base);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  
+  /* 降级方案 */
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  border: 1rpx solid #E8E8E8;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.card-interactive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: var(--accent-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: #D4AF37;
+  transition: all 0.3s ease;
+}
+
+.card-interactive:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4rpx);
+  
+  /* 降级方案 */
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.card-interactive:hover::before {
+  transform: scaleX(1);
+}
+
+.card-interactive:active {
+  transform: translateY(-2rpx);
+  box-shadow: var(--shadow-base);
+  
+  /* 降级方案 */
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+/* ==================== 标签交互反馈 ==================== */
+
+/* 可点击标签 */
+.tag-interactive {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  background: var(--surface-light);
+  border: 1rpx solid var(--border-light);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-xs);
+  transition: var(--transition-base);
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  
+  /* 降级方案 */
+  font-size: 20rpx;
+  color: #666666;
+  background: #FAFBFC;
+  border: 1rpx solid #E8E8E8;
+  padding: 8rpx 12rpx;
+  border-radius: 4rpx;
+  transition: all 0.3s ease;
+}
+
+.tag-interactive:hover {
+  color: var(--surface-white);
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  box-shadow: 0 4rpx 12rpx rgba(212, 175, 55, 0.3);
+  
+  /* 降级方案 */
+  color: #FFFFFF;
+  background: #D4AF37;
+  border-color: #D4AF37;
+}
+
+.tag-interactive:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(212, 175, 55, 0.2);
+}
+
+.tag-interactive.selected {
+  color: var(--surface-white);
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  
+  /* 降级方案 */
+  color: #FFFFFF;
+  background: #D4AF37;
+  border-color: #D4AF37;
+}
+
+/* ==================== 输入框交互反馈 ==================== */
+
+/* 输入框聚焦效果 */
+.input-interactive {
+  color: var(--text-primary);
+  background: var(--surface-white);
+  border: 1rpx solid var(--border-light);
+  padding: var(--spacing-base);
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition-base);
+  position: relative;
+  
+  /* 降级方案 */
+  color: #111111;
+  background: #FFFFFF;
+  border: 1rpx solid #E8E8E8;
+  padding: 16rpx;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.input-interactive::placeholder {
+  color: var(--text-tertiary);
+  
+  /* 降级方案 */
+  color: #999999;
+}
+
+.input-interactive:hover {
+  border-color: var(--brand-secondary);
+  
+  /* 降级方案 */
+  border-color: #8B8B8B;
+}
+
+.input-interactive:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3rpx rgba(212, 175, 55, 0.2);
+  
+  /* 降级方案 */
+  border-color: #D4AF37;
+}
+
+/* ==================== 图片交互反馈 ==================== */
+
+/* 可点击图片 */
+.image-interactive {
+  transition: var(--transition-base);
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  position: relative;
+  
+  /* 降级方案 */
+  transition: all 0.3s ease;
+  border-radius: 8rpx;
+}
+
+.image-interactive::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(212, 175, 55, 0.2);
+  opacity: 0;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  transition: all 0.3s ease;
+}
+
+.image-interactive:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-md);
+  
+  /* 降级方案 */
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.image-interactive:hover::after {
+  opacity: 1;
+}
+
+.image-interactive:active {
+  transform: scale(1.01);
+}
+
+/* ==================== 轮播图指示器交互 ==================== */
+
+/* 轮播图点指示器 */
+.carousel-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transition: var(--transition-base);
+  cursor: pointer;
+  
+  /* 降级方案 */
+  transition: all 0.3s ease;
+}
+
+.carousel-dot:hover {
+  background: rgba(212, 175, 55, 0.8);
+  transform: scale(1.2);
+}
+
+.carousel-dot.active {
+  background: var(--accent-gold);
+  width: 24rpx;
+  border-radius: 6rpx;
+  
+  /* 降级方案 */
+  background: #D4AF37;
+}
+
+/* ==================== 开关交互反馈 ==================== */
+
+/* 开关组件 */
+.switch-interactive {
+  width: 60rpx;
+  height: 32rpx;
+  background: var(--border-light);
+  border-radius: 16rpx;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: #E8E8E8;
+  transition: all 0.3s ease;
+}
+
+.switch-interactive::after {
+  content: '';
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  width: 24rpx;
+  height: 24rpx;
+  background: var(--surface-white);
+  border-radius: 50%;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: #FFFFFF;
+  transition: all 0.3s ease;
+}
+
+.switch-interactive:hover {
+  background: var(--brand-secondary);
+  
+  /* 降级方案 */
+  background: #8B8B8B;
+}
+
+.switch-interactive.active {
+  background: var(--accent-gold);
+  
+  /* 降级方案 */
+  background: #D4AF37;
+}
+
+.switch-interactive.active::after {
+  left: 32rpx;
+}
+
+/* ==================== 深色模式交互适配 ==================== */
+@media (prefers-color-scheme: dark) {
+  .btn-primary {
+    background: linear-gradient(135deg, var(--brand-primary) 0%, #555555 100%);
+  }
+  
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #555555 0%, #777777 100%);
+  }
+  
+  .btn-secondary {
+    background: var(--surface-white);
+    color: var(--text-primary);
+    border-color: var(--border-light);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--surface-light);
+    border-color: var(--text-primary);
+  }
+  
+  .card-interactive {
+    background: var(--surface-white);
+    border-color: var(--border-light);
+  }
+  
+  .input-interactive {
+    background: var(--surface-white);
+    border-color: var(--border-light);
+    color: var(--text-primary);
+  }
+}
+
+.theme-dark {
+  /* 手动深色模式类 - 与媒体查询相同的交互样式 */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--brand-primary) 0%, #555555 100%);
+  }
+  
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #555555 0%, #777777 100%);
+  }
+  
+  .btn-secondary {
+    background: var(--surface-white);
+    color: var(--text-primary);
+    border-color: var(--border-light);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--surface-light);
+    border-color: var(--text-primary);
+  }
+  
+  .card-interactive {
+    background: var(--surface-white);
+    border-color: var(--border-light);
+  }
+  
+  .input-interactive {
+    background: var(--surface-white);
+    border-color: var(--border-light);
+    color: var(--text-primary);
+  }
+}
+
+/* ==================== 减少动画模式适配 ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .interactive,
+  .btn-primary,
+  .btn-secondary,
+  .btn-accent,
+  .link,
+  .nav-link,
+  .card-interactive,
+  .tag-interactive,
+  .input-interactive,
+  .image-interactive,
+  .carousel-dot,
+  .switch-interactive {
+    transition: none;
+  }
+  
+  .btn-primary::before,
+  .btn-accent::after,
+  .link::after,
+  .nav-link::before,
+  .card-interactive::before,
+  .image-interactive::after {
+    transition: none;
+  }
+  
+  /* 保持基本的视觉反馈，但移除动画 */
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-accent:hover {
+    transform: none;
+  }
+  
+  .card-interactive:hover,
+  .image-interactive:hover {
+    transform: none;
+  }
+}
+
+/* ==================== 触摸设备优化 ==================== */
+@media (hover: none) and (pointer: coarse) {
+  /* 触摸设备上的交互优化 */
+  .interactive,
+  .btn-primary,
+  .btn-secondary,
+  .btn-accent,
+  .card-interactive,
+  .tag-interactive {
+    /* 增大触摸目标 */
+    min-height: 44rpx;
+    min-width: 44rpx;
+  }
+  
+  /* 移除hover效果，只保留active效果 */
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-accent:hover,
+  .link:hover,
+  .nav-link:hover,
+  .card-interactive:hover,
+  .tag-interactive:hover,
+  .input-interactive:hover,
+  .image-interactive:hover {
+    /* 重置hover样式 */
+    transform: none;
+    box-shadow: inherit;
+    background: inherit;
+    color: inherit;
+    border-color: inherit;
+  }
+  
+  /* 增强active反馈 */
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-accent:active {
+    transform: scale(0.98);
+  }
+  
+  .card-interactive:active,
+  .tag-interactive:active {
+    transform: scale(0.95);
+  }
+}

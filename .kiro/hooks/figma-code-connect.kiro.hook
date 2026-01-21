@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "name": "Figma Component Code Connect",
+  "description": "检查UI组件是否应该连接到Figma设计",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.vue",
+      "**/components/**/*",
+      "admin/src/components/**/*.vue",
+      "photographyMall/pages/**/*.xhsml",
+      "photographyMall/styles/components/**/*.css",
+      "admin/src/styles/components/**/*.scss"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "当新的组件文件被创建或更新时，询问用户是否希望确认代码是否已正确连接到同名的Figma组件。如果用户同意：首先为用户提供的最后一个Figma URL运行get code connect map工具。如果没有可用的URL，可以提示他们再次提供。如果响应为空，运行add code connect map工具，否则告诉用户他们已经将代码映射到该组件。如果用户拒绝：不要运行任何其他工具。"
+  },
+  "shortName": "figma-code-connect"
+}

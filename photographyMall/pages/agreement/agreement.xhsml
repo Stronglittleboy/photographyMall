@@ -1,0 +1,6 @@
+<!--agreement.xhsml-->
+<scroll-view class="agreement-page" scroll-y>
+  <view class="agreement-content card">
+    <text class="agreement-text">{{agreementContent}}</text>
+  </view>
+</scroll-view>

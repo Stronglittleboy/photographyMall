@@ -1,0 +1,352 @@
+// 摄影主题样式系统 - Mixins
+// Photography Theme Style System - Mixins
+
+// ===== 响应式断点 Mixins =====
+// Responsive Breakpoint Mixins
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == xs {
+    @media (max-width: 575px) { @content; }
+  }
+  @else if $breakpoint == sm {
+    @media (min-width: 576px) { @content; }
+  }
+  @else if $breakpoint == md {
+    @media (min-width: 768px) { @content; }
+  }
+  @else if $breakpoint == lg {
+    @media (min-width: 992px) { @content; }
+  }
+  @else if $breakpoint == xl {
+    @media (min-width: 1200px) { @content; }
+  }
+  @else if $breakpoint == xxl {
+    @media (min-width: 1400px) { @content; }
+  }
+}
+
+// 移动端优先的响应式
+@mixin mobile-first($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: 576px) { @content; }
+  }
+  @else if $breakpoint == md {
+    @media (min-width: 768px) { @content; }
+  }
+  @else if $breakpoint == lg {
+    @media (min-width: 992px) { @content; }
+  }
+  @else if $breakpoint == xl {
+    @media (min-width: 1200px) { @content; }
+  }
+}
+
+// 桌面端优先的响应式
+@mixin desktop-first($breakpoint) {
+  @if $breakpoint == lg {
+    @media (max-width: 991px) { @content; }
+  }
+  @else if $breakpoint == md {
+    @media (max-width: 767px) { @content; }
+  }
+  @else if $breakpoint == sm {
+    @media (max-width: 575px) { @content; }
+  }
+}
+
+// ===== 摄影主题装饰 Mixins =====
+// Photography Theme Decoration Mixins
+
+// 相机图标装饰
+@mixin camera-decoration($position: right, $size: 12px, $opacity: 0.3) {
+  position: relative;
+  
+  &::after {
+    content: '📷';
+    position: absolute;
+    #{$position}: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: $opacity;
+    font-size: $size;
+    transition: all 0.3s ease;
+  }
+  
+  &:hover::after {
+    opacity: $opacity * 2;
+    transform: translateY(-50%) scale(1.2);
+  }
+}
+
+// 光圈效果装饰
+@mixin aperture-decoration($size: 10px, $opacity: 0.3) {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: $size;
+    height: $size;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+  
+  &:hover::before {
+    opacity: $opacity;
+    width: $size * 2;
+    height: $size * 2;
+  }
+}
+
+// 渐变背景
+@mixin gradient-background($color1, $color2, $direction: 135deg) {
+  background: linear-gradient($direction, $color1, $color2);
+}
+
+// 摄影主题渐变
+@mixin photography-gradient($direction: 135deg) {
+  @include gradient-background(var(--primary-color), var(--primary-dark), $direction);
+}
+
+// ===== 阴影效果 Mixins =====
+// Shadow Effect Mixins
+
+@mixin box-shadow($level: 1) {
+  @if $level == 1 {
+    box-shadow: 0 2px 8px var(--shadow-light);
+  }
+  @else if $level == 2 {
+    box-shadow: 0 4px 16px var(--shadow-medium);
+  }
+  @else if $level == 3 {
+    box-shadow: 0 8px 32px var(--shadow-dark);
+  }
+}
+
+@mixin primary-shadow($level: 1) {
+  @if $level == 1 {
+    box-shadow: 0 4px 16px var(--shadow-primary);
+  }
+  @else if $level == 2 {
+    box-shadow: 0 8px 24px var(--shadow-primary);
+  }
+  @else if $level == 3 {
+    box-shadow: 0 12px 32px var(--shadow-primary);
+  }
+}
+
+// ===== 动画效果 Mixins =====
+// Animation Effect Mixins
+
+@mixin hover-lift($distance: 2px) {
+  transition: var(--transition-transform);
+  
+  &:hover {
+    transform: translateY(-$distance);
+  }
+}
+
+@mixin hover-scale($scale: 1.05) {
+  transition: var(--transition-transform);
+  
+  &:hover {
+    transform: scale($scale);
+  }
+}
+
+@mixin button-press-effect() {
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+// 波纹效果
+@mixin ripple-effect($color: rgba(255, 255, 255, 0.3)) {
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: $color;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  
+  &:active::before {
+    width: 300%;
+    height: 300%;
+  }
+}
+
+// ===== 文字效果 Mixins =====
+// Text Effect Mixins
+
+@mixin text-truncate() {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-truncate-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// 摄影主题文字渐变
+@mixin text-gradient($color1: var(--primary-color), $color2: var(--primary-dark)) {
+  background: linear-gradient(135deg, $color1, $color2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ===== 布局 Mixins =====
+// Layout Mixins
+
+@mixin flex-center() {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between() {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin absolute-center() {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// 容器最大宽度
+@mixin container($max-width: 1200px) {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  
+  @include respond-to(xs) {
+    padding: 0 var(--spacing-base);
+  }
+}
+
+// ===== 表单元素 Mixins =====
+// Form Element Mixins
+
+@mixin input-style() {
+  padding: var(--spacing-base) var(--spacing-lg);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--border-radius-base);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  background-color: var(--surface-color);
+  transition: var(--transition-colors);
+  
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+  }
+  
+  &:disabled {
+    background-color: var(--background-color);
+    color: var(--text-disabled);
+    cursor: not-allowed;
+  }
+}
+
+// ===== 卡片样式 Mixins =====
+// Card Style Mixins
+
+@mixin card-style($padding: var(--spacing-xl)) {
+  background: var(--surface-color);
+  border-radius: var(--border-radius-lg);
+  padding: $padding;
+  @include box-shadow(1);
+  transition: var(--transition-all);
+}
+
+@mixin card-hover() {
+  @include hover-lift(4px);
+  
+  &:hover {
+    @include box-shadow(2);
+  }
+}
+
+// ===== 摄影主题卡片 =====
+// Photography Theme Card
+
+@mixin photography-card() {
+  @include card-style();
+  border: 1px solid var(--border-light);
+  
+  &:hover {
+    border-color: var(--primary-color);
+    @include primary-shadow(1);
+    transform: translateY(-4px);
+  }
+}
+
+// ===== 清除浮动 =====
+// Clearfix
+
+@mixin clearfix() {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+// ===== 隐藏滚动条 =====
+// Hide Scrollbar
+
+@mixin hide-scrollbar() {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// ===== 自定义滚动条 =====
+// Custom Scrollbar
+
+@mixin custom-scrollbar($width: 8px, $track-color: var(--background-color), $thumb-color: var(--border-color)) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-color;
+    border-radius: calc($width / 2);
+    
+    &:hover {
+      background: var(--border-dark);
+    }
+  }
+}

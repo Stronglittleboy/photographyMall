@@ -1,0 +1,211 @@
+<!--index.xhsml-->
+<scroll-view class="page" scroll-y>
+  <!-- 轮播图区域 -->
+  <view class="banner-section">
+    <!-- 加载状态 -->
+    <view xhs:if="{{bannerLoading}}" class="banner-loading">
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <!-- 错误状态 -->
+    <view xhs:elif="{{bannerError}}" class="banner-error">
+      <text class="error-text">图片加载失败</text>
+      <button class="retry-btn" bindtap="onRetryLoadBanner">重试</button>
+    </view>
+    
+    <!-- 轮播图 -->
+    <view xhs:else>
+      <swiper class="banner-swiper" 
+              current="{{currentBanner}}" 
+              bindchange="onBannerChange"
+              autoplay="{{true}}" 
+              interval="3000" 
+              circular="{{true}}"
+              indicator-dots="{{false}}"
+              indicator-color="rgba(255,255,255,0.5)"
+              indicator-active-color="#D4AF37">
+        <swiper-item xhs:for="{{bannerImages}}" xhs:key="index">
+          <image class="banner-image" 
+                 src="{{item}}" 
+                 mode="aspectFill"
+                 data-index="{{index}}"
+                 bindload="onBannerImageLoad"
+                 binderror="onBannerImageError"
+                 bindtap="onBannerImageTap"
+                 lazy-load="{{false}}"
+                 show-menu-by-longpress="{{false}}"></image>
+        </swiper-item>
+      </swiper>
+      
+      <!-- 轮播图指示器 -->
+      <view class="banner-dots" xhs:if="{{bannerImages.length > 1}}">
+        <view xhs:for="{{bannerImages}}" 
+              xhs:key="index" 
+              class="dot {{currentBanner === index ? 'active' : ''}}"
+              data-index="{{index}}"
+              bindtap="onDotTap"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 店铺信息卡片 -->
+  <view class="shop-card card">
+    <view class="shop-header">
+      <text class="shop-name">📍 {{shopInfo.name}}</text>
+    </view>
+    <view class="shop-tags">
+      <text class="tag-label">🏷️ 拍摄标签:</text>
+      <view class="tags-container">
+        <text xhs:for="{{shopInfo.tags}}" xhs:key="index" class="tag">{{item}}</text>
+      </view>
+    </view>
+    <view class="shop-info-item">
+      <text class="info-label">📍 地址:</text>
+      <text class="info-text">{{shopInfo.address}}</text>
+    </view>
+    <view class="shop-info-item">
+      <text class="info-label">🚗 停车:</text>
+      <text class="info-text">{{shopInfo.parking}}</text>
+    </view>
+    <view class="shop-info-item">
+      <text class="info-label">📍 到店指引:</text>
+      <text class="info-text">{{shopInfo.guide}}</text>
+      <button class="map-btn" bindtap="onNavigateMap">🗺️</button>
+    </view>
+  </view>
+
+  <!-- 店铺公告 -->
+  <view class="notice-card card">
+    <view class="notice-content">
+      <text class="notice-text">📢 {{shopInfo.notice}}</text>
+    </view>
+  </view>
+
+  <!-- Tab导航 -->
+  <view class="tab-navigation">
+    <scroll-view class="tab-scroll" scroll-x>
+      <view class="tab-container">
+        <view xhs:for="{{tabs}}" 
+              xhs:key="index" 
+              class="tab-item {{currentTab === index ? 'active' : ''}}"
+              data-index="{{index}}"
+              bindtap="onTabChange">
+          <text class="tab-text">{{item.name}}</text>
+          <view xhs:if="{{currentTab === index}}" class="tab-line"></view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Tab内容区域 -->
+  <view class="tab-content">
+    <!-- 优惠折扣 -->
+    <view xhs:if="{{currentTab === 0}}" class="discount-content">
+      <view xhs:for="{{discounts}}" xhs:key="id" class="discount-item card">
+        <image class="discount-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="discount-info">
+          <text class="discount-title">{{item.title}}</text>
+          <text class="discount-desc">使用时段: {{item.validTime}}</text>
+          <view class="price-row">
+            <text class="original-price">原价: ¥{{item.originalPrice}}</text>
+            <text class="discount-price">折扣价: ¥{{item.discountPrice}}</text>
+          </view>
+          <view class="action-row">
+            <text class="discount-rate">[{{item.discountRate}}]</text>
+            <button class="buy-btn btn-primary" 
+                    data-id="{{item.id}}" 
+                    bindtap="onBuyDiscount">[立即抢购]</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品分类 -->
+    <view xhs:elif="{{currentTab === 1}}" class="category-content">
+      <view class="category-grid">
+        <view xhs:for="{{categories}}" 
+              xhs:key="id" 
+              class="category-item"
+              data-id="{{item.id}}"
+              data-name="{{item.name}}"
+              bindtap="onSelectCategory">
+          <image class="category-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="category-info">
+            <text class="category-name">{{item.name}}</text>
+            <text class="category-desc" xhs:if="{{item.description}}">{{item.description}}</text>
+            <text class="category-price">{{item.price}}</text>
+          </view>
+          <view class="category-overlay">
+            <text class="view-more">查看详情</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 空状态 -->
+      <view xhs:if="{{categories.length === 0}}" class="empty-state">
+        <text class="empty-text">暂无服务分类</text>
+        <text class="empty-desc">请稍后再试或联系客服</text>
+      </view>
+    </view>
+
+    <!-- 预约服务 -->
+    <view xhs:elif="{{currentTab === 2}}" class="booking-content">
+      <view xhs:for="{{bookingServices}}" xhs:key="id" class="booking-item card">
+        <image class="booking-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="booking-info">
+          <view class="booking-header">
+            <text class="booking-title">{{item.title}}</text>
+            <view class="booking-highlights" xhs:if="{{item.highlights && item.highlights.length > 0}}">
+              <text xhs:for="{{item.highlights}}" xhs:key="index" class="highlight-tag">{{item}}</text>
+            </view>
+          </view>
+          <text class="booking-desc">{{item.description}}</text>
+          <view class="booking-details">
+            <text class="booking-duration" xhs:if="{{item.durationText}}">⏰ {{item.durationText}}</text>
+            <text class="booking-time">🕐 {{item.validTime}}</text>
+          </view>
+          <view class="booking-price-row">
+            <view class="price-info">
+              <text class="booking-price">{{item.priceText}}</text>
+              <text class="original-price" xhs:if="{{item.originalPrice}}">原价: ¥{{item.originalPrice}}</text>
+            </view>
+            <view class="booking-actions">
+              <button class="detail-btn" 
+                      data-id="{{item.id}}" 
+                      data-name="{{item.title}}"
+                      bindtap="onViewServiceDetail">详情</button>
+              <button class="book-btn btn-primary" 
+                      data-id="{{item.id}}" 
+                      bindtap="onBookService">立即预约</button>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 空状态 -->
+      <view xhs:if="{{bookingServices.length === 0}}" class="empty-state">
+        <text class="empty-text">暂无预约服务</text>
+        <text class="empty-desc">请稍后再试或联系客服</text>
+      </view>
+    </view>
+
+    <!-- 商家信息 -->
+    <view xhs:elif="{{currentTab === 3}}" class="merchant-content">
+      <view class="about-section card">
+        <text class="section-title">📝 关于我们</text>
+        <text class="about-text">{{merchantInfo.about}}</text>
+      </view>
+      
+      <view class="news-section card">
+        <text class="section-title">🎉 新鲜事</text>
+        <view xhs:for="{{merchantInfo.news}}" xhs:key="id" class="news-item">
+          <image class="news-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="news-content">
+            <text class="news-title">{{item.title}}</text>
+            <text class="news-time">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

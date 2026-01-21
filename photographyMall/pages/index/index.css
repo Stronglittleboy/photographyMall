@@ -1,0 +1,1448 @@
+/**index.css**/
+
+/* 导入设计令牌系统 */
+@import "../../styles/base/design-tokens.css";
+/* 导入响应式设计系统 */
+@import "../../styles/utilities/responsive.css";
+/* 导入触摸交互优化系统 */
+@import "../../styles/utilities/touch-interactions.css";
+/* 导入设备兼容性系统 */
+@import "../../styles/utilities/device-compatibility.css";
+
+/* 页面整体背景 - 增强摄影作品的表现力，设备兼容性优化 */
+/* 符合需求 5.5: 通过色彩选择增强作品效果，保持专业性和艺术性 */
+/* 符合需求 6.4, 6.5: 验证在不同分辨率下的一致性，测试不同屏幕方向的适配 */
+.page {
+  /* 使用更中性的背景色，突出摄影作品 */
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--surface-light) 100%);
+  min-height: 100vh;
+  
+  /* 安全区域适配 */
+  padding-top: env(safe-area-inset-top);
+  padding-top: constant(safe-area-inset-top); /* iOS 11.0-11.2 兼容 */
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: constant(safe-area-inset-bottom); /* iOS 11.0-11.2 兼容 */
+  
+  /* 降级方案 */
+  background: linear-gradient(180deg, #F7F8FA 0%, #FAFBFC 100%);
+}
+
+/* 横屏模式适配 */
+@media screen and (orientation: landscape) {
+  .page {
+    /* 横屏时调整布局 */
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  .page-content {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 轮播图区域 - 增强摄影作品的表现力，多设备兼容 */
+/* 符合需求 5.5: 通过色彩选择增强作品效果，保持专业性和艺术性 */
+/* 符合需求 6.4, 6.5: 验证在不同分辨率下的一致性，测试不同屏幕方向的适配 */
+.banner-section {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  margin: 16rpx 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  border: 2rpx solid #E8E8E8;
+}
+
+.banner-swiper {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 12rpx;
+}
+
+/* 轮播图片 - 增强摄影作品的表现力 */
+.banner-image {
+  width: 100%;
+  height: 400rpx;
+  display: block;
+}
+
+/* 轮播图指示器 - 极简设计，减少干扰，优化触摸交互 */
+/* 符合需求 5.1: 减少装饰元素的干扰 */
+/* 符合需求 6.3: 确保触摸目标满足移动设备标准 */
+.banner-dots {
+  position: absolute;
+  bottom: var(--spacing-lg, 24rpx);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--spacing-sm, 12rpx);
+  padding: var(--spacing-xs, 8rpx) var(--spacing-base, 16rpx);
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: var(--border-radius-lg, 20rpx);
+  backdrop-filter: blur(8rpx);
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.6);
+  transition: var(--transition-base, all 0.3s ease);
+  cursor: pointer;
+  
+  /* 触摸目标扩展 - 确保满足移动设备标准 */
+  position: relative;
+}
+
+/* 扩展触摸区域 */
+.dot::before {
+  content: '';
+  position: absolute;
+  top: -16rpx;
+  left: -16rpx;
+  right: -16rpx;
+  bottom: -16rpx;
+  border-radius: 50%;
+}
+
+.dot.active {
+  /* 使用中性色调，不干扰摄影作品 */
+  background-color: var(--surface-white, #FFFFFF);
+  width: 32rpx;
+  border-radius: 8rpx;
+}
+
+/* 触摸反馈效果 */
+.dot:active {
+  transform: scale(1.2);
+  background-color: var(--accent-gold, #D4AF37);
+}
+
+/* 轮播图加载状态 */
+.banner-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: #f5f5f5;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 轮播图错误状态 */
+.banner-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: #f5f5f5;
+  gap: 20rpx;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.retry-btn {
+  background: #FF6B6B;
+  color: white;
+  padding: 16rpx 32rpx;
+  border-radius: 25rpx;
+  font-size: 26rpx;
+  border: none;
+}
+
+/* 店铺信息卡片 - 响应式布局 */
+.shop-card {
+  margin: var(--spacing-lg) var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--surface-white);
+  border-radius: var(--border-radius-base);
+  box-shadow: var(--shadow-xs);
+}
+
+/* 响应式店铺卡片调整 */
+@media screen and (max-width: 320px) {
+  .shop-card {
+    margin: var(--spacing-base) var(--spacing-lg);
+    padding: var(--spacing-base);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .shop-card {
+    margin: var(--spacing-xl) var(--spacing-2xl);
+    padding: var(--spacing-xl);
+  }
+}
+
+.shop-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* 响应式店铺标题 */
+.shop-name {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: var(--spacing-base);
+}
+
+@media screen and (max-width: 320px) {
+  .shop-name {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .shop-name {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* 响应式标签系统 */
+.shop-tags {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-base);
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+@media screen and (max-width: 320px) {
+  .shop-tags {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+}
+
+.tag-label {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  margin-right: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+@media screen and (max-width: 320px) {
+  .tag-label {
+    font-size: var(--font-size-sm);
+    margin-right: 0;
+    margin-bottom: var(--spacing-xs);
+  }
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+@media screen and (max-width: 320px) {
+  .tags-container {
+    width: 100%;
+  }
+}
+
+.tag {
+  /* 使用设计令牌系统 - 高端极简风格 */
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  background: var(--surface-light);
+  border: 1rpx solid var(--border-light);
+  
+  /* 响应式布局 */
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-xs);
+  
+  /* 交互 */
+  transition: var(--transition-base);
+  display: inline-block;
+}
+
+@media screen and (max-width: 320px) {
+  .tag {
+    font-size: calc(var(--font-size-xs) * 0.9);
+    padding: calc(var(--spacing-xs) * 0.8) calc(var(--spacing-sm) * 0.8);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .tag {
+    font-size: calc(var(--font-size-xs) * 1.1);
+    padding: calc(var(--spacing-xs) * 1.2) calc(var(--spacing-sm) * 1.2);
+  }
+}
+
+.shop-info-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15rpx;
+  flex-wrap: wrap;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-right: 10rpx;
+  min-width: 120rpx;
+  /* 使用文字层次系统 - 正文 */
+  @extend .body-base;
+}
+
+.info-text {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+  /* 使用文字层次系统 - 主要文字 */
+  @extend .text-primary;
+}
+
+.map-btn {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  border: none;
+  color: white;
+  font-size: 32rpx;
+  padding: 12rpx;
+  margin-left: 10rpx;
+  border-radius: 50%;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.3);
+}
+
+/* 店铺公告 - 品牌调性匹配配色 */
+/* 符合需求 3.5: 采用与品牌调性匹配的配色，保持信息的清晰传达 */
+.notice-card {
+  margin: 0 30rpx 20rpx;
+  background: linear-gradient(135deg, var(--surface-light) 0%, var(--surface-white) 100%);
+  border: 2rpx solid var(--border-light);
+  position: relative;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: linear-gradient(135deg, #FAFBFC 0%, #FFFFFF 100%);
+  border: 2rpx solid #E8E8E8;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.notice-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, var(--brand-primary) 0%, var(--accent-gold) 50%, var(--brand-primary) 100%);
+  border-radius: 20rpx 20rpx 0 0;
+  
+  /* 降级方案 */
+  background: linear-gradient(90deg, #2C2C2C 0%, #D4AF37 50%, #2C2C2C 100%);
+}
+
+.notice-card:hover {
+  box-shadow: var(--shadow-base);
+  transform: translateY(-2rpx);
+  
+  /* 降级方案 */
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.notice-content {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-base);
+  
+  /* 降级方案 */
+  padding: 16rpx;
+}
+
+.notice-text {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  white-space: pre-line;
+  font-weight: var(--font-weight-medium);
+  
+  /* 降级方案 */
+  font-size: 28rpx;
+  color: #111111;
+  font-weight: 500;
+}
+
+/* 公告卡片变体 */
+.notice-card--important {
+  border-color: var(--accent-gold);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, var(--surface-white) 100%);
+  
+  /* 降级方案 */
+  border-color: #D4AF37;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, #FFFFFF 100%);
+}
+
+.notice-card--important::before {
+  background: var(--accent-gold);
+  
+  /* 降级方案 */
+  background: #D4AF37;
+}
+
+.notice-card--important .notice-text {
+  color: var(--brand-primary);
+  font-weight: var(--font-weight-semibold);
+  
+  /* 降级方案 */
+  color: #2C2C2C;
+  font-weight: 600;
+}
+
+/* 紧急公告样式 */
+.notice-card--urgent {
+  border-color: #F5222D;
+  background: linear-gradient(135deg, rgba(245, 34, 45, 0.05) 0%, var(--surface-white) 100%);
+  animation: notice-pulse 2s ease-in-out infinite;
+  
+  /* 降级方案 */
+  background: linear-gradient(135deg, rgba(245, 34, 45, 0.05) 0%, #FFFFFF 100%);
+}
+
+.notice-card--urgent::before {
+  background: linear-gradient(90deg, #F5222D 0%, #FF4D4F 50%, #F5222D 100%);
+}
+
+.notice-card--urgent .notice-text {
+  color: #F5222D;
+  font-weight: var(--font-weight-semibold);
+  
+  /* 降级方案 */
+  font-weight: 600;
+}
+
+/* 公告动画 */
+@keyframes notice-pulse {
+  0%, 100% {
+    box-shadow: var(--shadow-xs);
+    /* 降级方案 */
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  }
+  50% {
+    box-shadow: 0 4rpx 16rpx rgba(245, 34, 45, 0.2);
+  }
+}
+
+/* 响应式Tab导航 - 优化触摸交互 */
+.tab-navigation {
+  background: var(--surface-white);
+  border-bottom: 1rpx solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab-scroll {
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.tab-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-container {
+  display: flex;
+  padding: 0;
+  min-width: max-content;
+}
+
+.tab-item {
+  position: relative;
+  /* 确保触摸目标满足移动设备标准 */
+  min-width: var(--touch-target-comfortable);
+  min-height: var(--touch-target-comfortable);
+  padding: var(--spacing-lg) var(--spacing-base);
+  text-align: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* 触摸反馈 */
+  transition: all 0.2s ease-out;
+}
+
+.tab-item:active {
+  background: rgba(212, 175, 55, 0.1);
+  transform: scale(0.98);
+}
+
+@media screen and (max-width: 320px) {
+  .tab-item {
+    padding: var(--spacing-base) var(--spacing-sm);
+    min-width: var(--touch-target-min);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .tab-item {
+    padding: var(--spacing-xl) var(--spacing-lg);
+    min-width: 140rpx;
+    flex: 1;
+  }
+  
+  .tab-container {
+    min-width: auto;
+  }
+}
+
+.tab-text {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  transition: color var(--transition-base);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media screen and (max-width: 320px) {
+  .tab-text {
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .tab-text {
+    font-size: var(--font-size-lg);
+  }
+}
+
+.tab-item.active .tab-text {
+  color: var(--accent-gold);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tab-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background: var(--accent-gold);
+  border-radius: 2rpx;
+  transition: all var(--transition-base);
+}
+
+@media screen and (max-width: 320px) {
+  .tab-line {
+    width: 40rpx;
+    height: 3rpx;
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .tab-line {
+    width: 80rpx;
+    height: 5rpx;
+  }
+}
+
+/* 响应式Tab内容区域 */
+.tab-content {
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+@media screen and (max-width: 320px) {
+  .tab-content {
+    padding: var(--spacing-base) var(--spacing-lg);
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .tab-content {
+    padding: var(--spacing-xl) var(--spacing-2xl);
+  }
+}
+
+/* 响应式内容网格 */
+.content-grid {
+  display: grid;
+  gap: var(--spacing-lg);
+  grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 375px) {
+  .content-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .content-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+  }
+}
+
+/* 优惠折扣卡片 - 增强摄影作品的表现力，优化触摸交互 */
+/* 符合需求 5.5: 通过色彩选择增强作品效果，保持专业性和艺术性 */
+/* 符合需求 6.3: 确保触摸目标满足移动设备标准，优化交互反馈效果 */
+.discount-item {
+  margin-bottom: var(--spacing-lg);
+  padding: 0;
+  overflow: hidden;
+  /* 使用中性背景色突出摄影作品 */
+  background: var(--surface-white);
+  border-radius: var(--border-radius-base);
+  box-shadow: var(--shadow-xs);
+  /* 添加微妙的边框增强作品展示效果 */
+  border: 1rpx solid var(--border-light);
+  position: relative;
+  
+  /* 触摸交互优化 */
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  margin-bottom: 24rpx;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid #E8E8E8;
+  transition: all 0.3s ease;
+}
+
+.discount-item:active {
+  transform: scale(0.98) translateY(2rpx);
+  box-shadow: var(--shadow-base);
+}
+
+/* 添加摄影作品专用的装饰效果 */
+.discount-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, 
+    var(--accent-gold) 0%, 
+    var(--brand-primary) 50%, 
+    var(--accent-gold) 100%);
+  opacity: 0;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: linear-gradient(90deg, 
+    #D4AF37 0%, 
+    #2C2C2C 50%, 
+    #D4AF37 100%);
+  transition: all 0.3s ease;
+}
+
+.discount-item:hover {
+  box-shadow: var(--shadow-base);
+  transform: translateY(-2rpx);
+  
+  /* 降级方案 */
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.discount-item:hover::before,
+.discount-item:active::before {
+  opacity: 1;
+}
+
+.discount-image {
+  width: 100%;
+  height: 300rpx;
+  /* 优化图片显示效果，保持摄影作品的专业性 */
+  object-fit: cover;
+  object-position: center;
+  /* 添加微妙的边框分隔图片和文字区域 */
+  border-bottom: 1rpx solid var(--border-light);
+  /* 添加微妙的滤镜增强作品效果 */
+  filter: contrast(1.03) saturate(1.05);
+  transition: var(--transition-slow);
+  
+  /* 降级方案 */
+  border-bottom: 1rpx solid #E8E8E8;
+  transition: all 0.5s ease;
+}
+
+.discount-item:hover .discount-image {
+  filter: contrast(1.08) saturate(1.1);
+  transform: scale(1.02);
+}
+
+/* 优惠折扣信息区域 - 优化文字与图片的平衡 */
+/* 符合需求 5.2, 5.3, 5.4: 调整文字信息的布局和颜色，确保不干扰摄影作品的视觉效果 */
+.discount-info {
+  padding: var(--spacing-lg);
+  /* 使用中性背景，不干扰摄影作品 */
+  background: var(--surface-light);
+  
+  /* 降级方案 */
+  padding: 24rpx;
+  background: #FAFBFC;
+}
+
+.discount-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  /* 优化文字层次，不干扰摄影作品 */
+  line-height: 1.4;
+  
+  /* 降级方案 */
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: 12rpx;
+}
+
+.discount-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: var(--spacing-base);
+  /* 优化文字层次，保持清晰但不突兀 */
+  line-height: 1.5;
+  
+  /* 降级方案 */
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 16rpx;
+}
+
+/* 价格行 - 优化文字与图片的平衡 */
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-base);
+  margin-bottom: var(--spacing-lg);
+  
+  /* 降级方案 */
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.original-price {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+  
+  /* 降级方案 */
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.discount-price {
+  font-size: var(--font-size-xl);
+  color: var(--accent-gold);
+  font-weight: var(--font-weight-semibold);
+  
+  /* 降级方案 */
+  font-size: 36rpx;
+  color: #D4AF37;
+  font-weight: 600;
+}
+
+.action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.discount-rate {
+  background: linear-gradient(135deg, #00C851 0%, #00E676 100%);
+  color: white;
+  padding: 10rpx 20rpx;
+  border-radius: 25rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 12rpx rgba(0, 200, 81, 0.3);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+/* 购买按钮 - 优化触摸交互 */
+.buy-btn {
+  /* 确保触摸目标满足移动设备标准 */
+  min-width: var(--touch-target-comfortable);
+  min-height: var(--touch-target-min);
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #E6C547 100%);
+  border-radius: var(--border-radius-button);
+  box-shadow: 0 6rpx 16rpx rgba(212, 175, 55, 0.4);
+  border: none;
+  color: var(--surface-white);
+  
+  /* 触摸交互优化 */
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.15s ease-out;
+  transform-origin: center;
+}
+
+.buy-btn:active {
+  transform: scale(0.95) translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(212, 175, 55, 0.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .buy-btn:hover {
+    box-shadow: 0 8rpx 20rpx rgba(212, 175, 55, 0.5);
+    transform: translateY(-2rpx);
+  }
+}
+
+/* 商品分类卡片 - 增强摄影作品的表现力 */
+/* 符合需求 5.5: 通过色彩选择增强作品效果，保持专业性和艺术性 */
+.category-item {
+  position: relative;
+  /* 使用中性背景色突出摄影作品 */
+  background: var(--surface-white);
+  border-radius: var(--border-radius-base);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  border: 1rpx solid var(--border-light);
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid #E8E8E8;
+  transition: all 0.3s ease;
+}
+
+/* 添加摄影作品专用的装饰效果 */
+.category-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    transparent 0%, 
+    rgba(212, 175, 55, 0.05) 50%, 
+    transparent 100%);
+  opacity: 0;
+  transition: var(--transition-base);
+  pointer-events: none;
+  
+  /* 降级方案 */
+  transition: all 0.3s ease;
+}
+
+.category-item:active {
+  transform: translateY(-2rpx);
+  box-shadow: var(--shadow-base);
+  
+  /* 降级方案 */
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.category-item:active::after {
+  opacity: 1;
+}
+
+.category-image {
+  width: 100%;
+  height: 200rpx;
+  /* 优化图片显示效果，保持摄影作品的专业性 */
+  object-fit: cover;
+  object-position: center;
+  /* 添加微妙的边框分隔图片和文字区域 */
+  border-bottom: 1rpx solid var(--border-light);
+  /* 添加微妙的滤镜增强作品效果 */
+  filter: contrast(1.03) saturate(1.05);
+  transition: var(--transition-slow);
+  
+  /* 降级方案 */
+  border-bottom: 1rpx solid #E8E8E8;
+  transition: all 0.5s ease;
+}
+
+.category-item:active .category-image {
+  filter: contrast(1.08) saturate(1.1);
+}
+
+/* 商品分类信息区域 - 优化文字与图片的平衡 */
+/* 符合需求 5.2, 5.3, 5.4: 调整文字信息的布局和颜色，确保不干扰摄影作品的视觉效果 */
+.category-info {
+  padding: var(--spacing-lg);
+  text-align: center;
+  /* 使用中性背景，不干扰摄影作品 */
+  background: var(--surface-light);
+  
+  /* 降级方案 */
+  padding: 24rpx;
+  background: #FAFBFC;
+}
+
+.category-name {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  /* 优化文字层次，不干扰摄影作品 */
+  line-height: 1.3;
+  
+  /* 降级方案 */
+  font-size: 28rpx;
+  color: #111111;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.category-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.4;
+  /* 限制文字行数，避免干扰图片 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  
+  /* 降级方案 */
+  font-size: 20rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.category-price {
+  font-size: var(--font-size-sm);
+  color: var(--accent-gold);
+  font-weight: var(--font-weight-medium);
+  
+  /* 降级方案 */
+  font-size: 24rpx;
+  color: #D4AF37;
+  font-weight: 500;
+}
+
+/* 分类覆盖层 - 优化交互反馈，不干扰摄影作品 */
+.category-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* 使用中性色调，不干扰摄影作品 */
+  background: rgba(44, 44, 44, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  transition: all 0.3s ease;
+}
+
+.category-item:active .category-overlay {
+  opacity: 1;
+}
+
+.view-more {
+  color: var(--surface-white);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  
+  /* 降级方案 */
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #999;
+  margin-bottom: 15rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #ccc;
+}
+
+/* 预约服务卡片 - 增强摄影作品的表现力 */
+/* 符合需求 5.5: 通过色彩选择增强作品效果，保持专业性和艺术性 */
+.booking-item {
+  margin-bottom: var(--spacing-lg);
+  padding: 0;
+  overflow: hidden;
+  /* 使用中性背景色突出摄影作品 */
+  background: var(--surface-white);
+  border-radius: var(--border-radius-base);
+  box-shadow: var(--shadow-xs);
+  /* 添加微妙的边框增强作品展示效果 */
+  border: 1rpx solid var(--border-light);
+  position: relative;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  margin-bottom: 24rpx;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid #E8E8E8;
+  transition: all 0.3s ease;
+}
+
+/* 添加摄影作品专用的装饰效果 */
+.booking-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, 
+    var(--accent-gold) 0%, 
+    var(--brand-primary) 50%, 
+    var(--accent-gold) 100%);
+  opacity: 0;
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: linear-gradient(90deg, 
+    #D4AF37 0%, 
+    #2C2C2C 50%, 
+    #D4AF37 100%);
+  transition: all 0.3s ease;
+}
+
+.booking-item:hover {
+  box-shadow: var(--shadow-base);
+  transform: translateY(-2rpx);
+  
+  /* 降级方案 */
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.booking-item:hover::before {
+  opacity: 1;
+}
+
+.booking-image {
+  width: 100%;
+  height: 300rpx;
+  /* 优化图片显示效果，保持摄影作品的专业性 */
+  object-fit: cover;
+  object-position: center;
+  /* 添加微妙的边框分隔图片和文字区域 */
+  border-bottom: 1rpx solid var(--border-light);
+  /* 添加微妙的滤镜增强作品效果 */
+  filter: contrast(1.03) saturate(1.05);
+  transition: var(--transition-slow);
+  
+  /* 降级方案 */
+  border-bottom: 1rpx solid #E8E8E8;
+  transition: all 0.5s ease;
+}
+
+.booking-item:hover .booking-image {
+  filter: contrast(1.08) saturate(1.1);
+  transform: scale(1.02);
+}
+
+/* 预约服务信息区域 - 优化文字与图片的平衡 */
+/* 符合需求 5.2, 5.3, 5.4: 调整文字信息的布局和颜色，确保不干扰摄影作品的视觉效果 */
+.booking-info {
+  padding: var(--spacing-lg);
+  /* 使用中性背景，不干扰摄影作品 */
+  background: var(--surface-light);
+  
+  /* 降级方案 */
+  padding: 24rpx;
+  background: #FAFBFC;
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-base);
+  
+  /* 降级方案 */
+  margin-bottom: 16rpx;
+}
+
+.booking-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  flex: 1;
+  /* 优化文字层次，不干扰摄影作品 */
+  line-height: 1.4;
+  
+  /* 降级方案 */
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #111111;
+}
+
+.booking-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-left: var(--spacing-base);
+  
+  /* 降级方案 */
+  gap: 8rpx;
+  margin-left: 16rpx;
+}
+
+.highlight-tag {
+  /* 使用香槟金点缀色 - 高端极简风格 */
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #E6C547 100%);
+  color: var(--surface-white);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-base);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  transition: var(--transition-base);
+}
+
+/* 预约服务描述和详情 - 优化文字层次 */
+.booking-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: var(--spacing-base);
+  line-height: 1.5;
+  /* 限制文字行数，避免干扰图片 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  
+  /* 降级方案 */
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 16rpx;
+}
+
+.booking-details {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+  
+  /* 降级方案 */
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.booking-duration,
+.booking-time {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  background: var(--surface-white);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-xs);
+  border: 1rpx solid var(--border-light);
+  
+  /* 降级方案 */
+  font-size: 20rpx;
+  color: #999999;
+  background: #FFFFFF;
+  padding: 8rpx 12rpx;
+  border-radius: 4rpx;
+  border: 1rpx solid #E8E8E8;
+}
+
+/* 预约服务价格行 - 优化文字与图片的平衡 */
+.booking-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-base);
+  
+  /* 降级方案 */
+  gap: 16rpx;
+}
+
+.price-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  
+  /* 降级方案 */
+  gap: 8rpx;
+}
+
+.booking-price {
+  font-size: var(--font-size-xl);
+  color: var(--accent-gold);
+  font-weight: var(--font-weight-semibold);
+  
+  /* 降级方案 */
+  font-size: 36rpx;
+  color: #D4AF37;
+  font-weight: 600;
+}
+
+.original-price {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+  
+  /* 降级方案 */
+  font-size: 20rpx;
+  color: #999999;
+}
+
+/* 预约服务操作按钮 - 优化视觉平衡 */
+.booking-actions {
+  display: flex;
+  gap: var(--spacing-base);
+  
+  /* 降级方案 */
+  gap: 16rpx;
+}
+
+.detail-btn {
+  background: var(--surface-white);
+  color: var(--text-secondary);
+  border: 1rpx solid var(--border-light);
+  padding: var(--spacing-base) var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  background: #FFFFFF;
+  color: #666666;
+  border: 1rpx solid #E8E8E8;
+  padding: 16rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  transition: all 0.3s ease;
+}
+
+.book-btn {
+  padding: var(--spacing-base) var(--spacing-xl);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #E6C547 100%);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 6rpx 16rpx rgba(212, 175, 55, 0.4);
+  border: none;
+  color: var(--surface-white);
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  padding: 16rpx 32rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  background: linear-gradient(135deg, #D4AF37 0%, #E6C547 100%);
+  border-radius: 20rpx;
+  color: #FFFFFF;
+  transition: all 0.3s ease;
+}
+
+.book-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(212, 175, 55, 0.3);
+}
+
+/* 商家信息内容 - 增强摄影作品的表现力 */
+/* 符合需求 5.5: 通过色彩选择增强作品效果，保持专业性和艺术性 */
+.merchant-content .card {
+  margin-bottom: var(--spacing-lg);
+  /* 添加微妙的装饰效果 */
+  position: relative;
+  
+  /* 降级方案 */
+  margin-bottom: 24rpx;
+}
+
+/* 为商家信息卡片添加专业的装饰边框 */
+.merchant-content .card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--accent-gold) 20%, 
+    var(--brand-primary) 50%, 
+    var(--accent-gold) 80%, 
+    transparent 100%);
+  
+  /* 降级方案 */
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #D4AF37 20%, 
+    #2C2C2C 50%, 
+    #D4AF37 80%, 
+    transparent 100%);
+}
+
+.section-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: var(--spacing-lg);
+  /* 添加微妙的文字装饰 */
+  position: relative;
+  padding-left: var(--spacing-base);
+  
+  /* 降级方案 */
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: 24rpx;
+  padding-left: 16rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4rpx;
+  height: 60%;
+  background: var(--accent-gold);
+  border-radius: 2rpx;
+  
+  /* 降级方案 */
+  background: #D4AF37;
+}
+
+.about-text {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  
+  /* 降级方案 */
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.news-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1rpx solid var(--border-light);
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #E8E8E8;
+  transition: all 0.3s ease;
+}
+
+.news-item:last-child {
+  border-bottom: none;
+}
+
+.news-item:hover {
+  background: var(--surface-light);
+  margin: 0 calc(-1 * var(--spacing-lg));
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+  border-radius: var(--border-radius-sm);
+  
+  /* 降级方案 */
+  background: #FAFBFC;
+  margin: 0 -24rpx;
+  padding-left: 24rpx;
+  padding-right: 24rpx;
+  border-radius: 8rpx;
+}
+
+.news-image {
+  width: 120rpx;
+  height: 90rpx;
+  border-radius: var(--border-radius-sm);
+  margin-right: var(--spacing-lg);
+  flex-shrink: 0;
+  /* 添加微妙的滤镜增强作品效果 */
+  filter: contrast(1.03) saturate(1.05);
+  transition: var(--transition-base);
+  
+  /* 降级方案 */
+  border-radius: 8rpx;
+  margin-right: 24rpx;
+  transition: all 0.3s ease;
+}
+
+.news-item:hover .news-image {
+  filter: contrast(1.08) saturate(1.1);
+  transform: scale(1.05);
+}
+
+.news-content {
+  flex: 1;
+}
+
+.news-title {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.news-time {
+  font-size: 24rpx;
+  color: #999;
+}

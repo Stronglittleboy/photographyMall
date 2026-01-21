@@ -1,0 +1,553 @@
+/**
+ * 表单组件样式 - SCSS版本
+ * Form Components - SCSS Version
+ * 
+ * 使用SCSS增强的摄影主题表单样式
+ */
+
+@import '../base/index';
+
+// ==================== 基础表单样式 ====================
+
+.form {
+  .form-group {
+    margin-bottom: spacing(lg);
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  .form-label {
+    @include font-style(font-size(base), $font-weight-medium);
+    color: $text-primary;
+    display: block;
+    margin-bottom: spacing(sm);
+    
+    &.required::after {
+      content: ' *';
+      color: $error-color;
+    }
+  }
+  
+  .form-help {
+    @include font-style(font-size(sm), $font-weight-normal);
+    color: $text-tertiary;
+    margin-top: spacing(xs);
+  }
+  
+  .form-error {
+    @include font-style(font-size(sm), $font-weight-medium);
+    color: $error-color;
+    margin-top: spacing(xs);
+    display: flex;
+    align-items: center;
+    
+    &::before {
+      content: '⚠';
+      margin-right: spacing(xs);
+    }
+  }
+}
+
+// ==================== 输入框样式 ====================
+
+.form-input {
+  width: 100%;
+  padding: spacing(md) spacing(lg);
+  border: 2rpx solid $border-color;
+  border-radius: $border-radius-input;
+  background: $surface-color;
+  color: $text-primary;
+  font-size: font-size(base);
+  font-family: $font-family-primary;
+  transition: all $duration-base $ease-out;
+  
+  @include placeholder($text-quaternary);
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 4rpx alpha-color($primary-color, 0.1);
+  }
+  
+  &:disabled {
+    background: $background-secondary;
+    color: $text-disabled;
+    cursor: not-allowed;
+  }
+  
+  // 状态样式
+  &.success {
+    border-color: $success-color;
+    
+    &:focus {
+      box-shadow: 0 0 0 4rpx alpha-color($success-color, 0.1);
+    }
+  }
+  
+  &.error {
+    border-color: $error-color;
+    
+    &:focus {
+      box-shadow: 0 0 0 4rpx alpha-color($error-color, 0.1);
+    }
+  }
+  
+  &.warning {
+    border-color: $warning-color;
+    
+    &:focus {
+      box-shadow: 0 0 0 4rpx alpha-color($warning-color, 0.1);
+    }
+  }
+  
+  // 深色模式适配
+  @include dark-mode {
+    background: dark-color(surface);
+    border-color: dark-color(border);
+    color: dark-color(text-primary);
+    
+    &:focus {
+      border-color: dark-color(primary);
+      box-shadow: 0 0 0 4rpx alpha-color(dark-color(primary), 0.1);
+    }
+    
+    &:disabled {
+      background: dark-color(background-secondary);
+      color: dark-color(text-disabled);
+    }
+  }
+}
+
+// ==================== 文本域样式 ====================
+
+.form-textarea {
+  @extend .form-input;
+  
+  min-height: 200rpx;
+  resize: vertical;
+  line-height: $line-height-relaxed;
+}
+
+// ==================== 选择器样式 ====================
+
+.form-select {
+  @extend .form-input;
+  
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right spacing(md) center;
+  background-repeat: no-repeat;
+  background-size: 16rpx 16rpx;
+  padding-right: spacing(3xl);
+  
+  &:focus {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23D4AF37' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  }
+}
+
+// ==================== 复选框和单选框样式 ====================
+
+.form-checkbox,
+.form-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .checkmark {
+    width: 40rpx;
+    height: 40rpx;
+    border: 2rpx solid $border-color;
+    background: $surface-color;
+    margin-right: spacing(sm);
+    transition: all $duration-base $ease-out;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      opacity: 0;
+      transition: opacity $duration-base $ease-out;
+    }
+  }
+  
+  .label-text {
+    @include font-style(font-size(base), $font-weight-normal);
+    color: $text-primary;
+    @include user-select(none);
+  }
+  
+  input:checked ~ .checkmark {
+    background: $primary-color;
+    border-color: $primary-color;
+    
+    &::after {
+      opacity: 1;
+    }
+  }
+  
+  input:focus ~ .checkmark {
+    box-shadow: 0 0 0 4rpx alpha-color($primary-color, 0.1);
+  }
+  
+  input:disabled ~ .checkmark {
+    background: $background-secondary;
+    border-color: $border-light;
+    cursor: not-allowed;
+  }
+  
+  input:disabled ~ .label-text {
+    color: $text-disabled;
+    cursor: not-allowed;
+  }
+}
+
+.form-checkbox {
+  .checkmark {
+    border-radius: $border-radius-xs;
+    
+    &::after {
+      left: 12rpx;
+      top: 6rpx;
+      width: 10rpx;
+      height: 18rpx;
+      border: solid white;
+      border-width: 0 3rpx 3rpx 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.form-radio {
+  .checkmark {
+    border-radius: 50%;
+    
+    &::after {
+      left: 50%;
+      top: 50%;
+      width: 16rpx;
+      height: 16rpx;
+      border-radius: 50%;
+      background: white;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+// ==================== 开关样式 ====================
+
+.form-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .switch-track {
+    width: 88rpx;
+    height: 48rpx;
+    background: $border-color;
+    border-radius: 24rpx;
+    position: relative;
+    transition: background $duration-base $ease-out;
+    margin-right: spacing(sm);
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 4rpx;
+      left: 4rpx;
+      width: 40rpx;
+      height: 40rpx;
+      background: white;
+      border-radius: 50%;
+      transition: transform $duration-base $ease-out;
+      box-shadow: 0 2rpx 8rpx alpha-color(black, 0.15);
+    }
+  }
+  
+  .label-text {
+    @include font-style(font-size(base), $font-weight-normal);
+    color: $text-primary;
+    @include user-select(none);
+  }
+  
+  input:checked ~ .switch-track {
+    background: $primary-color;
+    
+    &::after {
+      transform: translateX(40rpx);
+    }
+  }
+  
+  input:focus ~ .switch-track {
+    box-shadow: 0 0 0 4rpx alpha-color($primary-color, 0.1);
+  }
+  
+  input:disabled ~ .switch-track {
+    background: $background-secondary;
+    cursor: not-allowed;
+    
+    &::after {
+      background: $border-light;
+    }
+  }
+  
+  input:disabled ~ .label-text {
+    color: $text-disabled;
+    cursor: not-allowed;
+  }
+}
+
+// ==================== 文件上传样式 ====================
+
+.form-upload {
+  .upload-area {
+    border: 2rpx dashed $border-color;
+    border-radius: $border-radius-base;
+    padding: spacing(3xl);
+    text-align: center;
+    background: $surface-color;
+    transition: all $duration-base $ease-out;
+    cursor: pointer;
+    
+    &:hover {
+      border-color: $primary-color;
+      background: $primary-lighter;
+    }
+    
+    &.dragover {
+      border-color: $primary-color;
+      background: $primary-light;
+      transform: scale(1.02);
+    }
+    
+    .upload-icon {
+      font-size: font-size(4xl);
+      color: $text-tertiary;
+      margin-bottom: spacing(md);
+    }
+    
+    .upload-text {
+      @include font-style(font-size(base), $font-weight-medium);
+      color: $text-secondary;
+      margin-bottom: spacing(sm);
+    }
+    
+    .upload-hint {
+      @include font-style(font-size(sm), $font-weight-normal);
+      color: $text-tertiary;
+    }
+  }
+  
+  .upload-list {
+    margin-top: spacing(lg);
+    
+    .upload-item {
+      @include flex-between;
+      padding: spacing(md);
+      border: 1rpx solid $border-light;
+      border-radius: $border-radius-base;
+      margin-bottom: spacing(sm);
+      
+      .item-info {
+        @include flex-center-vertical;
+        
+        .item-icon {
+          font-size: font-size(lg);
+          color: $primary-color;
+          margin-right: spacing(sm);
+        }
+        
+        .item-name {
+          @include font-style(font-size(sm), $font-weight-medium);
+          color: $text-primary;
+        }
+        
+        .item-size {
+          @include font-style(font-size(xs), $font-weight-normal);
+          color: $text-tertiary;
+          margin-left: spacing(sm);
+        }
+      }
+      
+      .item-actions {
+        .btn-remove {
+          @include button-base($bg-color: transparent, $text-color: $error-color, $padding-v: spacing(xs), $padding-h: spacing(sm));
+          font-size: font-size(sm);
+          
+          &:hover {
+            background: alpha-color($error-color, 0.1);
+          }
+        }
+      }
+    }
+  }
+  
+  input[type="file"] {
+    display: none;
+  }
+}
+
+// ==================== 表单布局 ====================
+
+.form-row {
+  display: flex;
+  gap: spacing(lg);
+  
+  .form-col {
+    flex: 1;
+    
+    &.col-auto {
+      flex: 0 0 auto;
+    }
+    
+    &.col-2 {
+      flex: 0 0 calc(50% - #{spacing(lg) / 2});
+    }
+    
+    &.col-3 {
+      flex: 0 0 calc(33.333% - #{spacing(lg) * 2 / 3});
+    }
+    
+    &.col-4 {
+      flex: 0 0 calc(25% - #{spacing(lg) * 3 / 4});
+    }
+  }
+  
+  @include respond-to(xs) {
+    flex-direction: column;
+    gap: 0;
+    
+    .form-col {
+      flex: 1;
+      margin-bottom: spacing(lg);
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// ==================== 摄影主题表单 ====================
+
+.form-photography {
+  .form-input,
+  .form-textarea,
+  .form-select {
+    border-color: alpha-color($primary-color, 0.3);
+    
+    &:focus {
+      border-color: $primary-color;
+      box-shadow: 0 0 0 4rpx alpha-color($primary-color, 0.1);
+    }
+  }
+  
+  .form-checkbox,
+  .form-radio {
+    input:checked ~ .checkmark {
+      background: photography-gradient();
+      border-color: $primary-color;
+    }
+  }
+  
+  .form-switch {
+    input:checked ~ .switch-track {
+      background: photography-gradient();
+    }
+  }
+  
+  .upload-area {
+    &:hover {
+      border-color: $primary-color;
+      background: $primary-lighter;
+    }
+  }
+}
+
+// ==================== 响应式适配 ====================
+
+@include respond-to(xs) {
+  .form-input,
+  .form-textarea,
+  .form-select {
+    padding: spacing(sm) spacing(md);
+    font-size: font-size(base);
+  }
+  
+  .form-checkbox,
+  .form-radio {
+    .checkmark {
+      width: 36rpx;
+      height: 36rpx;
+    }
+  }
+  
+  .form-switch {
+    .switch-track {
+      width: 76rpx;
+      height: 42rpx;
+      
+      &::after {
+        width: 34rpx;
+        height: 34rpx;
+      }
+    }
+    
+    input:checked ~ .switch-track::after {
+      transform: translateX(34rpx);
+    }
+  }
+}
+
+// ==================== 可访问性增强 ====================
+
+@include high-contrast {
+  .form-input,
+  .form-textarea,
+  .form-select {
+    border-width: 3rpx;
+  }
+  
+  .form-checkbox,
+  .form-radio {
+    .checkmark {
+      border-width: 3rpx;
+    }
+  }
+}
+
+@include reduced-motion {
+  .form-input,
+  .form-textarea,
+  .form-select,
+  .form-checkbox .checkmark,
+  .form-radio .checkmark,
+  .form-switch .switch-track {
+    transition: none;
+  }
+  
+  .upload-area {
+    transition: none;
+    
+    &.dragover {
+      transform: none;
+    }
+  }
+}

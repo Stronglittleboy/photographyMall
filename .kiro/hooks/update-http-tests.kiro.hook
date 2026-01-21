@@ -1,0 +1,21 @@
+{
+  "name": "更新HTTP测试文件",
+  "description": "当API接口代码发生变化时，自动更新HTTP测试文件",
+  "triggers": [
+    {
+      "type": "file_save",
+      "pattern": "backend/src/main/java/**/controller/**/*.java"
+    },
+    {
+      "type": "file_save", 
+      "pattern": "backend/src/main/java/**/L1-entry/controller/**/*.java"
+    }
+  ],
+  "actions": [
+    {
+      "type": "agent_message",
+      "message": "检测到Controller文件变化，请检查并更新 backend/src/main/resources/httptest/login.http 文件中的API接口测试用例。\n\n请执行以下操作：\n1. 扫描所有Controller类中的@RequestMapping、@GetMapping、@PostMapping、@PutMapping、@DeleteMapping注解\n2. 提取接口路径、HTTP方法、请求参数\n3. 更新HTTP测试文件中对应的接口测试用例\n4. 确保新增的接口有对应的测试用例\n5. 删除已经不存在的接口的测试用例\n\n变化的文件: {{file_path}}"
+    }
+  ],
+  "enabled": true
+}

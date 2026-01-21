@@ -1,0 +1,120 @@
+/**app.css**/
+page {
+  background-color: #f5f5f5;
+  font-family: -apple-system-font, sans-serif;
+}
+
+view {
+  box-sizing: border-box;
+}
+
+/* 通用容器 */
+.container {
+  padding: 0 30rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin: 20rpx 0;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid #f0f0f0;
+}
+
+.card:hover {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+  transform: translateY(-2rpx);
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  color: #ffffff;
+  border-radius: 30rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: 0 6rpx 16rpx rgba(255, 107, 107, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.3);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #FF6B6B;
+  border: 2rpx solid #FF6B6B;
+  border-radius: 30rpx;
+  padding: 18rpx 38rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.btn-secondary:active {
+  background: #FFE8E8;
+  transform: scale(0.98);
+}
+
+/* 文本样式 */
+.text-primary {
+  color: #333;
+}
+
+.text-secondary {
+  color: #666;
+}
+
+.text-muted {
+  color: #999;
+}
+
+.text-price {
+  color: #FF6B6B;
+  font-weight: bold;
+}
+
+.text-discount {
+  color: #00C851;
+  font-weight: bold;
+}
+
+/* 布局 */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-between {
+  justify-content: space-between;
+}
+
+.flex-center {
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* 间距 */
+.mt-10 { margin-top: 20rpx; }
+.mt-15 { margin-top: 30rpx; }
+.mt-20 { margin-top: 40rpx; }
+.mb-10 { margin-bottom: 20rpx; }
+.mb-15 { margin-bottom: 30rpx; }
+.mb-20 { margin-bottom: 40rpx; }
+.ml-10 { margin-left: 20rpx; }
+.mr-10 { margin-right: 20rpx; }

@@ -1,0 +1,368 @@
+/**
+ * 间距工具类 - SCSS版本
+ * Spacing Utilities - SCSS Version
+ * 
+ * 基于8rpx基础单位的间距系统工具类
+ */
+
+@import '../base/index';
+
+// ==================== 间距工具类生成器 ====================
+
+// 间距类型映射
+$spacing-types: (
+  'm': 'margin',
+  'p': 'padding'
+);
+
+// 方向映射
+$spacing-directions: (
+  '': '',
+  't': '-top',
+  'r': '-right',
+  'b': '-bottom',
+  'l': '-left',
+  'x': '-left' '-right',
+  'y': '-top' '-bottom'
+);
+
+// 间距尺寸映射
+$spacing-sizes: (
+  '0': $spacing-0,
+  '1': $spacing-1,
+  '2': $spacing-2,
+  '4': $spacing-4,
+  '6': $spacing-6,
+  '8': $spacing-8,
+  '10': $spacing-10,
+  '12': $spacing-12,
+  '16': $spacing-16,
+  '20': $spacing-20,
+  '24': $spacing-24,
+  '32': $spacing-32,
+  '40': $spacing-40,
+  '48': $spacing-48,
+  '56': $spacing-56,
+  '64': $spacing-64,
+  'xs': $spacing-xs,
+  'sm': $spacing-sm,
+  'base': $spacing-base,
+  'md': $spacing-md,
+  'lg': $spacing-lg,
+  'xl': $spacing-xl,
+  '2xl': $spacing-2xl,
+  '3xl': $spacing-3xl
+);
+
+// ==================== 生成间距工具类 ====================
+
+@each $type-key, $type-value in $spacing-types {
+  @each $direction-key, $direction-value in $spacing-directions {
+    @each $size-key, $size-value in $spacing-sizes {
+      
+      @if $direction-key == 'x' or $direction-key == 'y' {
+        // 处理 x 和 y 轴间距
+        .#{$type-key}#{$direction-key}-#{$size-key} {
+          @each $dir in $direction-value {
+            #{$type-value}#{$dir}: $size-value;
+          }
+        }
+      } @else {
+        // 处理单个方向间距
+        .#{$type-key}#{$direction-key}-#{$size-key} {
+          #{$type-value}#{$direction-value}: $size-value;
+        }
+      }
+    }
+  }
+}
+
+// ==================== 自动间距 ====================
+
+.m-auto { margin: auto; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-auto { margin-top: auto; margin-bottom: auto; }
+.mt-auto { margin-top: auto; }
+.mr-auto { margin-right: auto; }
+.mb-auto { margin-bottom: auto; }
+.ml-auto { margin-left: auto; }
+
+// ==================== 负间距 ====================
+
+@each $size-key, $size-value in $spacing-sizes {
+  @if $size-key != '0' {
+    .-m-#{$size-key} { margin: -$size-value; }
+    .-mt-#{$size-key} { margin-top: -$size-value; }
+    .-mr-#{$size-key} { margin-right: -$size-value; }
+    .-mb-#{$size-key} { margin-bottom: -$size-value; }
+    .-ml-#{$size-key} { margin-left: -$size-value; }
+    .-mx-#{$size-key} { margin-left: -$size-value; margin-right: -$size-value; }
+    .-my-#{$size-key} { margin-top: -$size-value; margin-bottom: -$size-value; }
+  }
+}
+
+// ==================== 间距组合类 ====================
+
+// 内容间距
+.content-spacing {
+  > * + * {
+    margin-top: spacing(base);
+  }
+}
+
+.content-spacing-sm {
+  > * + * {
+    margin-top: spacing(sm);
+  }
+}
+
+.content-spacing-lg {
+  > * + * {
+    margin-top: spacing(lg);
+  }
+}
+
+// 栈式布局间距
+.stack {
+  display: flex;
+  flex-direction: column;
+  
+  &-xs > * + * { margin-top: spacing(xs); }
+  &-sm > * + * { margin-top: spacing(sm); }
+  &-base > * + * { margin-top: spacing(base); }
+  &-md > * + * { margin-top: spacing(md); }
+  &-lg > * + * { margin-top: spacing(lg); }
+  &-xl > * + * { margin-top: spacing(xl); }
+  &-2xl > * + * { margin-top: spacing(2xl); }
+  &-3xl > * + * { margin-top: spacing(3xl); }
+}
+
+// 水平栈式布局间距
+.hstack {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  
+  &-xs > * + * { margin-left: spacing(xs); }
+  &-sm > * + * { margin-left: spacing(sm); }
+  &-base > * + * { margin-left: spacing(base); }
+  &-md > * + * { margin-left: spacing(md); }
+  &-lg > * + * { margin-left: spacing(lg); }
+  &-xl > * + * { margin-left: spacing(xl); }
+  &-2xl > * + * { margin-left: spacing(2xl); }
+  &-3xl > * + * { margin-left: spacing(3xl); }
+}
+
+// ==================== 间隙工具类 ====================
+
+.gap-0 { gap: $spacing-0; }
+.gap-1 { gap: $spacing-1; }
+.gap-2 { gap: $spacing-2; }
+.gap-4 { gap: $spacing-4; }
+.gap-6 { gap: $spacing-6; }
+.gap-8 { gap: $spacing-8; }
+.gap-10 { gap: $spacing-10; }
+.gap-12 { gap: $spacing-12; }
+.gap-16 { gap: $spacing-16; }
+.gap-20 { gap: $spacing-20; }
+.gap-24 { gap: $spacing-24; }
+.gap-32 { gap: $spacing-32; }
+.gap-40 { gap: $spacing-40; }
+.gap-48 { gap: $spacing-48; }
+.gap-56 { gap: $spacing-56; }
+.gap-64 { gap: $spacing-64; }
+
+.gap-xs { gap: $spacing-xs; }
+.gap-sm { gap: $spacing-sm; }
+.gap-base { gap: $spacing-base; }
+.gap-md { gap: $spacing-md; }
+.gap-lg { gap: $spacing-lg; }
+.gap-xl { gap: $spacing-xl; }
+.gap-2xl { gap: $spacing-2xl; }
+.gap-3xl { gap: $spacing-3xl; }
+
+// 行间隙
+.row-gap-0 { row-gap: $spacing-0; }
+.row-gap-xs { row-gap: $spacing-xs; }
+.row-gap-sm { row-gap: $spacing-sm; }
+.row-gap-base { row-gap: $spacing-base; }
+.row-gap-md { row-gap: $spacing-md; }
+.row-gap-lg { row-gap: $spacing-lg; }
+.row-gap-xl { row-gap: $spacing-xl; }
+.row-gap-2xl { row-gap: $spacing-2xl; }
+.row-gap-3xl { row-gap: $spacing-3xl; }
+
+// 列间隙
+.col-gap-0 { column-gap: $spacing-0; }
+.col-gap-xs { column-gap: $spacing-xs; }
+.col-gap-sm { column-gap: $spacing-sm; }
+.col-gap-base { column-gap: $spacing-base; }
+.col-gap-md { column-gap: $spacing-md; }
+.col-gap-lg { column-gap: $spacing-lg; }
+.col-gap-xl { column-gap: $spacing-xl; }
+.col-gap-2xl { column-gap: $spacing-2xl; }
+.col-gap-3xl { column-gap: $spacing-3xl; }
+
+// ==================== 摄影主题间距 ====================
+
+.photography-spacing {
+  // 摄影作品展示的特殊间距
+  .artwork-grid {
+    gap: spacing(lg);
+    
+    @include respond-to(xs) {
+      gap: spacing(md);
+    }
+  }
+  
+  // 服务卡片间距
+  .service-cards {
+    gap: spacing(xl);
+    
+    @include respond-to(md) {
+      gap: spacing(lg);
+    }
+    
+    @include respond-to(xs) {
+      gap: spacing(md);
+    }
+  }
+  
+  // 内容区域间距
+  .content-section {
+    padding: spacing(3xl) 0;
+    
+    @include respond-to(md) {
+      padding: spacing(2xl) 0;
+    }
+    
+    @include respond-to(xs) {
+      padding: spacing(xl) 0;
+    }
+  }
+}
+
+// ==================== 响应式间距工具类 ====================
+
+// 小屏幕间距
+@include respond-to(xs) {
+  @each $size-key, $size-value in $spacing-sizes {
+    .xs\:m-#{$size-key} { margin: $size-value; }
+    .xs\:mt-#{$size-key} { margin-top: $size-value; }
+    .xs\:mr-#{$size-key} { margin-right: $size-value; }
+    .xs\:mb-#{$size-key} { margin-bottom: $size-value; }
+    .xs\:ml-#{$size-key} { margin-left: $size-value; }
+    .xs\:mx-#{$size-key} { margin-left: $size-value; margin-right: $size-value; }
+    .xs\:my-#{$size-key} { margin-top: $size-value; margin-bottom: $size-value; }
+    
+    .xs\:p-#{$size-key} { padding: $size-value; }
+    .xs\:pt-#{$size-key} { padding-top: $size-value; }
+    .xs\:pr-#{$size-key} { padding-right: $size-value; }
+    .xs\:pb-#{$size-key} { padding-bottom: $size-value; }
+    .xs\:pl-#{$size-key} { padding-left: $size-value; }
+    .xs\:px-#{$size-key} { padding-left: $size-value; padding-right: $size-value; }
+    .xs\:py-#{$size-key} { padding-top: $size-value; padding-bottom: $size-value; }
+  }
+}
+
+// 中等屏幕间距
+@include respond-to(md) {
+  @each $size-key, $size-value in $spacing-sizes {
+    .md\:m-#{$size-key} { margin: $size-value; }
+    .md\:mt-#{$size-key} { margin-top: $size-value; }
+    .md\:mr-#{$size-key} { margin-right: $size-value; }
+    .md\:mb-#{$size-key} { margin-bottom: $size-value; }
+    .md\:ml-#{$size-key} { margin-left: $size-value; }
+    .md\:mx-#{$size-key} { margin-left: $size-value; margin-right: $size-value; }
+    .md\:my-#{$size-key} { margin-top: $size-value; margin-bottom: $size-value; }
+    
+    .md\:p-#{$size-key} { padding: $size-value; }
+    .md\:pt-#{$size-key} { padding-top: $size-value; }
+    .md\:pr-#{$size-key} { padding-right: $size-value; }
+    .md\:pb-#{$size-key} { padding-bottom: $size-value; }
+    .md\:pl-#{$size-key} { padding-left: $size-value; }
+    .md\:px-#{$size-key} { padding-left: $size-value; padding-right: $size-value; }
+    .md\:py-#{$size-key} { padding-top: $size-value; padding-bottom: $size-value; }
+  }
+}
+
+// 大屏幕间距
+@include respond-to(lg) {
+  @each $size-key, $size-value in $spacing-sizes {
+    .lg\:m-#{$size-key} { margin: $size-value; }
+    .lg\:mt-#{$size-key} { margin-top: $size-value; }
+    .lg\:mr-#{$size-key} { margin-right: $size-value; }
+    .lg\:mb-#{$size-key} { margin-bottom: $size-value; }
+    .lg\:ml-#{$size-key} { margin-left: $size-value; }
+    .lg\:mx-#{$size-key} { margin-left: $size-value; margin-right: $size-value; }
+    .lg\:my-#{$size-key} { margin-top: $size-value; margin-bottom: $size-value; }
+    
+    .lg\:p-#{$size-key} { padding: $size-value; }
+    .lg\:pt-#{$size-key} { padding-top: $size-value; }
+    .lg\:pr-#{$size-key} { padding-right: $size-value; }
+    .lg\:pb-#{$size-key} { padding-bottom: $size-value; }
+    .lg\:pl-#{$size-key} { padding-left: $size-value; }
+    .lg\:px-#{$size-key} { padding-left: $size-value; padding-right: $size-value; }
+    .lg\:py-#{$size-key} { padding-top: $size-value; padding-bottom: $size-value; }
+  }
+}
+
+// ==================== 特殊间距场景 ====================
+
+// 列表项间距
+.list-spacing {
+  li + li {
+    margin-top: spacing(sm);
+  }
+  
+  &.list-spacing-xs li + li {
+    margin-top: spacing(xs);
+  }
+  
+  &.list-spacing-lg li + li {
+    margin-top: spacing(lg);
+  }
+}
+
+// 按钮组间距
+.btn-group-spacing {
+  .btn + .btn {
+    margin-left: spacing(sm);
+  }
+  
+  &.vertical .btn + .btn {
+    margin-left: 0;
+    margin-top: spacing(sm);
+  }
+}
+
+// 表单组间距
+.form-spacing {
+  .form-group + .form-group {
+    margin-top: spacing(lg);
+  }
+  
+  &.compact .form-group + .form-group {
+    margin-top: spacing(md);
+  }
+  
+  &.spacious .form-group + .form-group {
+    margin-top: spacing(xl);
+  }
+}
+
+// 卡片网格间距
+.card-spacing {
+  .card + .card {
+    margin-top: spacing(lg);
+  }
+  
+  &.grid {
+    display: grid;
+    gap: spacing(lg);
+    
+    .card + .card {
+      margin-top: 0;
+    }
+  }
+}

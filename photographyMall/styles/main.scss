@@ -1,0 +1,299 @@
+/**
+ * 摄影主题主SCSS文件
+ * Photography Theme Main SCSS File
+ * 
+ * 统一导入和管理所有SCSS模块
+ * 按照加载优先级组织导入顺序
+ */
+
+// ==================== 1. 基础层 - 函数、变量和混合器 ====================
+@import 'base/index';
+
+// ==================== 2. 重置和基础样式 ====================
+@import 'base/reset';
+
+// ==================== 3. 组件层 - 通用组件样式 ====================
+@import 'components/index';
+
+// ==================== 4. 工具层 - 工具类样式 ====================
+@import 'utilities/index';
+@import 'utilities/responsive';
+@import 'utilities/touch-interactions';
+@import 'utilities/device-compatibility';
+
+// ==================== 5. 页面层 - 页面特定样式 ====================
+@import 'pages/index';
+
+// ==================== 6. 主题层 - 主题特定样式 ====================
+@import 'theme/photography';
+@import 'theme/dark-mode';
+
+// ==================== 全局样式覆盖和增强 ====================
+
+/**
+ * 全局容器样式增强
+ * 使用SCSS变量和混合器
+ */
+.container {
+  @include container();
+  
+  &-sm { @include container(640rpx); }
+  &-md { @include container(768rpx); }
+  &-lg { @include container(1024rpx); }
+  &-xl { @include container(1280rpx); }
+  &-2xl { @include container(1536rpx); }
+}
+
+/**
+ * 全局动画类增强
+ * 使用SCSS混合器提供更丰富的动画效果
+ */
+.fade-in { @include fade-in(); }
+.fade-out { @include fade-in($duration-base, $ease-in); }
+.slide-up { @include slide-in(up); }
+.slide-down { @include slide-in(down); }
+.slide-left { @include slide-in(left); }
+.slide-right { @include slide-in(right); }
+.scale-in { @include scale-in(); }
+.scale-out { @include scale-in($duration-base, $ease-in); }
+
+/**
+ * 摄影主题全局样式增强
+ */
+.photography-gradient {
+  @include photography-gradient();
+}
+
+.photography-text-gradient {
+  @include text-gradient();
+}
+
+.photography-shadow {
+  box-shadow: photography-shadow(base);
+}
+
+.photography-shadow-lg {
+  box-shadow: photography-shadow(lg);
+}
+
+.photography-border {
+  @include photography-border();
+}
+
+/**
+ * 响应式断点增强
+ */
+@include respond-to(xs) {
+  .container {
+    @include container(100%, spacing(base));
+  }
+  
+  // 小屏幕下的特殊样式
+  .photography-section .section-header .section-title {
+    font-size: font-size(2xl);
+  }
+}
+
+@include respond-to(md) {
+  .container {
+    @include container(100%, spacing(lg));
+  }
+  
+  // 中等屏幕下的特殊样式
+  .photography-section .section-header .section-title {
+    font-size: font-size(3xl);
+  }
+}
+
+@include respond-to(lg) {
+  .container {
+    @include container(100%, spacing(xl));
+  }
+}
+
+/**
+ * 深色模式全局增强
+ */
+@include dark-mode {
+  .photography-gradient {
+    background: photography-gradient(135deg, dark-color(primary), dark-color(primary-light));
+  }
+  
+  .photography-text-gradient {
+    @include text-gradient(dark-color(primary), dark-color(primary-dark));
+  }
+  
+  .photography-shadow {
+    box-shadow: photography-shadow(base, alpha-color(black, 0.3));
+  }
+  
+  .photography-shadow-lg {
+    box-shadow: photography-shadow(lg, alpha-color(black, 0.5));
+  }
+  
+  .photography-border {
+    @include photography-border(1rpx, solid);
+    border-color: dark-color(primary);
+  }
+}
+
+/**
+ * 高对比度模式支持增强
+ */
+@include high-contrast {
+  .photography-gradient {
+    background: $primary-color;
+  }
+  
+  .photography-text-gradient {
+    background: none;
+    color: $primary-color;
+  }
+  
+  .photography-shadow,
+  .photography-shadow-lg {
+    box-shadow: 0 0 0 2rpx currentColor;
+  }
+  
+  .photography-border {
+    border-width: 3rpx;
+  }
+}
+
+/**
+ * 减少动画模式支持增强
+ */
+@include reduced-motion {
+  .fade-in,
+  .fade-out,
+  .slide-up,
+  .slide-down,
+  .slide-left,
+  .slide-right,
+  .scale-in,
+  .scale-out {
+    animation: none;
+  }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/**
+ * 调试模式样式增强
+ */
+.debug {
+  * {
+    outline: 1rpx solid red;
+  }
+  
+  .container {
+    outline: 2rpx solid blue;
+  }
+  
+  .card {
+    outline: 1rpx solid green;
+  }
+  
+  .btn {
+    outline: 1rpx solid orange;
+  }
+  
+  .form-input {
+    outline: 1rpx solid purple;
+  }
+}
+
+/**
+ * 打印样式
+ */
+@media print {
+  .photography-gradient {
+    background: none !important;
+    color: black !important;
+  }
+  
+  .photography-shadow,
+  .photography-shadow-lg {
+    box-shadow: none !important;
+  }
+  
+  .btn {
+    border: 1rpx solid black !important;
+    background: white !important;
+    color: black !important;
+  }
+  
+  .card {
+    border: 1rpx solid black !important;
+    box-shadow: none !important;
+  }
+}
+
+/**
+ * 性能优化
+ */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.will-change-scroll {
+  will-change: scroll-position;
+}
+
+.hardware-acceleration {
+  @include hardware-acceleration;
+}
+
+/**
+ * 用户选择控制
+ */
+.user-select-none {
+  @include user-select(none);
+}
+
+.user-select-text {
+  @include user-select(text);
+}
+
+.user-select-all {
+  @include user-select(all);
+}
+
+.user-select-auto {
+  @include user-select(auto);
+}
+
+/**
+ * 滚动条样式
+ */
+.custom-scrollbar {
+  @include custom-scrollbar();
+}
+
+.hide-scrollbar {
+  @include hide-scrollbar;
+}
+
+/**
+ * 占位符样式
+ */
+.placeholder-primary {
+  @include placeholder($primary-color);
+}
+
+.placeholder-secondary {
+  @include placeholder($text-secondary);
+}
+
+.placeholder-muted {
+  @include placeholder($text-tertiary);
+}

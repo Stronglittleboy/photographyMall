@@ -1,0 +1,187 @@
+/**
+ * SCSS变量系统
+ * SCSS Variables System
+ * 
+ * 将CSS变量转换为SCSS变量，提供更强大的编程能力
+ */
+
+// ==================== 主色系 - 摄影暖金色调 ====================
+$primary-color: #D4AF37 !default;
+$primary-light: #F4E4BC !default;
+$primary-lighter: #FAF0D7 !default;
+$primary-dark: #B8941F !default;
+$primary-darker: #9A7B1A !default;
+
+// ==================== 辅助色系 - 专业黑白灰 ====================
+$secondary-color: #2C2C2C !default;
+$secondary-light: #4A4A4A !default;
+$secondary-lighter: #6B6B6B !default;
+$secondary-lightest: #8E8E8E !default;
+
+// ==================== 背景色系 ====================
+$background-color: #FAFAFA !default;
+$background-secondary: #F5F5F5 !default;
+$surface-color: #FFFFFF !default;
+$surface-elevated: #FFFFFF !default;
+
+// ==================== 功能色系 ====================
+$success-color: #52C41A !default;
+$success-light: #73D13D !default;
+$warning-color: #FAAD14 !default;
+$warning-light: #FFC53D !default;
+$error-color: #F5222D !default;
+$error-light: #FF4D4F !default;
+$info-color: #1890FF !default;
+$info-light: #40A9FF !default;
+
+// ==================== 文字色系 ====================
+$text-primary: #2C2C2C !default;
+$text-secondary: #4A4A4A !default;
+$text-tertiary: #6B6B6B !default;
+$text-quaternary: #8E8E8E !default;
+$text-disabled: #BFBFBF !default;
+$text-inverse: #FFFFFF !default;
+
+// ==================== 边框色系 ====================
+$border-color: #E8E8E8 !default;
+$border-light: #F0F0F0 !default;
+$border-lighter: #F5F5F5 !default;
+$border-dark: #D9D9D9 !default;
+
+// ==================== 字体系统 ====================
+$font-family-primary: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif !default;
+$font-family-title: 'Source Han Serif SC', 'Noto Serif CJK SC', serif !default;
+$font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !default;
+
+// ==================== 字体大小层级 (rpx单位) ====================
+$font-size-xs: 20rpx !default;
+$font-size-sm: 24rpx !default;
+$font-size-base: 28rpx !default;
+$font-size-md: 30rpx !default;
+$font-size-lg: 32rpx !default;
+$font-size-xl: 36rpx !default;
+$font-size-2xl: 40rpx !default;
+$font-size-3xl: 48rpx !default;
+$font-size-4xl: 56rpx !default;
+$font-size-5xl: 64rpx !default;
+
+// ==================== 字体粗细 ====================
+$font-weight-light: 300 !default;
+$font-weight-normal: 400 !default;
+$font-weight-medium: 500 !default;
+$font-weight-semibold: 600 !default;
+$font-weight-bold: 700 !default;
+$font-weight-extrabold: 800 !default;
+
+// ==================== 行高系统 ====================
+$line-height-tight: 1.2 !default;
+$line-height-snug: 1.375 !default;
+$line-height-base: 1.5 !default;
+$line-height-relaxed: 1.625 !default;
+$line-height-loose: 1.8 !default;
+
+// ==================== 间距系统 (8rpx基础单位) ====================
+$spacing-0: 0rpx !default;
+$spacing-1: 2rpx !default;
+$spacing-2: 4rpx !default;
+$spacing-4: 8rpx !default;
+$spacing-6: 12rpx !default;
+$spacing-8: 16rpx !default;
+$spacing-10: 20rpx !default;
+$spacing-12: 24rpx !default;
+$spacing-16: 32rpx !default;
+$spacing-20: 40rpx !default;
+$spacing-24: 48rpx !default;
+$spacing-32: 64rpx !default;
+$spacing-40: 80rpx !default;
+$spacing-48: 96rpx !default;
+$spacing-56: 112rpx !default;
+$spacing-64: 128rpx !default;
+
+// 语义化间距
+$spacing-xs: $spacing-8 !default;
+$spacing-sm: $spacing-12 !default;
+$spacing-base: $spacing-16 !default;
+$spacing-md: $spacing-20 !default;
+$spacing-lg: $spacing-24 !default;
+$spacing-xl: $spacing-32 !default;
+$spacing-2xl: $spacing-40 !default;
+$spacing-3xl: $spacing-48 !default;
+
+// ==================== 圆角系统 ====================
+$border-radius-none: 0rpx !default;
+$border-radius-xs: 4rpx !default;
+$border-radius-sm: 8rpx !default;
+$border-radius-base: 12rpx !default;
+$border-radius-md: 16rpx !default;
+$border-radius-lg: 20rpx !default;
+$border-radius-xl: 24rpx !default;
+$border-radius-2xl: 32rpx !default;
+$border-radius-3xl: 48rpx !default;
+$border-radius-full: 50% !default;
+
+// 语义化圆角
+$border-radius-button: $border-radius-3xl !default;
+$border-radius-card: $border-radius-lg !default;
+$border-radius-input: $border-radius-base !default;
+$border-radius-tag: $border-radius-2xl !default;
+
+// ==================== 动画系统 ====================
+$duration-fast: 0.15s !default;
+$duration-base: 0.3s !default;
+$duration-slow: 0.5s !default;
+$duration-slower: 0.8s !default;
+
+// 缓动函数
+$ease-linear: linear !default;
+$ease-in: cubic-bezier(0.4, 0, 1, 1) !default;
+$ease-out: cubic-bezier(0, 0, 0.2, 1) !default;
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1) !default;
+$ease-in-back: cubic-bezier(0.6, -0.28, 0.735, 0.045) !default;
+$ease-out-back: cubic-bezier(0.175, 0.885, 0.32, 1.275) !default;
+$ease-in-out-back: cubic-bezier(0.68, -0.55, 0.265, 1.55) !default;
+$ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1) !default;
+
+// ==================== 阴影系统 ====================
+$shadow-color: rgba(0, 0, 0, 0.08) !default;
+$shadow-light: rgba(0, 0, 0, 0.04) !default;
+$shadow-dark: rgba(0, 0, 0, 0.12) !default;
+$shadow-primary: rgba(212, 175, 55, 0.3) !default;
+$shadow-primary-light: rgba(212, 175, 55, 0.15) !default;
+
+// ==================== Z-index 层级系统 ====================
+$z-index-dropdown: 1000 !default;
+$z-index-sticky: 1020 !default;
+$z-index-fixed: 1030 !default;
+$z-index-modal-backdrop: 1040 !default;
+$z-index-modal: 1050 !default;
+$z-index-popover: 1060 !default;
+$z-index-tooltip: 1070 !default;
+$z-index-toast: 1080 !default;
+
+// ==================== 断点系统 ====================
+$breakpoint-xs: 320px !default;
+$breakpoint-sm: 480px !default;
+$breakpoint-md: 768px !default;
+$breakpoint-lg: 1024px !default;
+$breakpoint-xl: 1280px !default;
+
+// ==================== 深色模式变量 ====================
+$dark-primary-color: #E6C547 !default;
+$dark-primary-light: #F0D76B !default;
+$dark-primary-dark: #C9A726 !default;
+$dark-background-color: #1A1A1A !default;
+$dark-background-secondary: #2A2A2A !default;
+$dark-surface-color: #2F2F2F !default;
+$dark-surface-elevated: #3A3A3A !default;
+$dark-text-primary: #FFFFFF !default;
+$dark-text-secondary: #E0E0E0 !default;
+$dark-text-tertiary: #B0B0B0 !default;
+$dark-text-quaternary: #808080 !default;
+$dark-text-disabled: #606060 !default;
+$dark-border-color: #404040 !default;
+$dark-border-light: #353535 !default;
+$dark-border-dark: #4A4A4A !default;
+$dark-shadow-color: rgba(0, 0, 0, 0.3) !default;
+$dark-shadow-light: rgba(0, 0, 0, 0.15) !default;
+$dark-shadow-dark: rgba(0, 0, 0, 0.5) !default;

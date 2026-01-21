@@ -1,0 +1,447 @@
+/**
+ * 摄影主题按钮组件样式
+ * Photography Theme Button Component Styles
+ * 
+ * 提供完整的按钮样式系统，包含摄影主题的视觉元素
+ */
+
+/* ==================== 基础按钮样式 ==================== */
+.photography-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  
+  /* 基础样式 */
+  border: none;
+  outline: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  
+  /* 过渡效果 */
+  transition: var(--transition-base);
+  
+  /* 触摸优化 */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  
+  /* 降级方案 */
+  font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+}
+
+/* 按钮禁用状态 */
+.photography-button:disabled,
+.photography-button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+}
+
+/* ==================== 按钮尺寸变体 ==================== */
+
+/* 小尺寸按钮 */
+.photography-button--small {
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-lg);
+  min-height: 56rpx;
+  
+  /* 降级方案 */
+  padding: 4rpx 8rpx;
+  font-size: 24rpx;
+  border-radius: 20rpx;
+}
+
+/* 中等尺寸按钮 (默认) */
+.photography-button--medium {
+  padding: var(--spacing-md) var(--spacing-2xl);
+  font-size: var(--font-size-base);
+  border-radius: var(--border-radius-button);
+  min-height: 72rpx;
+  
+  /* 降级方案 */
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  border-radius: 48rpx;
+}
+
+/* 大尺寸按钮 */
+.photography-button--large {
+  padding: var(--spacing-lg) var(--spacing-3xl);
+  font-size: var(--font-size-lg);
+  border-radius: var(--border-radius-button);
+  min-height: 88rpx;
+  
+  /* 降级方案 */
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  border-radius: 48rpx;
+}
+
+/* 全宽按钮 */
+.photography-button--full {
+  width: 100%;
+}
+
+/* ==================== 按钮样式变体 ==================== */
+
+/* 主要按钮 - 暖金色渐变 */
+.photography-button--primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-button);
+  border: none;
+  
+  /* 降级方案 */
+  background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%);
+  color: #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(212, 175, 55, 0.15);
+}
+
+.photography-button--primary:hover {
+  box-shadow: var(--shadow-button-hover);
+  transform: translateY(-2rpx);
+  
+  /* 降级方案 */
+  box-shadow: 0 12rpx 32rpx rgba(212, 175, 55, 0.3);
+}
+
+.photography-button--primary:active {
+  transform: translateY(1rpx) scale(0.98);
+  box-shadow: var(--shadow-primary-light);
+  
+  /* 降级方案 */
+  box-shadow: 0 4rpx 12rpx rgba(212, 175, 55, 0.4);
+}
+
+/* 次要按钮 - 描边样式 */
+.photography-button--secondary {
+  background: var(--surface-color);
+  color: var(--primary-color);
+  border: 2rpx solid var(--primary-color);
+  box-shadow: var(--shadow-xs);
+  
+  /* 降级方案 */
+  background: #ffffff;
+  color: #D4AF37;
+  border: 2rpx solid #D4AF37;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.photography-button--secondary:hover {
+  background: var(--primary-lighter);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1rpx);
+  
+  /* 降级方案 */
+  background: #FAF0D7;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.photography-button--secondary:active {
+  background: var(--primary-light);
+  transform: scale(0.98);
+  
+  /* 降级方案 */
+  background: #F4E4BC;
+}
+
+/* 幽灵按钮 - 透明背景 */
+.photography-button--ghost {
+  background: transparent;
+  color: var(--primary-color);
+  border: 2rpx solid var(--primary-color);
+  box-shadow: none;
+  
+  /* 降级方案 */
+  color: #D4AF37;
+  border: 2rpx solid #D4AF37;
+}
+
+.photography-button--ghost:hover {
+  background: var(--primary-lighter);
+  
+  /* 降级方案 */
+  background: #FAF0D7;
+}
+
+.photography-button--ghost:active {
+  background: var(--primary-light);
+  
+  /* 降级方案 */
+  background: #F4E4BC;
+}
+
+/* 文本按钮 - 无边框 */
+.photography-button--text {
+  background: transparent;
+  color: var(--primary-color);
+  border: none;
+  box-shadow: none;
+  padding: var(--spacing-2) var(--spacing-4);
+  
+  /* 降级方案 */
+  color: #D4AF37;
+  padding: 4rpx 8rpx;
+}
+
+.photography-button--text:hover {
+  background: var(--primary-lighter);
+  
+  /* 降级方案 */
+  background: #FAF0D7;
+}
+
+.photography-button--text:active {
+  background: var(--primary-light);
+  
+  /* 降级方案 */
+  background: #F4E4BC;
+}
+
+/* 危险按钮 - 错误色 */
+.photography-button--danger {
+  background: var(--error-color);
+  color: var(--text-inverse);
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(245, 34, 45, 0.15);
+  
+  /* 降级方案 */
+  background: #F5222D;
+  color: #ffffff;
+}
+
+.photography-button--danger:hover {
+  background: var(--error-light);
+  box-shadow: 0 12rpx 32rpx rgba(245, 34, 45, 0.3);
+  transform: translateY(-2rpx);
+  
+  /* 降级方案 */
+  background: #FF4D4F;
+}
+
+.photography-button--danger:active {
+  transform: translateY(1rpx) scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(245, 34, 45, 0.4);
+}
+
+/* ==================== 按钮图标样式 ==================== */
+.photography-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2em;
+  
+  /* 图标间距 */
+  margin-right: var(--spacing-2);
+  
+  /* 降级方案 */
+  margin-right: 4rpx;
+}
+
+.photography-button__icon--right {
+  margin-right: 0;
+  margin-left: var(--spacing-2);
+  
+  /* 降级方案 */
+  margin-left: 4rpx;
+}
+
+.photography-button__icon--only {
+  margin: 0;
+}
+
+/* 摄影主题图标 */
+.photography-button__icon--camera::before {
+  content: "📷";
+}
+
+.photography-button__icon--lens::before {
+  content: "🔍";
+}
+
+.photography-button__icon--aperture::before {
+  content: "⚪";
+}
+
+.photography-button__icon--flash::before {
+  content: "⚡";
+}
+
+.photography-button__icon--gallery::before {
+  content: "🖼️";
+}
+
+/* ==================== 按钮加载状态 ==================== */
+.photography-button--loading {
+  pointer-events: none;
+  position: relative;
+}
+
+.photography-button--loading .photography-button__text {
+  opacity: 0.6;
+}
+
+.photography-button__loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20rpx;
+  height: 20rpx;
+  border: 2rpx solid transparent;
+  border-top: 2rpx solid currentColor;
+  border-radius: 50%;
+  animation: button-loading 1s linear infinite;
+}
+
+@keyframes button-loading {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* ==================== 按钮组 ==================== */
+.photography-button-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  
+  /* 降级方案 */
+  gap: 4rpx;
+}
+
+.photography-button-group--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.photography-button-group--full {
+  width: 100%;
+}
+
+.photography-button-group--full .photography-button {
+  flex: 1;
+}
+
+/* ==================== 浮动操作按钮 ==================== */
+.photography-fab {
+  position: fixed;
+  bottom: var(--spacing-3xl);
+  right: var(--spacing-lg);
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: var(--text-inverse);
+  border: none;
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-index-fixed);
+  
+  /* 降级方案 */
+  bottom: 48rpx;
+  right: 24rpx;
+  background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%);
+  color: #ffffff;
+  box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.08);
+}
+
+.photography-fab:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-xl);
+  
+  /* 降级方案 */
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.12);
+}
+
+.photography-fab:active {
+  transform: scale(1.05);
+}
+
+/* ==================== 响应式适配 ==================== */
+@media screen and (max-width: 320px) {
+  .photography-button--large {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: var(--font-size-base);
+    
+    /* 降级方案 */
+    padding: 20rpx 32rpx;
+    font-size: 28rpx;
+  }
+  
+  .photography-fab {
+    width: 96rpx;
+    height: 96rpx;
+    bottom: var(--spacing-xl);
+    right: var(--spacing-base);
+    
+    /* 降级方案 */
+    bottom: 32rpx;
+    right: 16rpx;
+  }
+}
+
+/* ==================== 深色模式适配 ==================== */
+@media (prefers-color-scheme: dark) {
+  .photography-button--secondary {
+    background: var(--surface-color);
+    border-color: var(--primary-color);
+  }
+  
+  .photography-button--ghost {
+    border-color: var(--primary-color);
+  }
+}
+
+.theme-dark .photography-button--secondary {
+  background: var(--surface-color);
+  border-color: var(--primary-color);
+}
+
+.theme-dark .photography-button--ghost {
+  border-color: var(--primary-color);
+}
+
+/* ==================== 高对比度模式 ==================== */
+@media (prefers-contrast: high) {
+  .photography-button {
+    border-width: 2rpx;
+  }
+  
+  .photography-button--primary {
+    border: 2rpx solid var(--primary-dark);
+  }
+  
+  .photography-button--secondary {
+    border-width: 3rpx;
+  }
+}
+
+/* ==================== 减少动画模式 ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .photography-button {
+    transition: none;
+  }
+  
+  .photography-button:hover,
+  .photography-button:active {
+    transform: none;
+  }
+  
+  .photography-button__loading {
+    animation: none;
+  }
+}

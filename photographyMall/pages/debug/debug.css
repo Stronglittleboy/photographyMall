@@ -1,0 +1,191 @@
+/**debug.css**/
+.debug-page {
+  padding: 30rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.debug-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.debug-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.debug-section {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+  border-bottom: 2rpx solid #eee;
+  padding-bottom: 10rpx;
+}
+
+/* 状态信息 */
+.status-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.status-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-right: 20rpx;
+}
+
+.status-value {
+  font-size: 28rpx;
+  font-weight: bold;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.status-value.logged-in {
+  color: #52c41a;
+  background-color: #f6ffed;
+  border: 1rpx solid #b7eb8f;
+}
+
+.status-value.logged-out {
+  color: #ff4d4f;
+  background-color: #fff2f0;
+  border: 1rpx solid #ffb3b3;
+}
+
+/* 用户信息 */
+.user-info {
+  background-color: #fafafa;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  margin-top: 20rpx;
+}
+
+.info-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.info-item {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 8rpx;
+  line-height: 1.5;
+}
+
+/* 按钮组 */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.debug-btn {
+  flex: 1;
+  min-width: 200rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.debug-btn.primary {
+  background-color: #1890ff;
+  color: white;
+}
+
+.debug-btn.primary:active {
+  background-color: #096dd9;
+}
+
+.debug-btn.secondary {
+  background-color: #52c41a;
+  color: white;
+}
+
+.debug-btn.secondary:active {
+  background-color: #389e0d;
+}
+
+.debug-btn:not(.primary):not(.secondary) {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.debug-btn:not(.primary):not(.secondary):active {
+  background-color: #d9d9d9;
+}
+
+.debug-btn.small {
+  flex: none;
+  min-width: 120rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 24rpx;
+  margin-top: 20rpx;
+}
+
+.debug-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 日志容器 */
+.log-container {
+  background-color: #000;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 24rpx;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  max-height: 400rpx;
+  overflow-y: auto;
+  margin-bottom: 20rpx;
+}
+
+.log-item {
+  display: block;
+  margin-bottom: 8rpx;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+/* 滚动条样式 */
+.log-container::-webkit-scrollbar {
+  width: 6rpx;
+}
+
+.log-container::-webkit-scrollbar-track {
+  background: #333;
+  border-radius: 3rpx;
+}
+
+.log-container::-webkit-scrollbar-thumb {
+  background: #666;
+  border-radius: 3rpx;
+}
+
+.log-container::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
