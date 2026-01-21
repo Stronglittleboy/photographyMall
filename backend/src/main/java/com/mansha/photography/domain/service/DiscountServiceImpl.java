@@ -334,4 +334,26 @@ public class DiscountServiceImpl extends ServiceImpl<DiscountMapper, Discount> i
             discount.setMinAmount(BigDecimal.ZERO);
         }
     }
+
+    /**
+     * 批量更新优惠活动
+     */
+    @Override
+    @Transactional
+    @CacheEvict(value = CACHE_NAME, allEntries = true)
+    public boolean updateDiscountsBatch(List<Discount> discounts) {
+        log.debug("批量更新优惠活动: 数量={}", discounts.size());
+        
+        try {
+            // 验证优惠活动数据
+            for (Discount discount : discounts) {
+                validateDiscount(discount);
+            }
+            
+            return this.saveOrUpdateBatch(discounts);
+        } catch (Exception e) {
+            log.error("批量更新优惠活动失败", e);
+            return false;
+        }
+    }
 }

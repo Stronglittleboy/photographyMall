@@ -229,4 +229,42 @@ public class ServiceItemServiceImpl extends ServiceImpl<ServiceItemMapper, Servi
         ServiceItem lastItem = this.getOne(queryWrapper);
         return lastItem != null ? lastItem.getSortOrder() + 1 : 1;
     }
+
+    /**
+     * 获取所有服务项目（管理端使用）
+     */
+    @Override
+    public List<ServiceItem> getAllServiceItems() {
+        log.debug("获取所有服务项目");
+        
+        LambdaQueryWrapper<ServiceItem> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.orderByAsc(ServiceItem::getSortOrder)
+                   .orderByDesc(ServiceItem::getCreatedAt);
+        
+        return this.list(queryWrapper);
+    }
+
+    /**
+     * 批量更新服务项目
+     */
+    @Override
+    @Transactional
+    @CacheEvict(value = CACHE_NAME, allEntries = true)
+    public boolean updateServiceItemsBatch(List<ServiceItem> services) {
+        log.debug("批量更新服务项目: 数量={}", services.size());
+        
+        try {
+            // 验证服务项目数据
+            for (ServiceItem service : services) {
+                if (service.getPrice() == null || service.getPrice().compareTo(BigDecimal.ZERO) <= 0) {
+                    throw new IllegalArgumentException("服务价格必须大于0: " + service.getName());
+                }
+            }
+            
+            return this.saveOrUpdateBatch(services);
+        } catch (Exception e) {
+            log.error("批量更新服务项目失败", e);
+            return false;
+        }
+    }
 }

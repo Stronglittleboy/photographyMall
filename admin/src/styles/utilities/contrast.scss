@@ -547,14 +547,6 @@
 /* ==================== 对比度检查工具类 ==================== */
 
 /* 调试用 - 显示对比度不足的元素 */
-.debug-contrast * {
-  outline: 2px solid red;
-}
-
-.debug-contrast .wcag-aa-normal,
-.debug-contrast .wcag-aaa-normal {
-  outline: 2px solid green;
-}
 
 /* 对比度测试背景 */
 .contrast-test-white {

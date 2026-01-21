@@ -233,4 +233,28 @@ public class ServiceCategoryServiceImpl extends ServiceImpl<ServiceCategoryMappe
         ServiceCategory lastCategory = this.getOne(queryWrapper);
         return lastCategory != null ? lastCategory.getSortOrder() + 1 : 1;
     }
+
+    /**
+     * 批量更新服务分类
+     */
+    @Override
+    @Transactional
+    @CacheEvict(value = CACHE_NAME, allEntries = true)
+    public boolean updateServiceCategoriesBatch(List<ServiceCategory> categories) {
+        log.debug("批量更新服务分类: 数量={}", categories.size());
+        
+        try {
+            // 验证分类数据
+            for (ServiceCategory category : categories) {
+                if (StrUtil.isBlank(category.getName())) {
+                    throw new IllegalArgumentException("分类名称不能为空: " + category.getId());
+                }
+            }
+            
+            return this.saveOrUpdateBatch(categories);
+        } catch (Exception e) {
+            log.error("批量更新服务分类失败", e);
+            return false;
+        }
+    }
 }
