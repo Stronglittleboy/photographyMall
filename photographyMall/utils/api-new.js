@@ -107,6 +107,42 @@ const api = {
     
     cancel: (id, data) => put(`/appointments/${id}/cancel`, data),
   },
+
+  /**
+   * Admin APIs - Service Management
+   */
+  admin: {
+    service: {
+      list: (params = {}) => {
+        const query = new URLSearchParams(params).toString();
+        return get(`/admin/services${query ? '?' + query : ''}`);
+      },
+      
+      create: (data) => post('/admin/services', data),
+      
+      update: (id, data) => put(`/admin/services/${id}`, data),
+      
+      delete: (id) => del(`/admin/services/${id}`),
+    },
+
+    /**
+     * Admin APIs - Appointment Management
+     */
+    appointment: {
+      list: (params = {}) => {
+        const query = new URLSearchParams(params).toString();
+        return get(`/admin/appointments${query ? '?' + query : ''}`);
+      },
+      
+      confirm: (id) => put(`/admin/appointments/${id}/confirm`, {}),
+      
+      complete: (id) => put(`/admin/appointments/${id}/complete`, {}),
+      
+      cancel: (id, data) => put(`/admin/appointments/${id}/cancel`, data),
+      
+      stats: () => get('/admin/appointments/stats'),
+    },
+  },
 };
 
 export default api;

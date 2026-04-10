@@ -1,0 +1,90 @@
+<!-- Admin Services Management Page -->
+<view class="page">
+  <!-- Header -->
+  <view class="header">
+    <view class="title">Service Management</view>
+    <button class="btn-create" bindtap="onCreateTap">Create Service</button>
+  </view>
+
+  <!-- Category Filter -->
+  <view class="filter">
+    <view class="filter-label">Category:</view>
+    <picker class="filter-picker" bindchange="onCategoryChange" value="{{categoryId}}" range="{{categories}}" range-key="name">
+      <view class="filter-value">{{categoryId ? categories.find(c => c.id === categoryId).name : 'All Categories'}}</view>
+    </picker>
+  </view>
+
+  <!-- Services List -->
+  <view class="services-list">
+    <view class="loading" wx:if="{{loading}}">Loading...</view>
+    <view class="empty" wx:if="{{empty}}">No services found</view>
+
+    <view class="service-item" wx:for="{{services}}" wx:key="id">
+      <view class="service-info">
+        <view class="service-name">{{item.name}}</view>
+        <view class="service-category">{{item.category_name}}</view>
+        <view class="service-price">¥{{item.price}}</view>
+        <view class="service-status {{item.status === 'online' ? 'status-online' : 'status-offline'}}">
+          {{item.status === 'online' ? 'Online' : 'Offline'}}
+        </view>
+      </view>
+
+      <view class="service-actions">
+        <button class="btn-edit" bindtap="onEditTap" data-index="{{index}}">Edit</button>
+        <button class="btn-delete" bindtap="onDeleteTap" data-index="{{index}}">Delete</button>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loadingMore}}">Loading more...</view>
+    <view class="no-more" wx:if="{{noMore && services.length > 0}}">No more services</view>
+  </view>
+
+  <!-- Create/Edit Form Modal -->
+  <view class="modal" wx:if="{{showForm}}" bindtap="onFormCancel">
+    <view class="modal-content" catchtap="noop">
+      <view class="modal-header">
+        <view class="modal-title">{{formData.id ? 'Edit Service' : 'Create Service'}}</view>
+        <button class="btn-close" bindtap="onFormCancel">×</button>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">Name *</view>
+        <input class="form-input" type="text" value="{{formData.name}}" data-field="name" bindinput="onFormInput" placeholder="Service name" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">Description</view>
+        <textarea class="form-textarea" value="{{formData.description}}" data-field="description" bindinput="onFormInput" placeholder="Service description" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">Price *</view>
+        <input class="form-input" type="number" value="{{formData.price}}" data-field="price" bindinput="onFormInput" placeholder="Service price" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">Category *</view>
+        <picker class="form-picker" value="{{formData.category_id}}" range="{{categories}}" range-key="name" data-field="category_id" bindchange="onFormInput">
+          <view class="form-value">{{formData.category_id ? categories.find(c => c.id === formData.category_id).name : 'Select category'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">Status</view>
+        <picker class="form-picker" value="{{formData.status}}" range="{{['online', 'offline']}}" range-key="{{['Online', 'Offline']}}" data-field="status" bindchange="onFormInput">
+          <view class="form-value">{{formData.status === 'online' ? 'Online' : 'Offline'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">Sort Order</view>
+        <input class="form-input" type="number" value="{{formData.sort_order}}" data-field="sort_order" bindinput="onFormInput" placeholder="Sort order" />
+      </view>
+
+      <view class="form-actions">
+        <button class="btn-cancel" bindtap="onFormCancel">Cancel</button>
+        <button class="btn-submit" bindtap="onFormSubmit">{{formData.id ? 'Update' : 'Create'}}</button>
+      </view>
+    </view>
+  </view>
+</view>

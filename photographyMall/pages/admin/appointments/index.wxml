@@ -1,0 +1,92 @@
+<!-- Admin Appointments Management Page -->
+<view class="page">
+  <!-- Header -->
+  <view class="header">
+    <view class="title">Appointment Management</view>
+  </view>
+
+  <!-- Statistics Cards -->
+  <view class="stats">
+    <view class="stat-card">
+      <view class="stat-number">{{stats.total}}</view>
+      <view class="stat-label">Total</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{stats.pending}}</view>
+      <view class="stat-label">Pending</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{stats.confirmed}}</view>
+      <view class="stat-label">Confirmed</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{stats.completed}}</view>
+      <view class="stat-label">Completed</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{stats.cancelled}}</view>
+      <view class="stat-label">Cancelled</view>
+    </view>
+  </view>
+
+  <!-- Filter Panel -->
+  <view class="filter-panel">
+    <view class="filter-group">
+      <view class="filter-label">Status:</view>
+      <view class="status-tabs">
+        <view class="status-tab {{statusFilter === 'all' ? 'active' : ''}}" bindtap="onStatusChange" data-status="all">All</view>
+        <view class="status-tab {{statusFilter === 'pending' ? 'active' : ''}}" bindtap="onStatusChange" data-status="pending">Pending</view>
+        <view class="status-tab {{statusFilter === 'confirmed' ? 'active' : ''}}" bindtap="onStatusChange" data-status="confirmed">Confirmed</view>
+        <view class="status-tab {{statusFilter === 'completed' ? 'active' : ''}}" bindtap="onStatusChange" data-status="completed">Completed</view>
+        <view class="status-tab {{statusFilter === 'cancelled' ? 'active' : ''}}" bindtap="onStatusChange" data-status="cancelled">Cancelled</view>
+      </view>
+    </view>
+
+    <view class="filter-group">
+      <view class="filter-label">Date Range:</view>
+      <view class="date-range">
+        <picker mode="date" value="{{dateFrom}}" bindchange="onDateRangeChange" data-type="from">
+          <view class="date-picker">{{dateFrom || 'From'}}</view>
+        </picker>
+        <text class="date-separator">~</text>
+        <picker mode="date" value="{{dateTo}}" bindchange="onDateRangeChange" data-type="to">
+          <view class="date-picker">{{dateTo || 'To'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <button class="btn-apply" bindtap="onApplyFilter">Apply</button>
+  </view>
+
+  <!-- Appointments List -->
+  <view class="appointments-list">
+    <view class="loading" wx:if="{{loading}}">Loading...</view>
+    <view class="empty" wx:if="{{empty}}">No appointments found</view>
+
+    <view class="appointment-item" wx:for="{{appointments}}" wx:key="id">
+      <view class="appointment-info">
+        <view class="appointment-service">{{item.service_name}}</view>
+        <view class="appointment-user">{{item.user_mobile}} ({{item.nickname}})</view>
+        <view class="appointment-date">{{item.appointment_date}} {{item.appointment_time}}</view>
+      </view>
+
+      <view class="appointment-status {{getStatusClass(item.status)}}">
+        {{item.status === 'pending' ? 'Pending' : item.status === 'confirmed' ? 'Confirmed' : item.status === 'completed' ? 'Completed' : 'Cancelled'}}
+      </view>
+
+      <view class="appointment-actions">
+        <block wx:if="{{item.status === 'pending'}}">
+          <button class="btn-confirm" bindtap="onConfirmTap" data-index="{{index}}">Confirm</button>
+          <button class="btn-complete" bindtap="onCompleteTap" data-index="{{index}}">Complete</button>
+        </block>
+        <block wx:elif="{{item.status === 'confirmed'}}">
+          <button class="btn-complete" bindtap="onCompleteTap" data-index="{{index}}">Complete</button>
+        </block>
+        <button class="btn-cancel" bindtap="onCancelTap" data-index="{{index}}">Cancel</button>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loadingMore}}">Loading more...</view>
+    <view class="no-more" wx:if="{{noMore && appointments.length > 0}}">No more appointments</view>
+  </view>
+</view>
